@@ -41,6 +41,7 @@ AdProvider="*res://scripts/ads/AdProvider.gd"
 PromotionAttribution="*res://scripts/ads/PromotionAttribution.gd"
 CloudAccount="*res://scripts/online/CloudAccount.gd"
 CoinPurchases="*res://scripts/online/CoinPurchases.gd"
+PlayReviewPrompt="*res://scripts/online/PlayReviewPrompt.gd"
 
 [display]
 
@@ -54,7 +55,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/brand_launch/plugin.cfg", "res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/auth_return/plugin.cfg", "res://addons/release_diagnostics/plugin.cfg", "res://addons/portrait_gallery/plugin.cfg", "res://addons/tiktok_events/plugin.cfg", "res://addons/unity_ads_privacy/plugin.cfg")
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/brand_launch/plugin.cfg", "res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/auth_return/plugin.cfg", "res://addons/release_diagnostics/plugin.cfg", "res://addons/portrait_gallery/plugin.cfg", "res://addons/tiktok_events/plugin.cfg", "res://addons/unity_ads_privacy/plugin.cfg", "res://addons/play_review/plugin.cfg", "res://addons/android_manifest_compat/plugin.cfg")
 
 [gui]
 

@@ -91,6 +91,7 @@ static func button(parent: Node, value: String, action: Callable, color: Color =
 	control.text = value
 	control.custom_minimum_size = Vector2(92, 92)
 	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_press_feedback(control)
 	# Let a swipe reach the surrounding scroll area, including over disabled buttons.
 	# Keep ordinary buttons blocking input from reaching the game underneath.
 	control.ready.connect(func():
@@ -119,6 +120,24 @@ static func button(parent: Node, value: String, action: Callable, color: Color =
 		else: control.pressed.connect(func(): await preload("res://scripts/ui/ButtonFeedback.gd").run(control, action, pending_caption))
 	if parent != null: parent.add_child(control)
 	return control
+
+
+static func add_press_feedback(button: BaseButton) -> void:
+	button.pivot_offset = button.size * 0.5
+	button.resized.connect(func():
+		if is_instance_valid(button):
+			button.pivot_offset = button.size * 0.5
+	)
+	button.button_down.connect(func():
+		if not is_instance_valid(button): return
+		var tween := button.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "scale", Vector2(0.94, 0.94), 0.06)
+	)
+	button.button_up.connect(func():
+		if not is_instance_valid(button): return
+		var tween := button.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "scale", Vector2.ONE, 0.14)
+	)
 
 static func display_label(parent: Node, value: String, font_size: int = 40, color: Color = INK) -> Label:
 	var text := label(parent, value, font_size, color)

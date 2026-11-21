@@ -218,6 +218,7 @@ func _ready() -> void:
 	if provider != null:
 		_ads.configure(provider)
 	_load_campaign_progress()
+	PlayReviewPrompt.seed_existing_case_history(_completed_levels.size())
 	Serial.compact_history(_campaign_progress)
 	Recovery.begin_session(_campaign_progress,TimeHelper.current_unix_time())
 	_campaign_coach_shown = bool(_campaign_progress.get_value("tutorials", "campaign_map_intro", false))
@@ -457,7 +458,6 @@ func _show_launch_screen() -> void:
 	close_button.position = Vector2(18, 18)
 	close_button.size = Vector2(132, 92)
 	close_button.add_theme_font_size_override("font_size", 30)
-	_build_bottom_navigation(content)
 	family.modulate.a = 0.0
 	family.scale = Vector2(0.97, 0.97)
 	var entrance := create_tween().set_parallel(true)
@@ -1004,37 +1004,83 @@ func _layout_play_area() -> void:
 		_board._shake_origin = _board.position
 
 
-func _build_bottom_navigation(parent: Control) -> void:
+func _build_bottom_navigation(parent: Control, bottom_inset: float = 0.0) -> void:
 	var bar := PanelContainer.new()
 	bar.name = "BottomNavigation"
 	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bar.offset_top = -152
-	bar.offset_bottom = -12
-	bar.offset_left = 16
-	bar.offset_right = -16
-	bar.add_theme_stylebox_override("panel", MobileGameUI.style(Color("#102c2b"), 24))
+	bar.offset_top = -158 - bottom_inset
+	bar.offset_bottom = -16 - bottom_inset
+	bar.offset_left = 18
+	bar.offset_right = -18
+	bar.add_theme_stylebox_override("panel", MobileGameUI.style(Color("#fff0f7"), 30))
 	parent.add_child(bar)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("margin_left", 6)
+	row.add_theme_constant_override("margin_right", 6)
 	bar.add_child(row)
 	var actions := [
-		["Map", _open_navigation_map],
-		["Rewards", _show_daily_rewards],
-		["Shop", func(): _coin_shop.open(self)],
-		["Account", func(): _account_panel.show_account()]
+		["Map", "MAP", "res://assets/sprites/ui/icons/nav_map.svg", func(): _navigate_bottom_tab("map")],
+		["Rewards", "REWARDS", "res://assets/sprites/ui/icons/nav_rewards.svg", func(): _navigate_bottom_tab("rewards")],
+		["Shop", "SHOP", "res://assets/sprites/ui/icons/nav_shop.svg", func(): _navigate_bottom_tab("shop")],
+		["Account", "ACCOUNT", "res://assets/sprites/ui/icons/nav_account.svg", func(): _navigate_bottom_tab("account")]
 	]
 	for action in actions:
-		var tab := MobileGameUI.button(row, str(action[0]), action[1])
+		var tab := Button.new()
 		tab.name = str(action[0]) + "Tab"
-		tab.custom_minimum_size = Vector2(0, 92)
-		tab.add_theme_font_size_override("font_size", 26)
+		tab.custom_minimum_size = Vector2(92, 112)
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.add_theme_stylebox_override("normal", MobileGameUI.style(Color("#fff0f7"), 22))
+		tab.add_theme_stylebox_override("hover", MobileGameUI.style(Color("#ffe0ef"), 22))
+		tab.add_theme_stylebox_override("pressed", MobileGameUI.style(Color("#f7c1dc"), 22))
+		tab.add_theme_stylebox_override("focus", MobileGameUI.style(Color("#fff0f7"), 22))
+		tab.add_theme_color_override("font_color", Color("#56344b"))
+		tab.text = ""
+		var contents := VBoxContainer.new()
+		contents.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		contents.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		contents.alignment = BoxContainer.ALIGNMENT_CENTER
+		contents.add_theme_constant_override("separation", 0)
+		tab.add_child(contents)
+		var icon := TextureRect.new()
+		icon.texture = ResourceManager.load_texture(str(action[2]))
+		icon.custom_minimum_size = Vector2(48, 56)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		contents.add_child(icon)
+		var caption := MobileGameUI.label(contents, str(action[1]), 20, Color("#56344b"))
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var callback: Callable = action[3]
+		tab.pressed.connect(func(): SignalBus.play_sfx.emit("ui_click"))
+		tab.pressed.connect(callback)
+		row.add_child(tab)
+
+
+func _navigate_bottom_tab(destination: String) -> void:
+	if destination != "account" and is_instance_valid(_account_panel):
+		_account_panel.hide_for_navigation()
+	if destination != "rewards" and is_instance_valid(_daily_rewards_layer):
+		_close_daily_rewards()
+	if destination != "shop" and is_instance_valid(_coin_shop._layer):
+		_coin_shop.close_for_navigation()
+	match destination:
+		"map":
+			if is_instance_valid(_campaign_map):
+				_campaign_map.scroll_to_level(_highest_unlocked_level)
+			else:
+				_show_campaign_map(_current_route_id)
+		"rewards":
+			_show_daily_rewards()
+		"shop":
+			_coin_shop.open(self)
+		"account":
+			_account_panel.show_account()
 
 
 func _open_navigation_map() -> void:
-	if is_instance_valid(_launch_layer):
-		_start_opening_story()
-	elif is_instance_valid(_campaign_map):
-		_campaign_map.scroll_to_level(_highest_unlocked_level)
+	_navigate_bottom_tab("map")
 
 
 func _make_texture_button(name: String, button_size: Vector2, folder: String = "buttons") -> TextureButton:
@@ -1117,6 +1163,8 @@ func _request_exit() -> void:
 	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	_prepare_dialog(dialog)
 	add_child(dialog)
+	MobileGameUI.add_press_feedback(dialog.get_ok_button())
+	MobileGameUI.add_press_feedback(dialog.get_cancel_button())
 	dialog.confirmed.connect(func():
 		_persist_campaign_progress()
 		get_tree().quit())
@@ -2077,6 +2125,18 @@ func _show_campaign_map(route_id: String) -> void:
 	if not _campaign_coach_shown:
 		_campaign_coach_shown = true
 		call_deferred("_show_campaign_map_coach")
+	call_deferred("_maybe_offer_play_review")
+
+
+func _maybe_offer_play_review() -> void:
+	await get_tree().create_timer(2.0).timeout
+	if not is_instance_valid(_campaign_layer) or not is_instance_valid(_campaign_map):
+		return
+	if is_instance_valid(_tutorial_overlay) and _tutorial_overlay.visible:
+		return
+	if is_instance_valid(_result_layer) or is_instance_valid(_launch_layer) or is_instance_valid(_story_layer):
+		return
+	PlayReviewPrompt.request_if_pending()
 
 
 func _show_campaign_map_coach() -> void:
@@ -3326,10 +3386,10 @@ func _on_booster_pressed(kind: String) -> void:
 func _show_booster_confirmation(kind: String) -> void:
 	_board.lock()
 	var descriptions := {
-		"rocket": "Choose a tile. Rocket clears its full row and column.",
-		"bomb": "Choose a tile. Bomb clears the tiles around it.",
-		"thunder": "Choose a tile. Thunder clears every tile of that type.",
-		"ethan": "Tap Ethan to place him near objective clues automatically. Matching him with two identical tiles grants five moves. An eight-wave cascade from one player swap earns one Ethan gift in the tray."
+		"rocket": "Tap a tile to clear its row and column.",
+		"bomb": "Tap a tile to blast the tiles around it.",
+		"thunder": "Tap a tile. Every tile like it disappears.",
+		"ethan": "Tap Ethan to uncover nearby evidence."
 	}
 	_booster_confirm_layer = CanvasLayer.new()
 	_wire_screen_audio(_booster_confirm_layer)
@@ -3342,15 +3402,15 @@ func _show_booster_confirmation(kind: String) -> void:
 	_booster_confirm_layer.add_child(_booster_confirm)
 	var booster_art := "res://assets/sprites/characters/ethan_portrait_cutout.png" if kind == "ethan" else "res://assets/sprites/powerups/%s_powerup_icon.jpeg" % kind
 	_booster_confirm.set_card_context(
-		"%s BOOSTER | %d AVAILABLE" % [kind.capitalize(), int(_booster_inventory.get(kind, 0))],
+		"%s READY" % kind.capitalize(),
 		booster_art,
-		"USE BOOSTER"
+		"USE NOW"
 	)
 	_booster_confirm.acknowledged.connect(_confirm_booster_use.bind(kind), CONNECT_ONE_SHOT)
 	_booster_confirm.skipped.connect(_cancel_booster_dialog, CONNECT_ONE_SHOT)
 	_booster_confirm.show_tip(
-		"%s\n\nTray boosters preserve your moves. Choose USE BOOSTER, then tap a board tile. Tap X to cancel without spending the booster." % descriptions.get(kind, "Choose a board tile to use this booster."),
-		Rect2(), "DAVID", "res://assets/sprites/characters/david_portrait_v2.png", true
+		"%d in your tray. %s" % [int(_booster_inventory.get(kind, 0)), descriptions.get(kind, "Tap a tile to use this booster.")],
+		Rect2(), "DAVID", "res://assets/sprites/characters/david_portrait_v2.png", true, true
 	)
 
 
@@ -3924,6 +3984,11 @@ func _load_campaign_progress() -> void:
 		_highest_unlocked_level = 1
 		_completed_levels.clear()
 		return
+	var old_portraits: Dictionary = _campaign_progress.get_value("daily", "portraits", {})
+	var safe_portraits := DailyActivities.normalize_portrait_collection(old_portraits)
+	if safe_portraits != old_portraits:
+		_campaign_progress.set_value("daily", "portraits", safe_portraits)
+		CampaignProgressStore.write(_campaign_progress, CAMPAIGN_PROGRESS_PATH)
 	_highest_unlocked_level = maxi(1, int(_campaign_progress.get_value("campaign", "highest_unlocked_level", 1)))
 	var completed: Variant = _campaign_progress.get_value("campaign", "completed_levels", {})
 	_completed_levels = completed if typeof(completed) == TYPE_DICTIONARY else {}
@@ -3977,6 +4042,7 @@ func _record_level_completion() -> bool:
 	DailyActivities.offer_for_clear(_campaign_progress, _current_level_id, old_stars == 0, TimeHelper.current_unix_time())
 	_progress_transaction = false
 	_persist_campaign_progress()
+	PlayReviewPrompt.record_case_completed()
 	return old_stars == 0
 
 
@@ -4241,7 +4307,10 @@ func _ad_key(placement: String) -> String:
 
 
 func _add_reward_offer(parent: Control, label: String, placement: String, reward: Callable) -> void:
-	var button := _make_menu_button(label)
+	var button := _make_menu_button(label.replace(": ", "\n"))
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size.y = 108
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var refresh := func():
 		if is_instance_valid(button):
 			button.disabled = not _ads.available("rewarded") or _ads.claimed(_ad_key(placement))
@@ -4471,6 +4540,7 @@ func _show_daily_rewards() -> void:
 	hub.supply_claim_requested.connect(_claim_daily_supply)
 	_daily_rewards_layer.add_child(hub)
 	add_child(_daily_rewards_layer)
+	_build_bottom_navigation(hub)
 
 
 func _claim_daily_supply(key: String) -> void:

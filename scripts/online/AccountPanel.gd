@@ -3,7 +3,6 @@ extends Node
 var game: Game
 var account: Node
 var purchases: Node
-var _supplies: Dictionary = {}
 var _owner := ""
 var _pending_login: Dictionary = {}
 var _login_dialog: AcceptDialog
@@ -14,8 +13,8 @@ var _background_status := ""
 var _operation_dialog: AcceptDialog
 var _operation_busy := false
 var _operation_notice := ""
-var _coin_buttons: Dictionary = {}
-var _purchase_status: Label
+var _login_dialog_size := Vector2i(680, 900)
+var _covered_navigation: Array[Control] = []
 const OWNER_PATH := "user://progress_owner.cfg"
 
 func initialize(current_game: Game) -> void:
@@ -37,7 +36,6 @@ func initialize(current_game: Game) -> void:
 	purchases.message.connect(_notice)
 	account.background_message.connect(_background_notice)
 	purchases.background_message.connect(_background_notice)
-	purchases.changed.connect(_refresh_coin_buttons)
 	if account.signed_in() and _owner == account.user_id:
 		account.resume_sync()
 	elif account.signed_in():
@@ -49,6 +47,10 @@ func _recover_login() -> void:
 		_on_login_completed(profile)
 
 func _snapshot() -> Dictionary:
+	var portraits: Dictionary = game._campaign_progress.get_value("daily", "portraits", {})
+	var normalized := DailyActivities.normalize_portrait_collection(portraits)
+	if normalized != portraits:
+		game._campaign_progress.set_value("daily", "portraits", normalized)
 	var result: Dictionary = {}
 	for section in game._campaign_progress.get_sections():
 		var values: Dictionary = {}
@@ -68,7 +70,10 @@ func _safe_menu() -> bool:
 
 func show_account() -> void:
 	if _operation_busy: return
-	if is_instance_valid(_login_dialog) and not _login_dialog.is_queued_for_deletion() and _login_dialog.visible:
+	if is_instance_valid(_login_dialog) and not _login_dialog.is_queued_for_deletion():
+		if not _login_dialog.visible:
+			_cover_navigation()
+			_login_dialog.popup_centered_clamped(_login_dialog_size)
 		return
 	if preload("res://scripts/debug/DeveloperTools.gd").enabled():
 		_notice("Accounts and purchases are disabled in Developer Play. This session uses a separate test save.")
@@ -87,29 +92,50 @@ func show_account() -> void:
 	var dialog := AcceptDialog.new()
 	_login_dialog = dialog
 	_login_buttons.clear()
-	_coin_buttons.clear()
 	dialog.set_meta("custom_heading", true)
 	game._prepare_dialog(dialog)
+	var destination_border := StyleBoxFlat.new()
+	destination_border.bg_color = Color("#dcf6f2")
+	destination_border.border_color = Color("#38b4a9")
+	destination_border.set_border_width_all(3)
+	destination_border.set_corner_radius_all(28)
+	destination_border.set_content_margin_all(16)
+	dialog.add_theme_stylebox_override("embedded_border", destination_border)
+	var destination_panel := StyleBoxFlat.new()
+	destination_panel.bg_color = Color("#fbfffe")
+	destination_panel.border_color = Color("#9de2d9")
+	destination_panel.set_border_width_all(2)
+	destination_panel.set_corner_radius_all(24)
+	destination_panel.set_content_margin_all(20)
+	dialog.add_theme_stylebox_override("panel", destination_panel)
 	dialog.title = ""
 	var content := VBoxContainer.new()
 	content.custom_minimum_size = Vector2(minf(600,game.get_viewport_rect().size.x*0.9),0)
 	content.add_theme_constant_override("separation",16)
+	var profile_card := MobileGameUI.card(content, Color("#d9f5f1"))
+	var profile_row := HBoxContainer.new()
+	profile_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	profile_row.add_theme_constant_override("separation", 14)
+	profile_card.add_child(profile_row)
+	MobileGameUI.image(profile_row, "res://assets/sprites/ui/icons/nav_account.svg", Vector2(82, 82))
+	var profile_copy := MobileGameUI.column(profile_row, 4)
+	profile_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var heading := Label.new()
-	heading.text = "ACCOUNT & COINS"
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.text = "ACCOUNT & PROGRESS"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	heading.add_theme_font_override("font",Game.DISPLAY_FONT)
-	heading.add_theme_font_size_override("font_size",30)
-	heading.add_theme_color_override("font_color",Color("#80502b"))
-	content.add_child(heading)
+	heading.add_theme_font_size_override("font_size",34)
+	heading.add_theme_color_override("font_color",Color("#145761"))
+	profile_copy.add_child(heading)
 	var status := Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_font_override("font",Game.DISPLAY_FONT)
-	status.add_theme_font_size_override("font_size",23)
-	status.add_theme_color_override("font_color",Color("#4b3424"))
-	status.text = ("%s · %d purchased coins" % [account.player_name,account.wallet]) if account.signed_in() else "Sign in with your existing Google account to sync progress, or continue playing as a guest."
+	status.add_theme_font_size_override("font_size",22)
+	status.add_theme_color_override("font_color",Color("#24525b"))
+	status.text = ("%s\nGoogle account connected" % account.player_name) if account.signed_in() else "Playing as a guest. Sign in with Google to sync progress across devices."
 	if not _background_status.is_empty():
 		status.text += "\n" + _background_status
-	content.add_child(status)
+	profile_copy.add_child(status)
 	if not account.configured():
 		status.text = "Google account sign-in is unavailable right now. You can continue playing as a guest."
 	if not account.signed_in():
@@ -145,87 +171,66 @@ func show_account() -> void:
 		_button(content,"LOAD CLOUD PROGRESS",_confirm_download)
 		if account.conflict:
 			status.text += "\nAnother device has newer progress. Load the cloud save to resolve the conflict."
-		var pack_label := Label.new()
-		pack_label.text = "BUY COINS (GOOGLE PLAY)"
-		_style_section_label(pack_label)
-		content.add_child(pack_label)
-		_purchase_status = Label.new()
-		_purchase_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_purchase_status.add_theme_color_override("font_color", Color("#4b3424"))
-		content.add_child(_purchase_status)
-		for product in purchases.PRODUCTS:
-			var offer: Dictionary = purchases.products.get(product,{})
-			var price := str(offer.get("formatted_price","Unavailable"))
-			_button(content,"%d COINS - %s" % [purchases.PRODUCTS[product],price],_confirm_purchase.bind(product,price),not purchases.available(product))
-			_coin_buttons[product] = content.get_child(content.get_child_count() - 1)
-		_refresh_coin_buttons()
-		var supply_label := Label.new()
-		supply_label.text = "USE PURCHASED COINS"
-		_style_section_label(supply_label)
-		content.add_child(supply_label)
-		var supply_entries := VBoxContainer.new()
-		supply_entries.name = "AccountSupplyEntries"
-		content.add_child(supply_entries)
-		var loading := Label.new()
-		loading.text = "Loading online prices..."
-		loading.add_theme_color_override("font_color", Color("#4b3424"))
-		supply_entries.add_child(loading)
-		_button(content,"CHECK PENDING PURCHASES",_check_pending_purchases)
 		_button(content,"SIGN OUT",_sign_out)
 		_button(content,"DELETE ONLINE ACCOUNT",_confirm_delete)
+	var review_label := Label.new()
+	review_label.text = "PLAY STORE"
+	_style_section_label(review_label)
+	content.add_child(review_label)
+	_button(content, "RATE SAVE THE BABY", PlayReviewPrompt.open_store_listing)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.scroll_deadzone = 12
-	scroll.custom_minimum_size = Vector2(content.custom_minimum_size.x,mini(940,int(game.get_viewport_rect().size.y*0.76)))
+	var scroll_height := mini(760, int(game.get_viewport_rect().size.y * 0.60))
+	scroll.custom_minimum_size = Vector2(content.custom_minimum_size.x, scroll_height)
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
 	_style_account_scrollbar(scroll.get_v_scroll_bar())
-	dialog.add_child(scroll)
+	var dialog_content := VBoxContainer.new()
+	dialog_content.custom_minimum_size = Vector2(content.custom_minimum_size.x, scroll_height + 142)
+	dialog_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialog_content.add_theme_constant_override("separation", 0)
+	dialog.add_child(dialog_content)
+	dialog_content.add_child(scroll)
+	var nav_area := Control.new()
+	nav_area.custom_minimum_size = Vector2(0, 142)
+	nav_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialog_content.add_child(nav_area)
+	game._build_bottom_navigation(nav_area)
+	_cover_navigation()
 	game.add_child(dialog)
+	dialog.tree_exiting.connect(_restore_navigation)
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.get_ok_button().text = "CLOSE"
 	dialog.canceled.connect(dialog.queue_free)
-	dialog.popup_centered_clamped(Vector2i(int(content.custom_minimum_size.x+56),int(scroll.custom_minimum_size.y+112)))
-	if account.signed_in():
-		_load_account_supplies.call_deferred(dialog, content.find_child("AccountSupplyEntries", true, false), str(account.user_id))
-
-func _refresh_coin_buttons() -> void:
-	if not is_instance_valid(_login_dialog) or _login_dialog.is_queued_for_deletion(): return
-	if is_instance_valid(_purchase_status):
-		_purchase_status.text = purchases.availability_message()
-	for product in _coin_buttons:
-		var button: Button = _coin_buttons[product]
-		if not is_instance_valid(button): continue
-		var price := str(purchases.products.get(product, {}).get("formatted_price", "Unavailable"))
-		button.text = "%d COINS - %s" % [purchases.PRODUCTS[product], price]
-		button.disabled = not purchases.available(product)
+	_login_dialog_size = Vector2i(int(content.custom_minimum_size.x + 56), scroll_height + 270)
+	dialog.popup_centered_clamped(_login_dialog_size)
 
 
-func _load_account_supplies(dialog: AcceptDialog, entries: VBoxContainer, owner: String) -> void:
-	if not is_instance_valid(dialog) or not is_instance_valid(entries): return
-	for child in entries.get_children():
-		if child is BaseButton: child.disabled = true
-	var catalog: Dictionary = await account.api("/v1/catalog", HTTPClient.METHOD_GET, {}, true, 8.0)
-	if not is_instance_valid(dialog) or dialog.is_queued_for_deletion() or dialog != _login_dialog or not is_instance_valid(entries) or not account.signed_in() or str(account.user_id) != owner:
+func hide_for_navigation() -> void:
+	if is_instance_valid(_login_dialog) and _login_dialog.visible:
+		_login_dialog.hide()
+	_restore_navigation()
+
+
+func _cover_navigation() -> void:
+	_restore_navigation()
+	if not is_instance_valid(game):
 		return
-	for child in entries.get_children():
-		entries.remove_child(child)
-		child.queue_free()
-	_supplies = catalog.get("supplies", {}) if not catalog.has("error") and int(catalog.get("shopVersion", 0)) >= 2 else {}
-	if _supplies.is_empty():
-		var unavailable := Label.new()
-		unavailable.text = "Online prices are unavailable. You can close this screen and keep playing."
-		unavailable.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		unavailable.add_theme_color_override("font_color", Color("#4b3424"))
-		entries.add_child(unavailable)
-		_button(entries, "RETRY ONLINE PRICES", _load_account_supplies.bind(dialog, entries, owner), false, true)
-		return
-	for kind in _supplies:
-		if kind == "continue": continue
-		var supply: Dictionary = _supplies[kind]
-		_button(entries, "%s - %d purchased coins" % ["Refill to 5 lives" if kind == "lives" else "+1 " + kind.capitalize(), int(supply.price)], _spend.bind(kind), account.wallet < int(supply.price) or account.conflict or (kind in ["life", "lives"] and game._economy_manager.get_lives() >= 5))
+	for node in game.find_children("BottomNavigation", "PanelContainer", true, false):
+		var bar := node as Control
+		if bar != null and bar.visible:
+			_covered_navigation.append(bar)
+			bar.hide()
 
+
+func _restore_navigation() -> void:
+	for bar in _covered_navigation:
+		if is_instance_valid(bar):
+			bar.show()
+	_covered_navigation.clear()
 func _style_section_label(label: Label) -> void:
 	label.add_theme_font_override("font",Game.DISPLAY_FONT)
 	label.add_theme_font_size_override("font_size",32)
@@ -315,13 +320,10 @@ func _confirm_purchase(product: String, price: String) -> void:
 	confirm.confirmed.connect(func(): purchases.buy(product))
 	confirm.confirmed.connect(confirm.queue_free)
 	confirm.canceled.connect(confirm.queue_free)
-	if is_instance_valid(game._coin_shop) and is_instance_valid(game._coin_shop._dialog) and game._coin_shop._dialog.visible:
-		game._coin_shop._dialog.add_child(confirm)
-	else:
-		game.add_child(confirm)
+	game.add_child(confirm)
 	confirm.popup_centered_clamped(Vector2i(600,760))
 
-func _button(parent: Control,title: String,action: Callable,disabled := false,keep_open := false) -> void:
+func _button(parent: Control,title: String,action: Callable,disabled := false,keep_open := false) -> Button:
 	var button := game._make_menu_button(title)
 	button.custom_minimum_size = Vector2(0,92)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -343,6 +345,7 @@ func _button(parent: Control,title: String,action: Callable,disabled := false,ke
 		action.call()
 	)
 	parent.add_child(button)
+	return button
 
 func _notice(text: String) -> void:
 	if _operation_busy:
@@ -440,11 +443,6 @@ func _apply(profile: Dictionary) -> void:
 	_set_owner(account.user_id)
 	account.applied_download(profile)
 	get_tree().reload_current_scene()
-
-func _spend(kind: String) -> void:
-	if not _begin_operation("Confirming your supply…"): return
-	await spend_supply(kind,int(_supplies.get(kind,{}).get("price",-1)),false)
-	_end_operation()
 
 func _begin_operation(caption: String) -> bool:
 	if _operation_busy: return false

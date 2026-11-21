@@ -169,11 +169,29 @@ static func finish_portrait(progress: ConfigFile, slot: int, now: int) -> Dictio
 			return {}
 	progress.set_value("daily", "attempt", {})
 	progress.set_value("daily", "last_seen", now)
-	var collection: Dictionary = progress.get_value("daily", "portraits", {})
-	collection[str(attempt.portrait)] = int(collection.get(str(attempt.portrait), 0)) + 1
+	var collection: Dictionary = normalize_portrait_collection(progress.get_value("daily", "portraits", {}))
+	var key := portrait_key(str(attempt.portrait))
+	collection[key] = int(collection.get(key, 0)) + 1
 	progress.set_value("daily", "portraits", collection)
 	var daily := stamp(progress, now)
 	return {"coins": int(attempt.get("coins", settings().portrait_coins)) + int(daily.get("coins", 0)), "streak": int(progress.get_value("daily", "streak", 0)), "booster": str(attempt.get("booster", "")), "points": int(attempt.get("points", count * int(settings().get("portrait_points_per_piece", 25))))}
+
+
+static func portrait_key(path: String) -> String:
+	return "portrait_" + path.to_utf8_buffer().hex_encode()
+
+
+static func portrait_count(collection: Dictionary, path: String) -> int:
+	return maxi(int(collection.get(portrait_key(path), 0)), int(collection.get(path, 0)))
+
+
+static func normalize_portrait_collection(collection: Dictionary) -> Dictionary:
+	var normalized: Dictionary = {}
+	for raw_key in collection:
+		var key := str(raw_key)
+		var safe_key := key if key.begins_with("portrait_") else portrait_key(key)
+		normalized[safe_key] = maxi(int(normalized.get(safe_key, 0)), int(collection[raw_key]))
+	return normalized
 
 
 static func puzzle_for_slot(slot: int) -> Dictionary:

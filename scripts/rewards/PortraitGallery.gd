@@ -66,7 +66,7 @@ func _offer_auto_save() -> void:
 
 func save_collection(portrait: String, progress: ConfigFile) -> void:
 	var collection: Dictionary = progress.get_value("daily","portraits",{})
-	if int(collection.get(portrait,0)) <= 0 or portrait not in DailyActivities.settings().portraits:
+	if DailyActivities.portrait_count(collection, portrait) <= 0 or portrait not in DailyActivities.settings().portraits:
 		return
 	var id := portrait.get_file().get_basename()+"_collection"
 	_state.set_value("completed",id,{"portrait":portrait,"slot":-1})

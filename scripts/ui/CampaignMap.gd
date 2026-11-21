@@ -8,7 +8,6 @@ signal daily_rewards_requested
 
 var _daily_progress: ConfigFile
 var _daily_label: Label
-var _portrait_button: Button
 var _daily_tick := 0.0
 
 
@@ -22,8 +21,6 @@ func _process(delta: float) -> void:
 		return
 	_daily_tick = 1.0
 	var now := TimeHelper.current_unix_time()
-	_portrait_button.text = ""
-	_portrait_button.hide()
 	var stamped := DailyActivities.day_at(now) == int(_daily_progress.get_value("daily", "last_day", -1))
 	_daily_label.text = "%d days on the case | %s" % [int(_daily_progress.get_value("daily", "streak", 0)), "Briefing complete" if stamped else "Daily briefing ready"]
 
@@ -58,6 +55,8 @@ var _level_positions: Dictionary = {}
 var _map_scroll: ScrollContainer
 var _map_canvas: Control
 var _visible_chapters: Dictionary = {}
+var _touch_drag_active := false
+var _touch_drag_scrolling := false
 
 
 func configure(route_name: String, level_records: Array[Dictionary], highest_unlocked_level: int = 1, completed_levels: Dictionary = {}) -> void:
@@ -73,10 +72,30 @@ func get_level_screen_rect(level_id: int) -> Rect2:
 
 
 func _ready() -> void:
+	set_process_input(true)
 	_map_width = get_viewport_rect().size.x
 	_chapter_height = maxf(2200.0, _map_width * 3.0)
 	_group_levels_into_chapters()
 	_build_map()
+
+
+func _input(event: InputEvent) -> void:
+	if _map_scroll == null:
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touch_drag_active = _map_scroll.get_global_rect().has_point(event.position)
+			_touch_drag_scrolling = false
+		else:
+			_touch_drag_active = false
+			_touch_drag_scrolling = false
+	elif event is InputEventScreenDrag and _touch_drag_active:
+		if absf(event.relative.y) > 1.0:
+			_touch_drag_scrolling = true
+		if _touch_drag_scrolling:
+			var bar := _map_scroll.get_v_scroll_bar()
+			bar.value = clampf(bar.value - event.relative.y * 1.35, bar.min_value, bar.max_value - bar.page)
+			get_viewport().set_input_as_handled()
 
 
 func _group_levels_into_chapters() -> void:
@@ -130,7 +149,7 @@ func _build_map() -> void:
 	scroll.name = "CampaignScroll"
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_top = 118.0
-	scroll.offset_bottom = -352.0
+	scroll.offset_bottom = -194.0
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	add_child(scroll)
@@ -168,48 +187,42 @@ func _build_map() -> void:
 	add_child(header)
 	var title := Label.new()
 	title.text = "THE SEARCH FOR ETHAN"
-	title.position = Vector2(70, 10)
-	title.size = Vector2(_map_width - 140, 40)
+	title.position = Vector2(112, 10)
+	title.size = Vector2(_map_width - 124, 40)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", Color("#fff1ca"))
 	header.add_child(title)
 	var subtitle := Label.new()
 	subtitle.text = "TRAIL: " + _route_name.to_upper()
-	subtitle.position = Vector2(70, 54)
-	subtitle.size = Vector2(_map_width - 140, 36)
+	subtitle.position = Vector2(112, 54)
+	subtitle.size = Vector2(_map_width - 124, 36)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 32)
 	subtitle.add_theme_color_override("font_color", Color("#d6e8c8"))
 	header.add_child(subtitle)
 	var back := MobileGameUI.button(header, "<", back_requested.emit, MobileGameUI.PURPLE)
-	back.position = Vector2(12, 12)
-	back.size = Vector2(94, 92)
+	back.position = Vector2(12, 18)
+	back.size = Vector2(82, 78)
 
 	var footer_background := ColorRect.new()
 	footer_background.color = Color("#102c2b")
 	footer_background.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	footer_background.offset_top = -352
+	footer_background.offset_top = -194
 	add_child(footer_background)
 	var footer := VBoxContainer.new()
 	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	footer.offset_top = -342
-	footer.offset_bottom = -160
+	footer.offset_top = -190
+	footer.offset_bottom = -162
 	footer.offset_left = 16
 	footer.offset_right = -16
 	footer.add_theme_constant_override("separation", 5)
 	add_child(footer)
-	var pages := HBoxContainer.new()
-	footer.add_child(pages)
-	pages.add_theme_constant_override("separation", 12)
-	MobileGameUI.button(pages, "My case", scroll_to_level.bind(_highest_unlocked_level))
-	MobileGameUI.button(pages, "Ahead >", scroll_chapters.bind(1))
-	_portrait_button = MobileGameUI.button(footer, "Restore portrait", portrait_requested.emit)
-	_portrait_button.hide()
 	_daily_label = Label.new()
 	_daily_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_daily_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_daily_label.add_theme_font_size_override("font_size", 32)
+	_daily_label.add_theme_font_size_override("font_size", 23)
+	_daily_label.add_theme_color_override("font_color", Color("#f6e8bf"))
 	footer.add_child(_daily_label)
 
 

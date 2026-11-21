@@ -78,11 +78,11 @@ func _show_outcome(won: bool, reward_text := "") -> void:
 	MobileGameUI.display_label(column, "Evidence restored!" if won else "Time to return to the case", 44)
 	var picture := MobileGameUI.image(column, str(_attempt.portrait), Vector2(160, 160))
 	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	MobileGameUI.label(column, reward_text if won else "This challenge has ended. Your investigation is ready to continue.", 30)
+	MobileGameUI.label(column, reward_text if won else "This challenge has ended. Your investigation is ready to continue.", 34)
 	MobileGameUI.button(column, "CONTINUE INVESTIGATION", closed.emit)
 	if won:
 		MobileGameUI.button(column, "SAVE PICTURE", save_requested.emit, MobileGameUI.PINK)
-	_gallery_message = MobileGameUI.label(column, "", 26)
+	_gallery_message = MobileGameUI.label(column, "", 32)
 
 
 func configure(attempt: Dictionary) -> void:

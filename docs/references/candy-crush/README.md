@@ -18,6 +18,8 @@ single recorded app session. Some examples are historical or promotional.
 | [chocolate-box-intro.jpeg](chocolate-box-intro.jpeg) | Historical task-selection screen: illustrated choices, visible rewards, brief instruction, information/close controls | [King Community example](https://community.king.com/en/candy-crush-saga/discussion/394289/chocolate-box) |
 | [adventure-path.png](adventure-path.png) | Promotional image with an alternate map; not a playable walkthrough | [King Adventure Path explanation](https://community.king.com/en/candy-crush-saga/discussion/422242/what-is-adventure-path) |
 | [events-hub.jpeg](events-hub.jpeg) | Historical photographed events hub: distinct tiles, counters and availability timers; includes older Daily Win | [King Community example](https://community.king.com/en/candy-crush-saga/discussion/431808/candy-royale) |
+| [bottom-tabs-walkthrough-2026-11-21.mp4](bottom-tabs-walkthrough-2026-11-21.mp4) | User-provided 88-second phone recording: winding map, then Events, Social, Booster Wheel and Shop tabs. Internal visual reference only; do not reuse game art or branding. | Captured from the user's phone for this project |
+| [level-1796-gameplay-2026-11-21.mp4](level-1796-gameplay-2026-11-21.mp4) | User-provided 90-second level 1796 session: bright booster tray choices open focused action screens that guide what to use next. Internal visual reference only; do not reuse game art or branding. | Captured from the user's phone for this project |
 
 Exact download URLs, in the same order:
 

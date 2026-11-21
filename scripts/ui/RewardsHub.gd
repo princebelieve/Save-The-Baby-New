@@ -32,7 +32,7 @@ func _ready() -> void:
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24)
+		margin.add_theme_constant_override("margin_" + side, 24 if side != "bottom" else 174)
 	add_child(margin)
 	var column := MobileGameUI.column(margin, 16)
 	var header := HBoxContainer.new()
@@ -107,7 +107,7 @@ func _home() -> void:
 	var collection: Dictionary = _progress.get_value("daily", "portraits", {})
 	var collected := 0
 	for path in DailyActivities.settings().portraits:
-		if int(collection.get(str(path), 0)) > 0: collected += 1
+		if DailyActivities.portrait_count(collection, str(path)) > 0: collected += 1
 	MobileGameUI.button(_body, "Evidence archive  %d / %d  >" % [collected, DailyActivities.settings().portraits.size()], func(): _open("album"))
 	MobileGameUI.button(_body, "Field objectives  >", func(): _open("goals"), MobileGameUI.PURPLE)
 	var pending: Dictionary = _progress.get_value("daily", "supply_rewards", {})
@@ -174,7 +174,7 @@ func _portrait_path() -> String:
 
 func _portrait_count() -> int:
 	var collection: Dictionary = _progress.get_value("daily", "portraits", {})
-	return int(collection.get(_portrait_path(), 0))
+	return DailyActivities.portrait_count(collection, _portrait_path())
 
 
 func _portrait_name() -> String:
