@@ -45,4 +45,4 @@ Build on the current working changes. Use the November 21 release commit as a co
 - [ ] Restore Render account diagnostics through a supported MCP client; the current ChatGPT callback is rejected as unregistered before Render account authorization.
 - [ ] Play the chapter on Android with and without a connection; verify ads, purchases, and one online-gated loss recovery.
 - [ ] Verify that existing player progress, inventory, and purchases survive an upgrade.
-- [ ] Review the exact files to commit, verify the destination branch, and push tested changes when needed.
+- [x] Review the exact files, verify `main`, and push the tested development checkpoint (`62d43b4`).
