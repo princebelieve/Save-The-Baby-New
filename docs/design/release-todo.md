@@ -41,7 +41,8 @@ Build on the current working changes. Use the November 21 release commit as a co
 
 - [x] Run all 24 Godot suites with failure detection; validate campaign/story progression, difficulty, purchases, ads, UI, and API behavior.
 - [x] Run the server test suite (24/24) and source JSON validation.
-- [ ] Check the live Render API (`/health`, authenticated `/v1/catalog`) and GitHub remote from a networked environment; this workspace shell cannot reach either HTTPS host.
+- [x] Verify GitHub `main` and the live Render `/health` endpoint (`200`, `{"ok":true}`) through the approved network path.
+- [ ] Verify the authenticated `/v1/catalog` with a Play tester account; it cannot be checked without a signed-in game account.
 - [ ] Restore Render account diagnostics through a supported MCP client; the current ChatGPT callback is rejected as unregistered before Render account authorization.
 - [ ] Play the chapter on Android with and without a connection; verify ads, purchases, and one online-gated loss recovery.
 - [ ] Verify that existing player progress, inventory, and purchases survive an upgrade.
