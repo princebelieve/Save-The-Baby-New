@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "An independent source establishes the receipt's time.",
+  "description": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 1000,
   "metadata": {
@@ -40,7 +40,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
     "seed": 8660903,
     "recommended_booster": "rocket",
     "scout_supply": false,
@@ -68,7 +68,7 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 30
   },
   "name": "The Time We Can Prove 10",
   "objectives": [
@@ -81,11 +81,16 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 1,
         "y": 4,
-        "inventory_only": false
+        "inventory_only": false,
+        "required_tile": "KEY",
+        "after_clear": [
+          5,
+          6
+        ]
       },
       {
         "health": 2,
@@ -94,16 +99,19 @@
         "y": 3
       },
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 5,
-        "y": 5
+        "y": 5,
+        "required_tile": "KEY"
       },
       {
         "health": 1,
         "type": "chain",
         "x": 5,
-        "y": 6
+        "y": 6,
+        "requires_special": true,
+        "inventory_only": true
       },
       {
         "health": 1,
@@ -150,8 +158,9 @@
     "after_level": "serial095_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the time we can prove advances.",
-    "briefings": {}
+    "win_outcome": "The independent receipt fixes the time of the instruction. Amara can give the review a timeline it can actually verify.",
+    "briefings": {},
+    "achieves_objective": "Authenticate the receipt and its time completed."
   },
   "tile_pool": {
     "tiles": [

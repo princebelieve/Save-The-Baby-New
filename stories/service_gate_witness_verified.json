@@ -1,0 +1,50 @@
+{
+  "story_id": "service_gate_witness_verified",
+  "title": "The Gate Was Open",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/river_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "service_gate_witness_verified",
+      "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The witness heard the gate move before Victor reached it. Someone was already there to hold it open."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then there was still time for that person to stop him."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'm going to check exactly what the witness saw once he came through. Her window faced the open gate."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 1,
+    "season_title": "The Door That Never Opened",
+    "episode": 9,
+    "episode_id": 9,
+    "campaign_levels": "131-135",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_008_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

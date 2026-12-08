@@ -23,6 +23,7 @@ func run() -> void:
 	game._finish_tutorial()
 	game._current_level_id = 67
 	await game._show_level_result(true)
+	check(not game._board.visible, "winning board leaves the play area before the result")
 	game._portrait_continuation = game._next_level_after_win
 	game._show_portrait_attempt({"portrait":str(DailyActivities.settings().portraits[0]),"slot":1,"pieces":[0,1,2,3,4,5,6,7,8],"deadline":TimeHelper.current_unix_time()+120})
 	game._portrait_puzzle.show_reward(15,1)
@@ -61,6 +62,17 @@ func run() -> void:
 			while game._board.is_locked() and Time.get_ticks_msec() < deadline:
 				await get_tree().process_frame
 			check(not game._board.is_locked(),"first move finishes after restored Play")
+		game._board._remaining_moves = 0
+		game._moves_remaining = 0
+		game._objective_type = "COLLECT_ITEMS"
+		game._objective_target = "KEY"
+		game._evidence_goal = 5
+		game._evidence_count = 3
+		await game._show_level_result(false)
+		check(game._board.visible, "failed board remains available for a continue")
+		var result_labels := game._result_layer.find_children("*", "Label", true, false)
+		check(result_labels.any(func(label: Label) -> bool: return label.text.contains("Collect 2 more key tiles")),
+			"failure card shows the unfinished objective without opening the summary")
 	game.queue_free()
 	await get_tree().process_frame
 	print("CONTINUATION_CHECKS: %d failures" % failures)

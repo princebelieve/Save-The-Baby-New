@@ -109,6 +109,11 @@ func _run() -> void:
 	tools.reset_daily()
 	check(not game._campaign_progress.has_section("daily"),"daily reset clears only test daily state")
 	check(tools.jump_to(51,"police",true),"story-inclusive jump accepted")
+	if is_instance_valid(game._chapter_layer):
+		var chapter_intro: Control = game._chapter_layer.get_child(0)
+		check(str(chapter_intro.details.get("chapter_title", "")) == "The Borrowed Credential", "story-inclusive jump shows the selected chapter introduction first")
+		chapter_intro.continued.emit()
+		for frame in 4: await get_tree().process_frame
 	check(game._pending_story_id == "serial001_intro","story-inclusive jump opens chosen episode")
 	game.queue_free()
 	await get_tree().create_timer(2.3).timeout

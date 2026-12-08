@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Lami gives corroborating evidence and remains available.",
+  "description": "Lami gives corroborating evidence and remains available. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 350,
   "metadata": {
@@ -94,7 +94,8 @@
         "health": 1,
         "type": "tape",
         "x": 1,
-        "y": 3
+        "y": 3,
+        "inventory_only": true
       },
       {
         "health": 1,

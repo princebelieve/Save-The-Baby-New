@@ -22,8 +22,38 @@ func _run() -> void:
 	_check_recovery()
 	for id in range(100,1051,50):
 		var data := JsonLoader.load_file("res://levels/level%03d.json" % id)
-		check(not bool(data.obstacles.items[0].get("inventory_only",false)),"Milestone %d can be completed without inventory boosters" % id)
+		var gates: Array = data.obstacles.items.filter(func(item): return bool(item.get("inventory_only", false)))
+		check(gates.size() == 1,"Critical Case %d has exactly one tray-only seal" % id)
+		if gates.size() == 1:
+			var gate: Dictionary = gates[0]
+			check(int(gate.get("health",0)) == 1,"Critical Case %d opens with one tray-booster hit" % id)
+			check(not gate.has("required_tile") and not gate.has("requires_direct_match") and not gate.has("after_clear"),"Critical Case %d tray seal has no conflicting match or prerequisite rule" % id)
+		check(str(data.description).contains("TRAY ONLY"),"Critical Case %d explains its tray-only seal before play" % id)
+		check(str(data.description).contains("Online connection required to use tray boosters"),"Critical Case %d discloses the connection requirement before play" % id)
 		check(str(data.difficulty) == "CRITICAL_CASE","Challenge uses the investigation's own Critical Case label")
+	var factory_gate := JsonLoader.load_file("res://levels/level049.json")
+	var gated_traps: Array = factory_gate.obstacles.items.filter(func(item): return bool(item.get("inventory_only", false)))
+	check(gated_traps.size() == 1 and str(factory_gate.metadata.recommended_booster) == "bomb", "Factory level 49 teaches one visible tray-booster gate with a matching shop recommendation")
+	var gate_board := Board.new()
+	add_child(gate_board)
+	check(gate_board.initialize(factory_gate), "Factory level 49 initializes its tray gate")
+	var tray_cell := Vector2i(int(gated_traps[0].x),int(gated_traps[0].y))
+	var tray_obstacle: Obstacle = gate_board._obstacles.get(tray_cell)
+	var tray_badge_visible := false
+	if tray_obstacle != null:
+		for child in tray_obstacle.get_children():
+			if child is Label and (child as Label).text == "TRAY":
+				tray_badge_visible = true
+	check(tray_badge_visible,"The blocked cell visibly names the tray action")
+	var gate_offer := gate_board.suggest_tray_booster({"rocket": 1, "bomb": 1, "thunder": 1}, -1, true, Vector2i(999, 999), false)
+	check(bool(gate_offer.get("gate_only", false)), "Loss recovery can offer a tray tool for the gate when one booster cannot finish the full case")
+	gate_board.queue_free()
+	await get_tree().process_frame
+	var generated_gate := preload("res://tools/CampaignLevelBuilder.gd").generate(1100)
+	check(generated_gate.is_empty(), "Campaign builder refuses cases beyond the configured final level")
+	generated_gate = preload("res://tools/CampaignLevelBuilder.gd").generate(1050)
+	var generated_seals: Array = generated_gate.obstacles.items.filter(func(item): return bool(item.get("inventory_only", false)))
+	check(generated_seals.size() == 1 and str(generated_gate.description).contains("TRAY ONLY"), "Campaign builder preserves the mandatory, disclosed milestone gate")
 	for kind in ["rocket","bomb","thunder"]:
 		await _check_seal(kind)
 	await _check_game()
@@ -80,7 +110,7 @@ func _check_recovery() -> void:
 
 func _check_seal(kind: String) -> void:
 	var data := JsonLoader.load_file("res://levels/level100.json")
-	# Retain coverage of the optional seal mechanic without requiring it in campaign levels.
+	# Exercise each eligible tray tool against the same strict seal rule used in the campaign.
 	data.obstacles.items[0]["inventory_only"] = true
 	data.obstacles.items[0]["health"] = 1
 	var seal: Dictionary = data.obstacles.items[0]
@@ -95,7 +125,7 @@ func _check_seal(kind: String) -> void:
 	check(not board.use_booster_at("ethan",cell),"Ethan cannot be placed over a blocker")
 	check(board._obstacles.has(cell),"Placing a wildcard cannot erase reinforced blockers")
 	await board._resolve_external_clear(board.get_all_tiles(),kind,true,[],false)
-	check(not board._obstacles.has(cell),"Board-created " + kind + " opens the same seal as its tray counterpart")
+	check(board._obstacles.has(cell),"Board-created " + kind + " cannot open an inventory-only seal")
 	board.queue_free()
 	await get_tree().process_frame
 	board = Board.new()

@@ -3,13 +3,14 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "The stallholder saw the vehicle wait beside the repair shop, then heard someone answer a phone. The shop camera faces that spot and has a microphone."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Introduce a seal opened by a matching clue beside it. The next case requires the player to make that match directly.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -26,8 +27,67 @@
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [[0,0],[0,1],[7,6],[7,7]],
-        "rows": 8
+        "blocked_cells": [
+            [
+                3,
+                0
+            ],
+            [
+                3,
+                1
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                3,
+                7
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                4,
+                6
+            ],
+            [
+                4,
+                7
+            ]
+        ],
+        "rows": 8,
+        "route_cells": [
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                4,
+                3
+            ],
+            [
+                5,
+                3
+            ],
+            [
+                6,
+                3
+            ]
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -58,7 +118,12 @@
         {
             "type": "COLLECT_ITEMS",
             "target": "RECORDER",
-            "amount": 33
+            "amount": 30
+        },
+        {
+            "type": "OPEN_ROUTE",
+            "target": "LOCK",
+            "amount": 0
         }
     ],
     "audio": {
@@ -77,7 +142,7 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Open the market lane and collect 30 recorder tiles. Break the chain at the entrance and clear a recorder beside the far seal.",
     "tutorial": {
         "enabled": false,
         "steps": []
@@ -86,7 +151,7 @@
         "items": [
             {
                 "x": 1,
-                "y": 4,
+                "y": 3,
                 "type": "chain",
                 "health": 2
             },
@@ -94,16 +159,18 @@
                 "x": 6,
                 "y": 3,
                 "type": "lock",
-                "health": 1
+                "health": 1,
+                "required_tile": "RECORDER"
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 31
+        "total": 28
     },
     "rewards": {
         "powerups": [],

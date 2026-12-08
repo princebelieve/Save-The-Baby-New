@@ -106,15 +106,19 @@ func run() -> void:
 		tile.set_meta("powerup_kind", kinds[index])
 	var sequence: Array[String] = []
 	game.victory_bonus_step.connect(func(kind, _points): sequence.append(kind))
+	game.victory_bonus_step.connect(func(_kind, _points):
+		game._show_pause_menu(true)
+		check(game._pause_layer == null and not get_tree().paused, "focus-loss pause cannot interrupt victory"))
 	if "--capture" in OS.get_cmdline_user_args():
 		game.victory_bonus_step.connect(func(kind, _points):
 			if kind != "move": capture(kind))
 	var before_lives := game._economy_manager.get_lives()
+	var before_tiles := board.get_all_tiles().size()
 	await game._play_board_clear_celebration()
 	check(sequence == ["move","move","move","rocket","bomb","thunder"], "moves count down before boosters fire individually in board order")
 	check(game._current_level_points >= 1050, "remaining moves and boosters contribute bonus points")
 	check(game._clear_bonus_coins == 15, "three remaining boosters earn the established coin bonus")
-	check(board.get_all_tiles().is_empty(), "board clears only after the bonus sequence")
+	check(board.get_all_tiles().size() == before_tiles, "victory effects leave the settled board intact")
 	check(game._economy_manager.get_lives() == before_lives, "victory effects never consume a life")
 	var awarded := game._current_level_points
 	await game._play_board_clear_celebration()

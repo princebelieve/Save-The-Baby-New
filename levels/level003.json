@@ -1,5 +1,6 @@
 {
     "story": {
+        "win_outcome": "Footprints run from the house toward the garden gate. The path bends out of sight before it reaches the latch.",
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
@@ -9,7 +10,7 @@
         "chapter_end_level": 8,
         "map_landmark": "tree_bush_topdown_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Teach marked routes with one-hit tape in two separated parts of the board.",
         "author": "Save The Baby",
         "chapter_title": "Amara's Home",
         "map_background": "garden_map_tile_cutout.png",
@@ -27,7 +28,8 @@
         "tile_size": 64,
         "locked_cells": [],
         "blocked_cells": [],
-        "rows": 8
+        "rows": 8,
+        "route_cells": [[1, 2], [2, 2], [3, 2], [3, 3], [3, 4], [4, 4], [5, 4], [5, 5], [5, 6]]
     },
     "powerups": {
         "enabled": false,
@@ -52,9 +54,9 @@
     "difficulty": "STANDARD",
     "objectives": [
         {
-            "type": "COLLECT_ITEMS",
-            "target": "KEY",
-            "amount": 34
+            "type": "OPEN_ROUTE",
+            "target": "TAPE",
+            "amount": 0
         }
     ],
     "audio": {
@@ -69,20 +71,24 @@
         "time_limit": 0,
         "available_boosters": []
     },
-    "description": "Follow David's trail through Amara's Home and gather the evidence that can lead to Ethan.",
+    "description": "Follow the footprints. Make matches on or beside the two tape strips to open the marked path.",
     "tutorial": {
         "enabled": false,
         "steps": []
     },
     "obstacles": {
-        "items": []
+        "required_clears": 0,
+        "items": [
+            {"type": "tape", "x": 2, "y": 2, "health": 1},
+            {"type": "tape", "x": 5, "y": 6, "health": 1}
+        ]
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 24
+        "total": 20
     },
     "rewards": {
         "powerups": [],

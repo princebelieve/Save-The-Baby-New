@@ -14,9 +14,35 @@
     "locked_cells": [],
     "rows": 7,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Collect the phone records and open the marked passage. Clear a phone beside the seal.",
   "difficulty": "MEDIUM",
   "level_id": 89,
   "metadata": {
@@ -47,7 +73,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 28
   },
   "name": "A House Remembered 09",
   "objectives": [
@@ -55,6 +81,11 @@
       "amount": 24,
       "target": "PHONE",
       "type": "COLLECT_ITEMS"
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
@@ -69,7 +100,8 @@
         "health": 1,
         "type": "lock",
         "x": 5,
-        "y": 2
+        "y": 2,
+        "required_tile": "PHONE"
       },
       {
         "health": 1,
@@ -83,7 +115,8 @@
         "x": 5,
         "y": 5
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +149,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
+    "win_outcome": "The contact record confirms how the office reached the staff member. David can check the number against the maintenance invoice.",
     "briefings": {}
   },
   "tile_pool": {

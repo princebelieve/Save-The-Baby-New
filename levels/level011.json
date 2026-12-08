@@ -3,13 +3,14 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "A print on a discarded route card gives Morris something to compare. The card lists the village bus stop, where David can check the timetable."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Apply the bridge's blast rule without a starting rocket, then finish the fingerprint search.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -26,8 +27,75 @@
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8
+        "blocked_cells": [
+            [
+                3,
+                0
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                3,
+                1
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                3,
+                5
+            ],
+            [
+                4,
+                5
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                4,
+                6
+            ],
+            [
+                3,
+                7
+            ],
+            [
+                4,
+                7
+            ]
+        ],
+        "rows": 8,
+        "route_cells": [
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                4,
+                3
+            ],
+            [
+                5,
+                3
+            ],
+            [
+                6,
+                3
+            ]
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -58,7 +126,12 @@
         {
             "type": "COLLECT_ITEMS",
             "target": "FINGERPRINT",
-            "amount": 35
+            "amount": 28
+        },
+        {
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0
         }
     ],
     "audio": {
@@ -77,7 +150,7 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Open the narrow lane and recover 28 fingerprint tiles. Use a blast on the chain and clear a fingerprint beside the latch.",
     "tutorial": {
         "enabled": false,
         "steps": []
@@ -94,16 +167,37 @@
                 "x": 3,
                 "y": 3,
                 "type": "chain",
-                "health": 2
+                "health": 1,
+                "requires_special": true
+            },
+            {
+                "x": 4,
+                "y": 3,
+                "type": "lock",
+                "health": 1,
+                "required_tile": "FINGERPRINT"
+            },
+            {
+                "x": 4,
+                "y": 2,
+                "type": "tape",
+                "health": 1
+            },
+            {
+                "x": 3,
+                "y": 4,
+                "type": "tape",
+                "health": 1
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 27
+        "total": 25
     },
     "rewards": {
         "powerups": [],

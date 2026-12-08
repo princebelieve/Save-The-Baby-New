@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "He met an intermediary there before Adrian died."
+          "text": "The witness remembers Victor meeting an intermediary before Adrian died. She pointed out the same meeting in this photograph."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "There is a photograph. Let's establish its date before we accuse anyone."
+          "text": "The photograph has no date written on it. Let's establish when it was taken before we name anyone."
         }
       ],
       "choices": []
@@ -46,6 +46,7 @@
     "known_before": "episode_013_resolved",
     "unlocks_fact": "episode_014_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Victor met an estate intermediary before Adrian died."
+    "evidence_summary": "Victor met an estate intermediary before Adrian died.",
+    "completes_mission": true
   }
 }

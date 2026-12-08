@@ -1,156 +1,225 @@
 {
-  "story": {
-    "return_to_map": true,
-    "after_level": "season07",
-    "before_level": "",
-    "first_clear": ""
-  },
-  "metadata": {
-    "chapter_end_level": 40,
-    "map_landmark": "bush_topdown_variant_cutout.png",
-    "version": 1,
-    "notes": "Academy progression: teach before availability, then practice and mastery.",
-    "author": "Save The Baby",
-    "chapter_title": "Forest Path",
-    "map_background": "river_waterfall_map_tile_cutout.png",
-    "chapter_start_level": 31,
-    "chapter_id": 5,
-    "map_props": [
-      "bush_topdown_variant_cutout.png",
-      "tree_bush_topdown_cutout.png"
+    "story": {
+        "return_to_map": true,
+        "after_level": "season07",
+        "before_level": "",
+        "first_clear": "",
+        "achieves_objective": "Waterfall service path open. The company mark is verified.",
+        "win_outcome": "The mark matches the service company in the ranger's record. Find out who originally arranged its access."
+    },
+    "metadata": {
+        "chapter_end_level": 40,
+        "map_landmark": "bush_topdown_variant_cutout.png",
+        "version": 1,
+        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "author": "Save The Baby",
+        "chapter_title": "Forest Path",
+        "map_background": "river_waterfall_map_tile_cutout.png",
+        "chapter_start_level": 31,
+        "chapter_id": 5,
+        "map_props": [
+            "bush_topdown_variant_cutout.png",
+            "tree_bush_topdown_cutout.png"
+        ],
+        "balance_version": 2,
+        "balance_revision": 1,
+        "balance_base_moves": 32,
+        "balance_reinforced_cells": [
+            {
+                "x": 5,
+                "y": 2,
+                "health": 1
+            }
+        ]
+    },
+    "board": {
+        "columns": 8,
+        "spawn_points": [],
+        "tile_size": 64,
+        "locked_cells": [],
+        "blocked_cells": [
+            [
+                3,
+                0
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                3,
+                1
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                4,
+                6
+            ],
+            [
+                3,
+                7
+            ],
+            [
+                4,
+                7
+            ]
+        ],
+        "rows": 8,
+        "route_cells": [
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                3,
+                4
+            ],
+            [
+                4,
+                4
+            ],
+            [
+                5,
+                4
+            ],
+            [
+                6,
+                4
+            ]
+        ],
+        "starting_specials": [
+            {
+                "cell": [
+                    2,
+                    3
+                ],
+                "kind": "rocket"
+            }
+        ]
+    },
+    "powerups": {
+        "enabled": true,
+        "available": [
+            "ROCKET",
+            "BOMB",
+            "THUNDER"
+        ]
+    },
+    "tile_pool": {
+        "tiles": [
+            "key",
+            "phone",
+            "fingerprint",
+            "recorder",
+            "clock",
+            "ethan",
+            "detective",
+            "victor"
+        ],
+        "weights": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            1,
+            1,
+            1
+        ]
+    },
+    "difficulty": "STANDARD",
+    "objectives": [
+        {
+            "type": "COLLECT_ITEMS",
+            "target": "KEY",
+            "amount": 27
+        },
+        {
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0
+        }
     ],
-    "balance_version": 2,
-    "balance_revision": 1,
-    "balance_base_moves": 32,
-    "balance_reinforced_cells": [
-      {
-        "x": 5,
-        "y": 2,
-        "health": 1
-      }
-    ]
-  },
-  "board": {
-    "columns": 8,
-    "spawn_points": [],
-    "tile_size": 64,
-    "locked_cells": [],
-    "blocked_cells": [],
-    "rows": 8
-  },
-  "powerups": {
-    "enabled": true,
-    "available": [
-      "ROCKET",
-      "BOMB",
-      "THUNDER"
-    ]
-  },
-  "tile_pool": {
-    "tiles": [
-      "key",
-      "phone",
-      "fingerprint",
-      "recorder",
-      "clock",
-      "ethan",
-      "detective",
-      "victor"
-    ],
-    "weights": [
-      18,
-      18,
-      18,
-      18,
-      18,
-      1,
-      1,
-      1
-    ]
-  },
-  "difficulty": "STANDARD",
-  "objectives": [
-    {
-      "type": "COLLECT_ITEMS",
-      "target": "KEY",
-      "amount": 30
-    }
-  ],
-  "audio": {
-    "music": "",
-    "victory": "",
-    "game_over": ""
-  },
-  "level_id": 35,
-  "settings": {
-    "allow_shuffle": true,
-    "allow_boosters": true,
-    "time_limit": 0,
-    "available_boosters": [
-      "rocket",
-      "bomb",
-      "thunder",
-      "ethan"
-    ]
-  },
-  "description": "Follow David's trail through Forest Path and gather the evidence that can lead to Ethan.",
-  "tutorial": {
-    "enabled": false,
-    "steps": []
-  },
-  "obstacles": {
-    "items": [
-      {
-        "x": 5,
-        "y": 2,
-        "type": "electric_trap",
-        "health": 2
-      },
-      {
-        "x": 3,
-        "y": 3,
-        "type": "chain",
-        "health": 1
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "type": "lock",
-        "health": 1
-      },
-      {
-        "x": 1,
-        "y": 4,
-        "type": "missile",
-        "health": 1
-      },
-      {
-        "x": 6,
-        "y": 3,
-        "type": "electric_trap",
-        "health": 1
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "type": "chain",
-        "health": 1
-      }
-    ]
-  },
-  "background": {
-    "parallax": false,
-    "image": "res://assets/sprites/backgrounds/dirt_board_background.jpeg"
-  },
-  "moves": {
-    "total": 30
-  },
-  "rewards": {
-    "powerups": [],
-    "perfect_bonus": 20,
-    "coins": 45,
-    "stars": 3,
-    "first_try_bonus": 10
-  },
-  "name": "The Waterfall Path"
+    "audio": {
+        "music": "",
+        "victory": "",
+        "game_over": ""
+    },
+    "level_id": 35,
+    "settings": {
+        "allow_shuffle": true,
+        "allow_boosters": true,
+        "time_limit": 0,
+        "available_boosters": [
+            "rocket",
+            "bomb",
+            "thunder",
+            "ethan"
+        ]
+    },
+    "description": "Clear the waterfall service path and recover the keys. Use a blast at chain 1, then make a direct key match at seal 2.",
+    "tutorial": {
+        "enabled": false,
+        "steps": []
+    },
+    "obstacles": {
+        "items": [
+            {
+                "x": 3,
+                "y": 3,
+                "type": "chain",
+                "health": 1,
+                "requires_special": true
+            },
+            {
+                "x": 4,
+                "y": 4,
+                "type": "lock",
+                "health": 1,
+                "required_tile": "KEY",
+                "requires_direct_match": true,
+                "after_clear": [
+                    3,
+                    3
+                ]
+            },
+            {
+                "x": 6,
+                "y": 5,
+                "type": "tape",
+                "health": 2
+            }
+        ],
+        "required_clears": 0
+    },
+    "background": {
+        "parallax": false,
+        "image": "res://assets/sprites/backgrounds/dirt_board_background.jpeg"
+    },
+    "moves": {
+        "total": 29
+    },
+    "rewards": {
+        "powerups": [],
+        "perfect_bonus": 20,
+        "coins": 45,
+        "stars": 3,
+        "first_try_bonus": 10
+    },
+    "name": "The Waterfall Path"
 }

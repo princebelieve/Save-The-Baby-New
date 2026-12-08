@@ -23,9 +23,35 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ]
   },
-  "description": "Morris examines water behind the bolted door.",
+  "description": "Open the marked bend and collect the keys. Clear a key beside the seal at the end of the bend.",
   "difficulty": "MEDIUM",
   "level_id": 73,
   "metadata": {
@@ -56,7 +82,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 28
   },
   "name": "Rain Inside 03",
   "objectives": [
@@ -64,6 +90,11 @@
       "amount": 24,
       "target": "KEY",
       "type": "COLLECT_ITEMS"
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
@@ -84,7 +115,8 @@
         "health": 1,
         "type": "lock",
         "x": 5,
-        "y": 4
+        "y": 4,
+        "required_tile": "KEY"
       },
       {
         "health": 1,
@@ -92,7 +124,8 @@
         "x": 3,
         "y": 5
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -125,7 +158,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into rain inside advances.",
+    "win_outcome": "The water runs across the bend rather than in through the bolted door.",
     "briefings": {}
   },
   "tile_pool": {

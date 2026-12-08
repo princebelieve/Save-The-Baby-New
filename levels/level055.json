@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Open the sealed backup and verify the access log. Collect 30 keys and clear six barriers. Make a direct key match beside the MATCH seal.",
   "difficulty": "HARD",
   "level_id": 55,
   "metadata": {
@@ -56,7 +56,7 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The Borrowed Credential 05",
   "objectives": [
@@ -84,7 +84,9 @@
         "health": 1,
         "type": "lock",
         "x": 4,
-        "y": 4
+        "y": 4,
+        "required_tile": "KEY",
+        "requires_direct_match": true
       },
       {
         "health": 1,
@@ -134,11 +136,12 @@
   },
   "story": {
     "before_level": "",
-    "after_level": "",
+    "after_level": "access_log_verified",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
-    "briefings": {}
+    "win_outcome": "The backup agrees with the exported log. Amara's name is attached to the credential, but the log gives David no proof that she used it.",
+    "briefings": {},
+    "achieves_objective": "Access log verified. The name identifies a credential."
   },
   "tile_pool": {
     "tiles": [

@@ -1,0 +1,50 @@
+{
+  "story_id": "stair_route_verified",
+  "title": "Below the Passage",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/river_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "stair_route_verified",
+      "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The stair is real. I came out below the doors we searched. From there I could see the service yard."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Would anyone in the garden have seen you come out?"
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "No. But the yard gate would still have to open. I'm going back to check the door and follow the route to that gate."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 1,
+    "season_title": "The Door That Never Opened",
+    "episode": 8,
+    "episode_id": 8,
+    "campaign_levels": "121-125",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_007_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

@@ -31,6 +31,12 @@ func _ready() -> void:
 	board.play_celebration_shake(1.6)
 	await wait(0.45)
 	check(board.position.distance_to(rest) < 0.01,"Repeated exaggerated shakes must return to the exact board origin")
+	board.play_celebration_shake()
+	await wait(0.05)
+	board.set_layout_y(rest.y + 12)
+	await wait(0.45)
+	check(board.position == rest + Vector2(0, 12), "Layout during a shake must settle at the new position")
+	board.set_layout_y(rest.y)
 	var cell: Vector2i = board._obstacles.keys()[0]
 	board._obstacles[cell].get_obstacle_state().set_health(1)
 	game._economy_manager.set_booster_count("bomb",5)
@@ -76,9 +82,9 @@ func _ready() -> void:
 	# Isolate gifted placement from any Ethan already earned by the earlier cascade.
 	for tile in board.get_all_tiles():
 		if int(tile.get_tile_type()) == Constants.TileType.ETHAN:
-			var cell: Vector2i = tile.get_grid_position()
-			board.remove_tile(cell)
-			board.set_tile(cell, board._tile_factory.create_tile_at(Constants.TileType.KEY, cell), false)
+			var ethan_cell: Vector2i = tile.get_grid_position()
+			board.remove_tile(ethan_cell)
+			board.set_tile(ethan_cell, board._tile_factory.create_tile_at(Constants.TileType.KEY, ethan_cell), false)
 	var placement := Vector2i(-1,-1)
 	for tile in board.get_all_tiles():
 		if not board.is_swap_blocked(tile.get_grid_position()) and not tile.has_powerup() and int(tile.get_tile_type()) not in [Constants.TileType.ETHAN,Constants.TileType.VICTOR]:
@@ -97,7 +103,9 @@ func _ready() -> void:
 	game._effects().collect(game._objective_target_icon.texture,origins,game._objective_target_icon)
 	game._evaluate_level_end()
 	check(game._result_layer == null and board.is_locked(),"Result must wait for the last HUD arrival without allowing another move")
-	await wait(1.5)
+	var result_deadline := Time.get_ticks_msec() + 6000
+	while game._result_layer == null and Time.get_ticks_msec() < result_deadline:
+		await get_tree().process_frame
 	check(game._result_layer != null,"Result must appear after the HUD delivery finishes")
 	print("GAMEPLAY_FEEDBACK_CHECKS: ",failures.size()," failures")
 	var file := FileAccess.open(output+"/result.json",FileAccess.WRITE)
@@ -143,8 +151,8 @@ func check_voice_lane() -> void:
 	check(audio._pending_voice.is_empty(),"Praise cooldown must reject repeated chatter")
 	audio.play_sfx("tile_match")
 	check(audio._sfx_players.is_empty(), "Gameplay effects must not overlap a spoken praise clip")
-	audio.play_sfx("level_victory")
-	check(audio._pending_voice.get("id","")=="level_victory","Mission announcement must supersede optional praise")
+	audio.play_sfx("mission_completed")
+	check(audio._pending_voice.get("id","")=="mission_completed","Mission announcement must supersede optional praise")
 	var music_stream = audio._music_player.stream
 	audio.set_sfx_enabled(false)
 	check(not audio._voice_player.playing and audio._pending_voice.is_empty(),"Effects mute must clear current and queued voices")

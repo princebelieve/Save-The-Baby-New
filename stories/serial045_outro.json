@@ -18,17 +18,22 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "We have a source inside the household now, not just a disputed copy."
+          "text": "Orena handed over the record herself. She waited until the door closed before pointing out the address."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "What does it name?"
+          "text": "A private receiving house. Is that somewhere a child would be taken?"
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "A private receiving house."
+          "text": "The record shows where the household arranged to receive someone. It leaves Ethan's name blank. We can check the address without telling anyone Orena gave it to us."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Find out who took delivery there. Orena has already risked enough."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_044_resolved",
     "unlocks_fact": "episode_045_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The team gains a durable source within the household."
+    "evidence_summary": "The team gains a durable source within the household.",
+    "completes_mission": true
   }
 }

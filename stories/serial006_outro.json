@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "It was stopped before it reached your account."
+          "text": "The dispatch record ends before delivery. The employee who filed the warning kept a copy with the timestamp."
         },
         {
           "speaker": "Amara",
@@ -29,6 +29,16 @@
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
           "text": "It says an old access permission was being used again."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then someone could enter before Ethan disappeared, and I was still bringing him there. Is that why they suspect the worker?"
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "His name is being passed around. We have a warning about reused access. Now we need to see whether the evidence puts him there at all."
         }
       ],
       "choices": []
@@ -46,6 +56,7 @@
     "known_before": "episode_005_resolved",
     "unlocks_fact": "episode_006_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "An employee reported reused access before the kidnapping."
+    "evidence_summary": "An employee reported reused access before the kidnapping.",
+    "completes_mission": true
   }
 }

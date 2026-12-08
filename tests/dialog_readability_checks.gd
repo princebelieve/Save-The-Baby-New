@@ -48,6 +48,17 @@ func close(window: AcceptDialog) -> void:
 		window.queue_free()
 	await settle()
 
+func inspect_shop(screen: Control) -> void:
+	await settle()
+	check(is_instance_valid(screen) and screen.visible, "shop opens")
+	if not is_instance_valid(screen): return
+	surfaces.append("shop")
+	check(game.get_viewport_rect().grow(2).encloses(screen.get_global_rect()), "shop surface fits the screen")
+	check(game._coin_shop._scroll != null and game._coin_shop._scroll.visible, "shop offers remain in a scrollable panel")
+	check(game._coin_shop._content.get_child_count() > 0, "shop displays its live offer or price status")
+	for button in game._coin_shop._content.find_children("*", "Button", true, false):
+		check(button.custom_minimum_size.y >= 70, "shop action has a touch target: " + button.text)
+
 func last_dialog() -> AcceptDialog:
 	var windows := game.find_children("*", "AcceptDialog", true, false)
 	return windows.back() if not windows.is_empty() else null
@@ -81,7 +92,7 @@ func run() -> void:
 	await inspect(game._account_panel._login_dialog, "account")
 	await close(game._account_panel._login_dialog)
 	game._coin_shop.open(game)
-	await inspect(game._coin_shop._dialog, "shop")
+	await inspect_shop(game._coin_shop._screen)
 	game._coin_shop._buy("rocket")
 	await inspect(last_dialog(), "supply-confirmation")
 	await close(last_dialog())

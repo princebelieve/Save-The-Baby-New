@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Orena releases a controlled record.",
+  "description": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 500,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray. Online connection required to use tray boosters.",
     "seed": 4701403,
     "recommended_booster": "thunder",
     "scout_supply": true,
@@ -59,7 +59,7 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 28
   },
   "name": "A Key Surrendered 10",
   "objectives": [
@@ -72,11 +72,12 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 3,
         "y": 2,
-        "inventory_only": false
+        "inventory_only": false,
+        "required_tile": "CLOCK"
       },
       {
         "health": 2,
@@ -85,10 +86,12 @@
         "y": 2
       },
       {
-        "health": 2,
+        "health": 1,
         "type": "chain",
         "x": 5,
-        "y": 1
+        "y": 1,
+        "requires_special": true,
+        "inventory_only": true
       },
       {
         "health": 1,
@@ -141,8 +144,9 @@
     "after_level": "serial045_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a key surrendered advances.",
-    "briefings": {}
+    "win_outcome": "Orena's record names a private receiving house. David can follow a specific address instead of relying on a disputed copy.",
+    "briefings": {},
+    "achieves_objective": "Recover Orena's controlled record completed."
   },
   "tile_pool": {
     "tiles": [

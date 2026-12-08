@@ -14,9 +14,31 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ]
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Open the cabinet approach and recover the dated records. Clear a key beside the cabinet lock.",
   "difficulty": "MEDIUM",
   "level_id": 83,
   "metadata": {
@@ -47,7 +69,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 28
   },
   "name": "A House Remembered 03",
   "objectives": [
@@ -55,6 +77,11 @@
       "amount": 24,
       "target": "CLOCK",
       "type": "COLLECT_ITEMS"
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
@@ -69,7 +96,8 @@
         "health": 1,
         "type": "lock",
         "x": 4,
-        "y": 4
+        "y": 4,
+        "required_tile": "KEY"
       },
       {
         "health": 1,
@@ -83,7 +111,8 @@
         "x": 1,
         "y": 6
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +145,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
+    "win_outcome": "The dated records locate the first repair order. David needs the copy kept with the household receipts.",
     "briefings": {}
   },
   "tile_pool": {

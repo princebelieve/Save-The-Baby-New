@@ -9,23 +9,14 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        7
-      ],
-      [
-        6,
-        7
-      ]
-    ],
-    "columns": 7,
+    "blocked_cells": [],
+    "columns": 8,
     "locked_cells": [],
-    "rows": 8,
+    "rows": 7,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Victor claims Amara owes him her prosperity.",
+  "description": "Collect 20 clock tiles to date the shoe receipt against Amara's pay record.",
   "difficulty": "EASY",
   "level_id": 172,
   "metadata": {
@@ -40,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 20 clock tiles to date the shoe receipt against Amara's pay record.",
     "seed": 2103971,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -50,31 +41,33 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "The Price of Shoes 02",
   "objectives": [
     {
-      "amount": 18,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "CLOCK",
+      "amount": 20
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "chain",
-        "x": 4,
-        "y": 4
+        "type": "tape",
+        "x": 2,
+        "y": 3,
+        "health": 2
       },
       {
+        "type": "lock",
+        "x": 5,
+        "y": 4,
         "health": 1,
-        "type": "tape",
-        "x": 4,
-        "y": 6
+        "required_tile": "CLOCK"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +100,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the price of shoes advances.",
+    "win_outcome": "Amara bought the shoes before Victor ever mentioned Adrian's office.",
     "briefings": {}
   },
   "tile_pool": {

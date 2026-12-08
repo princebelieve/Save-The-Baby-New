@@ -9,14 +9,31 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
     "rows": 7,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Recover the receipts from the other side of the drawer.",
   "difficulty": "MEDIUM",
   "level_id": 84,
   "metadata": {
@@ -47,7 +64,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "A House Remembered 04",
   "objectives": [
@@ -83,7 +100,8 @@
         "x": 6,
         "y": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +134,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
+    "win_outcome": "The receipts confirm that the work included more than changing the locks. Open the invoice compartment to see who signed off.",
     "briefings": {}
   },
   "tile_pool": {

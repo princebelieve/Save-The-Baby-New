@@ -10,13 +10,47 @@
   },
   "board": {
     "blocked_cells": [],
-    "columns": 7,
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "detective_start": [
+      1,
+      4
+    ]
   },
-  "description": "A witness describes a woman beside the exit.",
+  "description": "Send Morris over the chain and open the marked sightline. Match recorder tiles beside the latch.",
   "difficulty": "MEDIUM",
   "level_id": 134,
   "metadata": {
@@ -31,7 +65,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Send Morris over the chain and open the marked sightline. Match recorder tiles beside the latch.",
     "seed": 1803049,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -52,43 +86,33 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "Someone Held It 04",
   "objectives": [
     {
-      "amount": 24,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 2,
-        "y": 4
-      },
-      {
-        "health": 2,
-        "type": "lock",
-        "x": 3,
-        "y": 3
-      },
-      {
-        "health": 1,
         "type": "chain",
-        "x": 5,
-        "y": 6
+        "x": 2,
+        "y": 4,
+        "health": 2
       },
       {
+        "type": "lock",
+        "x": 5,
+        "y": 5,
         "health": 1,
-        "type": "tape",
-        "x": 3,
-        "y": 1
+        "required_tile": "RECORDER"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +145,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into someone held it advances.",
+    "win_outcome": "The witness could distinguish the person beside the gate from the person passing through it.",
     "briefings": {}
   },
   "tile_pool": {

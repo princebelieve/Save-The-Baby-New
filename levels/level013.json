@@ -3,13 +3,14 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "The neighbor heard a vehicle slow down near the bus stop, then saw it turn past the market stalls. A stallholder was packing up at the time."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Open a bent route on a compact board. The last latch responds to keys.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -22,12 +23,79 @@
         "balance_version": 2
     },
     "board": {
-        "columns": 8,
+        "columns": 7,
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8
+        "blocked_cells": [
+            [
+                0,
+                0
+            ],
+            [
+                0,
+                1
+            ],
+            [
+                6,
+                6
+            ],
+            [
+                6,
+                7
+            ],
+            [
+                5,
+                7
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                3,
+                4
+            ]
+        ],
+        "rows": 8,
+        "route_cells": [
+            [
+                0,
+                2
+            ],
+            [
+                1,
+                2
+            ],
+            [
+                2,
+                2
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                2,
+                4
+            ],
+            [
+                2,
+                5
+            ],
+            [
+                3,
+                5
+            ],
+            [
+                4,
+                5
+            ],
+            [
+                5,
+                5
+            ]
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -56,9 +124,9 @@
     "difficulty": "STANDARD",
     "objectives": [
         {
-            "type": "COLLECT_ITEMS",
-            "target": "RECORDER",
-            "amount": 31
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0
         }
     ],
     "audio": {
@@ -77,7 +145,7 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Open the marked walkway around the bend. Clear the chain and tape, then clear a key beside the neighbor's latch.",
     "tutorial": {
         "enabled": false,
         "steps": []
@@ -85,25 +153,33 @@
     "obstacles": {
         "items": [
             {
-                "x": 4,
-                "y": 4,
-                "type": "lock",
-                "health": 1
-            },
-            {
-                "x": 1,
-                "y": 4,
+                "x": 2,
+                "y": 3,
                 "type": "chain",
                 "health": 2
+            },
+            {
+                "x": 4,
+                "y": 5,
+                "type": "tape",
+                "health": 2
+            },
+            {
+                "x": 5,
+                "y": 5,
+                "type": "lock",
+                "health": 1,
+                "required_tile": "KEY"
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 31
+        "total": 21
     },
     "rewards": {
         "powerups": [],

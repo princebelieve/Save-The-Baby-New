@@ -55,6 +55,7 @@ var _campaign_map: Control
 var _pending_level_id := 0
 var _pending_route_id := ""
 var _pending_story_id := ""
+var _pending_story_queue: Array[String] = []
 var _chosen_route_label: String = "Go after Victor alone"
 var _dialogue_tween: Tween
 var _is_dialogue_typing: bool = false
@@ -118,6 +119,7 @@ var _idle_hint_timer: Timer
 var _campaign_progress := ConfigFile.new()
 var _highest_unlocked_level := 1
 var _turn_reward_notices: Array[String] = []
+var _victor_warning_pending := false
 var _completed_levels: Dictionary = {}
 var _gameplay_effects: GameplayEffects
 var _turn_praise_rank := 0
@@ -125,8 +127,11 @@ var _suppress_character_rewards_this_turn := false
 var _last_character_rewards := {"ethan": 0, "detective": 0, "victor": 0}
 var _waiting_for_collection := false
 var _special_moves_created := 0
-var _objective_complete_sound_played := false
-var _story_objective_sound_pending := false
+var _online_help_check_pending := false
+var _tray_recovery_used := false
+var _online_help_arrow: Line2D
+var _obstacle_resistance_counts := {}
+var _case_file_obstacle := {}
 var _restore_tutorial_after_pause := false
 
 
@@ -298,6 +303,18 @@ func _load_game_art() -> void:
 	tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tint.color = Color(0.015, 0.045, 0.055, 0.38)
 	background.add_child(tint)
+
+
+func _set_level_background(level_data: Dictionary) -> void:
+	var background := get_node_or_null("BackgroundLayer/Background/InvestigationBackground") as TextureRect
+	if background == null:
+		return
+	var path := str(level_data.get("background", {}).get("image", "")).strip_edges()
+	if path.is_empty() or not path.begins_with("res://"):
+		return
+	var texture := _load_full_bleed_background(path)
+	if texture != null:
+		background.texture = texture
 
 
 func _load_full_bleed_background(path: String) -> Texture2D:
@@ -1000,8 +1017,7 @@ func _layout_play_area() -> void:
 	_booster_dock.offset_bottom = dock_top + 180.0
 	if _board != null:
 		var board_height := _board.get_height() * _board.get_tile_size()
-		_board.position.y = 244.0 + maxf(0.0, viewport_size.y - 460.0 - board_height) * 0.5
-		_board._shake_origin = _board.position
+		_board.set_layout_y(244.0 + maxf(0.0, viewport_size.y - 460.0 - board_height) * 0.5)
 
 
 func _build_bottom_navigation(parent: Control, bottom_inset: float = 0.0) -> void:
@@ -1097,9 +1113,9 @@ func _make_texture_button(name: String, button_size: Vector2, folder: String = "
 
 
 func _show_pause_menu(force_pause: bool = false) -> void:
-	SignalBus.play_sfx.emit("case_open")
-	if _pause_layer != null:
+	if _pause_layer != null or _result_in_progress or _victory_animating:
 		return
+	SignalBus.play_sfx.emit("case_open")
 	if not force_pause and _tutorial_active and _tutorial_action != "pause":
 		return
 	_restore_tutorial_after_pause = force_pause and _tutorial_overlay != null and _tutorial_overlay.visible
@@ -1242,9 +1258,9 @@ func _close_pause_menu() -> void:
 
 
 func _show_case_file() -> void:
-	SignalBus.play_sfx.emit("case_open")
 	if _case_file_layer != null or (_tutorial_active and _tutorial_action != "field_guide" and not is_instance_valid(_portrait_layer) and not is_instance_valid(_daily_rewards_layer)):
 		return
+	SignalBus.play_sfx.emit("case_open")
 	if _idle_hint_timer != null:
 		_idle_hint_timer.stop()
 	if _tutorial_overlay != null:
@@ -1308,6 +1324,10 @@ func _show_case_file() -> void:
 	var explanation := _make_label("Your discovered skills and decisions. Open a card to review exactly what you learned.", 32)
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_copy.add_child(explanation)
+	if not _case_file_obstacle.is_empty():
+		var obstacle_help := _make_label("%s\n%s" % [_case_file_obstacle.title, _case_file_obstacle.requirement], 32)
+		obstacle_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(obstacle_help)
 	var canon := JsonLoader.load_file("res://configs/story_canon.json")
 	_add_case_card(content,"AMARA, ETHAN AND DAVID","The family behind the search",str(canon.get("summary","")),"res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png")
 	var latest: Dictionary = _campaign_progress.get_value("story_progress","latest",{})
@@ -2203,6 +2223,7 @@ func _on_campaign_level_selected(level_id: int, route_id: String) -> void:
 		_pending_level_id = level_id
 		_pending_route_id = route_id
 		_pending_story_id = story_id
+		_pending_story_queue.clear()
 		_start_campaign_story(story_id)
 	else:
 		_show_level_briefing(route_id)
@@ -2235,12 +2256,16 @@ func _show_new_chapter(data: Dictionary, route: String) -> bool:
 
 
 func _start_campaign_story(story_id: String) -> void:
+	if is_instance_valid(_story_layer):
+		_story_layer.queue_free()
+		_story_layer = null
 	if _story_manager != null:
 		_story_manager.set_approach(_current_route_id)
 	if _story_manager == null or not _story_manager.load_story(story_id):
 		DebugLogger.error("Game: Campaign story could not be loaded -> %s" % story_id)
 		_pending_level_id = 0
 		_pending_story_id = ""
+		_pending_story_queue.clear()
 		_show_level_briefing(_pending_route_id)
 		return
 	_story = _story_manager.get_story_data()
@@ -2261,14 +2286,24 @@ func _on_story_finished(story_id: String) -> void:
 		if FileAccess.file_exists(path):
 			var data := JsonLoader.load_file(path)
 			var metadata: Dictionary = data.get("metadata",{})
+			if bool(metadata.get("completes_mission", false)) and not bool(_campaign_progress.get_value("missions", story_id, false)):
+				_campaign_progress.set_value("missions", story_id, true)
+				SignalBus.play_sfx.emit("mission_completed")
 			if metadata.has("evidence_summary"):
 				_campaign_progress.set_value("story_progress","latest",{"title":str(data.get("title","")),"summary":str(metadata.evidence_summary)})
 			if bool(metadata.get("season_finale",false)):
 				CaseJournal.discover(_campaign_progress,"serial_season_%02d" % int(metadata.get("season",0)),str(metadata.get("season_title","The continuing search")),"verified_lead",str(metadata.get("evidence_summary","")),"res://assets/sprites/props/evidence_briefcase.jpeg",_current_level_id)
 		_persist_campaign_progress()
 	if _pending_level_id == -1 and story_id == _pending_story_id:
-		_pending_level_id = 0
 		_pending_story_id = ""
+		while not _pending_story_queue.is_empty():
+			var next_story: String = _pending_story_queue.pop_front()
+			if bool(_campaign_progress.get_value("story_seen", next_story, false)):
+				continue
+			_pending_story_id = next_story
+			call_deferred("_start_queued_after_level_story", next_story)
+			return
+		_pending_level_id = 0
 		_show_campaign_map(_current_route_id)
 		return
 	if _pending_level_id <= 0 or story_id != _pending_story_id:
@@ -2277,7 +2312,26 @@ func _on_story_finished(story_id: String) -> void:
 	_pending_level_id = 0
 	_pending_route_id = ""
 	_pending_story_id = ""
+	_pending_story_queue.clear()
 	_show_level_briefing(route_id)
+
+
+func _unseen_after_level_stories(level_data: Dictionary) -> Array[String]:
+	var value: Variant = level_data.get("story", {}).get("after_level", "")
+	var candidates: Array = value if value is Array else [value]
+	var result: Array[String] = []
+	for candidate in candidates:
+		var story_id := str(candidate)
+		if story_id.is_empty() or bool(_campaign_progress.get_value("story_seen", story_id, false)):
+			continue
+		if FileAccess.file_exists("res://stories/" + story_id + ".json"):
+			result.append(story_id)
+	return result
+
+
+func _start_queued_after_level_story(story_id: String) -> void:
+	if _pending_level_id == -1 and _pending_story_id == story_id:
+		_start_campaign_story(story_id)
 
 
 func _show_level_briefing(route_id: String) -> void:
@@ -2418,7 +2472,11 @@ func _show_level_briefing(route_id: String) -> void:
 	objective_copy.alignment = BoxContainer.ALIGNMENT_CENTER
 	var objective_heading := _make_label("YOUR GOAL", 32)
 	objective_copy.add_child(objective_heading)
-	var objective_text := _make_label(_format_objective(objective), 44)
+	var goal_lines := PackedStringArray([_format_objective(objective)])
+	for additional_goal in level_data.get("objectives", []).slice(1):
+		if additional_goal is Dictionary:
+			goal_lines.append(_format_objective(additional_goal))
+	var objective_text := _make_label("\n".join(goal_lines), 44)
 	objective_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	objective_copy.add_child(objective_text)
@@ -2433,6 +2491,13 @@ func _show_level_briefing(route_id: String) -> void:
 	var moves := _make_label("%d MOVES" % moves_total, 40)
 	moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(moves)
+	var starting_tools: Array[String] = []
+	for entry in level_data.get("board", {}).get("starting_specials", []):
+		starting_tools.append(str(entry.get("kind", "")).capitalize())
+	if not starting_tools.is_empty():
+		var welcome_tools := _make_label("Starts on the board: " + ", ".join(starting_tools), 32)
+		welcome_tools.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(welcome_tools)
 	if bool(level_data.get("settings",{}).get("return_assistance",false)):
 		var welcome := _make_label("Welcome back! +4 moves",36)
 		welcome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2501,8 +2566,13 @@ func _get_primary_objective(level_data: Dictionary) -> Dictionary:
 
 
 func _format_objective(objective: Dictionary) -> String:
+	var instruction := str(objective.get("instruction", ""))
+	if not instruction.is_empty():
+		return instruction
 	var target := str(objective.get("target", "evidence")).replace("_", " ").to_lower().capitalize()
 	var amount := int(objective.get("amount", 1))
+	if str(objective.get("type", "")) == "OPEN_ROUTE":
+		return "Open the marked route"
 	if str(objective.get("type", "")).to_upper() == "DESTROY_OBSTACLES":
 		return "Break %d obstacles" % amount
 	return "Collect %d %s" % [amount, target]
@@ -2519,6 +2589,8 @@ func _format_hud_objective_summary(level_data: Dictionary) -> String:
 			var amount := int(objective.get("amount", 1))
 			var target := str(objective.get("target", "CLUES")).replace("_", " ").to_upper()
 			match str(objective.get("type", "")).to_upper():
+				"OPEN_ROUTE":
+					summaries.append("OPEN THE MARKED ROUTE")
 				"DESTROY_OBSTACLES":
 					var obstacle_name := target if not target.is_empty() else "OBSTACLE"
 					if amount != 1 and not obstacle_name.ends_with("S"):
@@ -2580,6 +2652,7 @@ func _begin_level(_route_id: String) -> void:
 	# Ending a leftover story must not re-enter the briefing during this transition.
 	_pending_level_id = 0
 	_pending_story_id = ""
+	_pending_story_queue.clear()
 	_pending_route_id = ""
 	# A briefing may follow a paused result, restoration or application return.
 	# Starting a new attempt must restore processing and remove its old pause UI.
@@ -2591,6 +2664,9 @@ func _begin_level(_route_id: String) -> void:
 	_victory_bonus_points = 0
 	SignalBus.play_sfx.emit("screen_play")
 	_turn_reward_notices.clear()
+	_victor_warning_pending = false
+	_obstacle_resistance_counts.clear()
+	_case_file_obstacle.clear()
 	var selected_manager := get_node_or_null("Managers/LevelManager")
 	var selected_data: Dictionary = selected_manager.get_level_data() if selected_manager != null else {}
 
@@ -2617,6 +2693,7 @@ func _begin_level(_route_id: String) -> void:
 	_story_layer = null
 	var level_manager := get_node_or_null("Managers/LevelManager")
 	var level_data: Dictionary = level_manager.get_level_data() if level_manager != null else {}
+	_set_level_background(level_data)
 	_booster_dock.visible = true
 	var level_music := str(level_data.get("audio", {}).get("music", ""))
 	SignalBus.play_music.emit(level_music if not level_music.is_empty() else "case_play")
@@ -2627,8 +2704,6 @@ func _begin_level(_route_id: String) -> void:
 	_current_route_id = _route_id
 	var objective := _get_primary_objective(level_data)
 	_evidence_count = 0
-	_objective_complete_sound_played = false
-	_story_objective_sound_pending = false
 	_evidence_goal = int(objective.get("amount", 10))
 	var obstacle_items: Array = level_data.get("obstacles", {}).get("items", [])
 	_objective_target = str(objective.get("target", "KEY")).to_upper()
@@ -2637,7 +2712,7 @@ func _begin_level(_route_id: String) -> void:
 	_apply_hud_profile_style()
 	if _objective_target_icon != null:
 		_objective_target_icon.texture = ResourceManager.load_texture(_objective_icon_path(_objective_target))
-	_obstacles_goal = obstacle_items.size() if _objective_type != "DESTROY_OBSTACLES" else 0
+	_obstacles_goal = int(level_data.get("obstacles", {}).get("required_clears", obstacle_items.size())) if _objective_type != "DESTROY_OBSTACLES" else 0
 	_obstacles_cleared = 0
 	if _level_number_label != null:
 		_level_number_label.text = "%03d" % _current_level_id
@@ -2683,6 +2758,7 @@ func _on_board_created() -> void:
 	_current_level_points = 0
 	_clear_bonus_coins = 0
 	_ad_revived = false
+	_tray_recovery_used = false
 	_paid_revived = false
 	_attempt_failure_recorded = false
 	_attempt_coins_start = _economy_manager.get_coins() if _economy_manager != null else 0
@@ -2696,6 +2772,9 @@ func _on_board_created() -> void:
 	_board.turn_resolved.connect(_on_board_turn_resolved)
 	_board.special_created.connect(_on_special_created)
 	_board.character_arrived.connect(_on_character_arrived)
+	_board.tray_booster_requested.connect(_use_online_tray_booster)
+	_board.obstacle_resisted.connect(_on_obstacle_resisted)
+	_board.victor_sabotage_resolved.connect(_on_victor_sabotage_resolved)
 	_board.ethan_earned.connect(_on_ethan_earned)
 	_board.ethan_matched.connect(func(extra_moves: int): _turn_reward_notices.append("ETHAN MATCHED | +%d MOVES" % extra_moves))
 	_board.special_activated.connect(_on_special_activated)
@@ -2725,6 +2804,9 @@ func _on_board_player_interacted() -> void:
 
 
 func _reset_idle_hint_timer() -> void:
+	if is_instance_valid(_online_help_arrow):
+		_online_help_arrow.queue_free()
+		_online_help_arrow = null
 	if _idle_hint_timer == null:
 		return
 	_idle_hint_timer.stop()
@@ -2741,7 +2823,9 @@ func _show_idle_move_hint() -> void:
 	if _board == null or _board.is_locked() or _tutorial_active or _result_layer != null or _case_file_layer != null or _pause_layer != null or (_ads != null and _ads.busy):
 		return
 	var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
-	var suggested := _board.find_valid_swap_for_type(target_type) if target_type >= 0 else []
+	if _suggest_online_booster(target_type):
+		return
+	var suggested := _board.find_valid_swap_for_type(target_type) if target_type >= 0 else _board.find_valid_swap_near_obstacle()
 	if suggested.is_empty():
 		suggested = _board.find_valid_swap()
 	if suggested.size() != 2:
@@ -2750,6 +2834,46 @@ func _show_idle_move_hint() -> void:
 	_hint_label.text = "TRY THIS SWAP | MATCH %s" % _objective_target.replace("_", " ")
 	_hint_label.hide()
 	_idle_hint_timer.start()
+
+
+func _suggest_online_booster(target_type: int) -> bool:
+	var route_closed := _board.route_barriers_remaining() > 0
+	var suggestion := _board.suggest_tray_booster(_booster_inventory, target_type, route_closed or _objective_type == "DESTROY_OBSTACLES" or _obstacles_cleared < _obstacles_goal, Vector2i.ZERO, route_closed)
+	if suggestion.is_empty():
+		return false
+	var button: Control = _booster_buttons[suggestion.kind]["button"]
+	var start := _button_screen_rect(button).get_center()
+	var target := _board.get_cell_screen_rect(suggestion.cell).get_center()
+	var direction := (target - start).normalized()
+	var wing := direction.orthogonal() * 12
+	var arrow := Line2D.new()
+	_online_help_arrow = arrow
+	arrow.width = 7
+	arrow.default_color = Color("#ffda70")
+	arrow.points = PackedVector2Array([start, target, target - direction * 22 + wing, target, target - direction * 22 - wing])
+	var hud := get_node("HUD")
+	hud.add_child(arrow)
+	var pulse := arrow.create_tween().set_loops(3)
+	pulse.tween_property(arrow, "modulate:a", 0.35, 0.3)
+	pulse.tween_property(arrow, "modulate:a", 1.0, 0.3)
+	pulse.finished.connect(arrow.queue_free)
+	var button_pulse := button.create_tween().set_loops(3)
+	button_pulse.tween_property(button, "modulate", Color("#ffd566"), 0.3)
+	button_pulse.tween_property(button, "modulate", Color.WHITE, 0.3)
+	return true
+
+
+func _on_obstacle_resisted(cell: Vector2i, title: String, requirement: String) -> void:
+	if _tutorial_active or not is_instance_valid(_case_file_button):
+		return
+	var attempts := int(_obstacle_resistance_counts.get(cell, 0)) + 1
+	_obstacle_resistance_counts[cell] = attempts
+	if attempts != 2:
+		return
+	_case_file_obstacle = {"title": title, "requirement": requirement}
+	var pulse := _case_file_button.create_tween().set_loops(3)
+	pulse.tween_property(_case_file_button, "modulate", Color("#ffd566"), 0.3)
+	pulse.tween_property(_case_file_button, "modulate", Color.WHITE, 0.3)
 
 
 func _on_board_shuffled() -> void:
@@ -2887,6 +3011,11 @@ func _update_objective_hud() -> void:
 	if _objective_label == null:
 		return
 	var progress_text := "%d / %d" % [mini(_evidence_count, _evidence_goal), _evidence_goal]
+	if _objective_type == "OPEN_ROUTE":
+		progress_text = ""
+	if is_instance_valid(_board) and not _board._level_data.get("board", {}).get("route_cells", []).is_empty():
+		var remaining := _board.route_barriers_remaining()
+		progress_text += ("\n" if not progress_text.is_empty() else "") + ("ROUTE OPEN" if remaining == 0 else "%d ON ROUTE" % remaining)
 	if _obstacles_goal > 0:
 		progress_text += "\n%d / %d BLOCKERS" % [_obstacles_cleared, _obstacles_goal]
 	_objective_label.text = progress_text
@@ -2895,7 +3024,7 @@ func _update_objective_hud() -> void:
 
 
 func _mission_objectives_complete() -> bool:
-	return _evidence_count >= _evidence_goal and _obstacles_cleared >= _obstacles_goal
+	return _evidence_count >= _evidence_goal and _obstacles_cleared >= _obstacles_goal and (not is_instance_valid(_board) or _board.route_barriers_remaining() == 0)
 
 
 func _effects() -> GameplayEffects:
@@ -3052,7 +3181,6 @@ func _on_tiles_matched(tile_types: Array) -> void:
 	_update_objective_hud()
 	if _mission_objectives_complete():
 		_hint_label.text = "GOAL REACHED | Wrapping up the investigation..."
-		_play_objective_complete_sound()
 	elif not special_reward_text.is_empty() and not _tutorial_active:
 		_hint_label.text = special_reward_text
 	elif not _tutorial_active:
@@ -3092,7 +3220,17 @@ func _on_ethan_earned(reason: String) -> void:
 func _on_character_arrived(kind: String) -> void:
 	SignalBus.play_sfx.emit("ethan_earned" if kind == "ethan" else "victor_arrived")
 	_discover_journal_fact("characters", 0)
-	_turn_reward_notices.append("ETHAN IS HERE | Wildcard: Ethan + two matching tiles" if kind == "ethan" else "VICTOR ARRIVED | Swap him to replace the board; blockers remain")
+	if kind == "victor":
+		_victor_warning_pending = true
+	else:
+		_turn_reward_notices.append("ETHAN IS HERE | Wildcard: Ethan + two matching tiles")
+
+
+func _on_victor_sabotage_resolved(moves_lost: int) -> void:
+	if moves_lost > 0:
+		_turn_reward_notices.append("VICTOR COST YOU %d MOVES" % moves_lost)
+	elif _moves_remaining > 0:
+		_turn_reward_notices.append("VICTOR STOPPED")
 
 
 func _on_special_created(kind: String) -> void:
@@ -3105,7 +3243,7 @@ func _on_special_created(kind: String) -> void:
 	_special_moves_created += 1
 	var rewards: Array = []
 	if _reward_manager != null:
-		rewards = _reward_manager.grant_special_move(kind, _special_moves_created)
+		rewards = _reward_manager.grant_special_move(kind, _special_moves_created, int(_booster_inventory.get(kind, 0)))
 	var coin_reward := 0
 	var earned_booster := false
 	var milestone := _reward_manager.get_special_move_milestone() if _reward_manager != null else 0
@@ -3117,9 +3255,12 @@ func _on_special_created(kind: String) -> void:
 	if _reward_manager == null and _economy_manager != null:
 		var reward_config: Dictionary = ConfigLoader.load_config(Constants.ConfigPaths.REWARDS).get("special_move", {})
 		coin_reward = maxi(0, int(reward_config.get("coins_per_creation", 0)))
-		_economy_manager.add_coins(coin_reward)
 		milestone = maxi(0, int(reward_config.get("booster_every", 0)))
 		earned_booster = milestone > 0 and _special_moves_created % milestone == 0
+		if earned_booster and int(_booster_inventory.get(kind, 0)) >= int(reward_config.get("milestone_stock_limit", 2147483647)):
+			earned_booster = false
+			coin_reward += maxi(0, int(reward_config.get("stocked_milestone_coins", 0)))
+		_economy_manager.add_coins(coin_reward)
 		if earned_booster:
 			_economy_manager.add_booster(kind, maxi(1, int(reward_config.get("milestone_booster_amount", 1))))
 	_campaign_progress.set_value("campaign", "special_moves_created", _special_moves_created)
@@ -3128,7 +3269,7 @@ func _on_special_created(kind: String) -> void:
 	var reward_note := ""
 	if earned_booster:
 		reward_note = " | AMARA SUPPLY: +1 %s" % kind.to_upper()
-	elif milestone > 0:
+	elif milestone > 0 and (supply_progress > 0 or coin_reward == 0):
 		reward_note = " | SUPPLY %d / %d" % [supply_progress, milestone]
 	_hint_label.text = "SPECIAL PIECE CREATED%s%s" % [(" | +%d COINS" % coin_reward) if coin_reward > 0 else "", reward_note]
 	_hint_label.add_theme_color_override("font_color", Color("#8df4ff"))
@@ -3152,6 +3293,8 @@ func _settled_turn_reward_notices() -> Array[String]:
 func _on_board_turn_resolved() -> void:
 	var earned_notices := _settled_turn_reward_notices()
 	_turn_reward_notices.clear()
+	var show_victor_warning := _victor_warning_pending
+	_victor_warning_pending = false
 	_turn_praise_rank = 0
 	_suppress_character_rewards_this_turn = false
 	_discover_journal_fact("first_moves", 1)
@@ -3166,7 +3309,12 @@ func _on_board_turn_resolved() -> void:
 	if (_mission_objectives_complete() or _moves_remaining <= 0) and not tutorial_result_pending:
 		_evaluate_level_end()
 		return
-	if not _tutorial_active and not earned_notices.is_empty():
+	if show_victor_warning:
+		var warning := "Hit Victor with a special next turn\nor he takes 2 moves."
+		if not _board.uses_victor_sabotage():
+			warning = "Swapping him costs a move\nand replaces the board pieces."
+		_effects().notice("DANGER: VICTOR ON THE BOARD\n" + warning, DISPLAY_FONT, true)
+	elif not _tutorial_active and not earned_notices.is_empty():
 		_effects().notice("\n".join(earned_notices), DISPLAY_FONT)
 	if _tutorial_active:
 		if _tutorial_action == "guided_swap":
@@ -3185,6 +3333,12 @@ func _on_board_turn_resolved() -> void:
 	if not tutorial_result_pending:
 		_evaluate_level_end()
 	if _result_layer == null:
+		if not _tutorial_active and _moves_remaining > 0 and _moves_remaining <= maxi(4, int(_board._level_data.get("moves", {}).get("total", 0)) / 3):
+			var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
+			_reset_idle_hint_timer()
+			if _guidance_enabled("hints") and _suggest_online_booster(target_type):
+				_idle_hint_timer.stop()
+			return
 		_reset_idle_hint_timer()
 
 
@@ -3361,8 +3515,7 @@ func _on_booster_pressed(kind: String) -> void:
 		_open_booster_shop(kind)
 		return
 	if kind == "ethan":
-		if not _board.use_ethan_gift():
-			_effects().notice("Ethan cannot be placed right now. Your gift is saved.", DISPLAY_FONT)
+		_use_online_tray_booster(kind, Vector2i(-1, -1))
 		return
 	if _selected_booster == kind:
 		_cancel_booster_targeting()
@@ -3435,6 +3588,39 @@ func _cancel_booster_dialog() -> void:
 		_board.unlock()
 
 
+func _check_online_help(action: String) -> bool:
+	if _online_help_check_pending:
+		return false
+	_online_help_check_pending = true
+	var account := get_node("/root/CloudAccount")
+	var response: Dictionary = await account.api("/health", HTTPClient.METHOD_GET, {}, false, 5.0)
+	_online_help_check_pending = false
+	if bool(response.get("ok", false)) and int(response.get("status", 0)) == 200:
+		return true
+	var message := "Connect to mobile data or Wi-Fi to %s." % action
+	if is_instance_valid(_board) and _result_layer == null and not get_tree().paused:
+		_effects().notice(message, DISPLAY_FONT)
+	else:
+		_show_shop_notice(message, "CONNECTION REQUIRED")
+	return false
+
+
+func _use_online_tray_booster(kind: String, cell: Vector2i) -> void:
+	var board_at_request := _board
+	var moves_at_request := _moves_remaining
+	if not await _check_online_help("use a tray booster"):
+		if _board == board_at_request and _selected_booster == kind and not _tutorial_active:
+			_cancel_booster_targeting()
+		return
+	if not is_instance_valid(board_at_request) or _board != board_at_request or _result_layer != null or _moves_remaining != moves_at_request or int(_booster_inventory.get(kind, 0)) <= 0:
+		return
+	if kind == "ethan":
+		if not _board.use_ethan_gift():
+			_effects().notice("Ethan cannot be placed right now. Your gift is saved.", DISPLAY_FONT)
+	elif _selected_booster == kind:
+		_board.use_booster_at(kind, cell)
+
+
 func _cancel_booster_targeting() -> void:
 	if _board != null:
 		_board.cancel_booster_mode()
@@ -3497,7 +3683,6 @@ func _on_obstacles_cleared(amount: int) -> void:
 	_update_objective_hud()
 	if _mission_objectives_complete():
 		_hint_label.text = "ALL GOALS REACHED | Wrapping up the investigation..."
-		_play_objective_complete_sound()
 
 
 func _on_obstacle_damaged(cell: Vector2i, remaining_health: int, destroyed: bool) -> void:
@@ -3537,15 +3722,6 @@ func _on_obstacle_damaged(cell: Vector2i, remaining_health: int, destroyed: bool
 	fly.finished.connect(health.queue_free)
 
 
-func _play_objective_complete_sound() -> void:
-	if _objective_complete_sound_played:
-		return
-	_objective_complete_sound_played = true
-	var level_manager := get_node_or_null("Managers/LevelManager")
-	var level_data: Dictionary = level_manager.get_level_data() if level_manager != null else {}
-	_story_objective_sound_pending = _is_story_final_level(level_data)
-
-
 func _evaluate_level_end() -> void:
 	if _result_layer != null or _result_in_progress or _current_level_id <= 0:
 		return
@@ -3555,6 +3731,8 @@ func _evaluate_level_end() -> void:
 		return
 	_waiting_for_collection = false
 	if _mission_objectives_complete():
+		if _tray_recovery_used and _economy_manager != null:
+			_economy_manager.add_life(1)
 		var level_manager := get_node_or_null("Managers/LevelManager")
 		if level_manager != null:
 			level_manager.complete_level()
@@ -3563,7 +3741,7 @@ func _evaluate_level_end() -> void:
 		var level_manager := get_node_or_null("Managers/LevelManager")
 		if level_manager != null:
 			level_manager.fail_level()
-		if _economy_manager != null:
+		if _economy_manager != null and not _tray_recovery_used:
 			_economy_manager.lose_life(1)
 		_show_level_result(false)
 
@@ -3583,7 +3761,9 @@ func _show_level_result(won: bool) -> void:
 		"evidence_goal":_evidence_goal, "blockers_remaining":maxi(0,_obstacles_goal-_obstacles_cleared),
 		"coins_before_attempt":_attempt_coins_start, "coins_at_result":_economy_manager.get_coins(),
 		"lives":_economy_manager.get_lives(), "boosters":_booster_inventory.duplicate(),
-		"ad_continue_used":_ad_revived, "coin_continue_used":_paid_revived})
+		"ad_continue_used":_ad_revived, "coin_continue_used":_paid_revived,
+		"tray_recovery_used":_tray_recovery_used,
+		"route_barriers_remaining":_board.route_barriers_remaining() if is_instance_valid(_board) else 0})
 	if _board != null:
 		_board.lock()
 	_tutorial_active = false
@@ -3591,6 +3771,7 @@ func _show_level_result(won: bool) -> void:
 	if won:
 		_result_stars_earned = _calculate_level_stars()
 		await _play_board_clear_celebration()
+		await _exit_winning_board()
 	var first_clear := false
 	if won:
 		first_clear = _record_level_completion()
@@ -3637,13 +3818,13 @@ func _show_level_result(won: bool) -> void:
 	var result_manager := get_node_or_null("Managers/LevelManager")
 	var result_data: Dictionary = result_manager.get_level_data() if result_manager != null else {}
 	if won and _is_story_final_level(result_data):
-		var story_complete := _make_label("LEAD VERIFIED", 36)
+		var story_complete := _make_label("CHAPTER COMPLETE", 36)
 		story_complete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		story_complete.add_theme_color_override("font_color", Color("#8b572b"))
 		content.add_child(story_complete)
 	var reward_info: Dictionary = result_data.get("rewards", {})
 	var has_next_level := _current_level_id < int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50))
-	var has_after_story := not str(result_data.get("story", {}).get("after_level", "")).is_empty()
+	var has_after_story := not _unseen_after_level_stories(result_data).is_empty()
 	if won:
 		var trophy := TextureRect.new()
 		var trophy_atlas := AtlasTexture.new()
@@ -3675,10 +3856,33 @@ func _show_level_result(won: bool) -> void:
 	var total_coins := _economy_manager.get_coins() if _economy_manager != null else 0
 	var total_points := int(_campaign_progress.get_value("campaign", "total_points", 0))
 	var detail_text: String
+	var remaining_objectives := PackedStringArray()
 	if not won:
-		detail_text = "Out of moves. One life lost.\nRetry the case or continue the search."
+		var evidence_left := maxi(0, _evidence_goal - _evidence_count)
+		if evidence_left > 0:
+			if _objective_type == "COLLECT_ITEMS":
+				remaining_objectives.append("Collect %d more %s %s" % [evidence_left, _objective_target.to_lower(), "tile" if evidence_left == 1 else "tiles"])
+			elif _objective_type == "DESTROY_OBSTACLES":
+				remaining_objectives.append("%d blockers left to clear" % evidence_left)
+			else:
+				remaining_objectives.append("%d left on the main objective" % evidence_left)
+		var route_left := _board.route_barriers_remaining()
+		if route_left > 0:
+			remaining_objectives.append("%d barriers still on the marked route" % route_left)
+		var blockers_left := maxi(0, _obstacles_goal - _obstacles_cleared)
+		if blockers_left > 0:
+			remaining_objectives.append("%d required blockers left" % blockers_left)
+		var tray_seals_left := _board._obstacles.values().filter(func(obstacle): return bool(obstacle.get_meta("inventory_only", false))).size() if is_instance_valid(_board) else 0
+		if tray_seals_left > 0:
+			remaining_objectives.append("1 trap still requires a tray booster" if tray_seals_left == 1 else "%d traps still require tray boosters" % tray_seals_left)
+		detail_text = "Out of moves. One life lost."
+		if not remaining_objectives.is_empty():
+			detail_text += "\n" + "\n".join(remaining_objectives)
 	else:
 		detail_text = "LEVEL POINTS: %d\nTOTAL POINTS: %d\nCOINS: +%d   TOTAL: %d\nSTARS EARNED: %d" % [_current_level_points, total_points, coins_earned, total_coins, _result_stars_earned]
+		var achieved := str(result_data.get("story", {}).get("achieves_objective", ""))
+		if not achieved.is_empty():
+			detail_text += "\n" + achieved
 		detail_text += "\n"+str(result_data.get("story",{}).get("win_outcome","The clue is real, but Victor has moved Ethan. The search continues."))
 		if not _last_daily_stamp.is_empty():
 			detail_text += "\nDAILY STAMP: +%d coins | Streak: %d" % [int(_last_daily_stamp.coins), int(_last_daily_stamp.streak)]
@@ -3700,7 +3904,10 @@ func _show_level_result(won: bool) -> void:
 		MobileGameUI.image(lives_row, "res://assets/sprites/ui/icons/life_icon.png", Vector2(64,64))
 		MobileGameUI.display_label(lives_row, "%d lives left" % _economy_manager.get_lives(), 40)
 	MobileGameUI.button(content, "Case summary", _show_detail.bind("Case summary", detail_text), MobileGameUI.PURPLE)
-	var detail := _make_label("The search continues." if won else "Out of moves. Try a new approach.", 36)
+	var result_message := "The search continues." if won else "Out of moves."
+	if not remaining_objectives.is_empty():
+		result_message += "\n" + "\n".join(remaining_objectives)
+	var detail := _make_label(result_message, 36)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	detail.add_theme_color_override("font_color", MobileGameUI.INK)
@@ -3716,7 +3923,7 @@ func _show_level_result(won: bool) -> void:
 	actions.add_theme_constant_override("separation", 10)
 	layout.add_child(actions)
 	if won:
-		var next := MobileGameUI.button(null, "NEXT CHAPTER" if has_after_story else ("NEXT CASE" if has_next_level else "RETURN TO MAP"), Callable(), MobileGameUI.PINK)
+		var next := MobileGameUI.button(null, "READ WHAT HAPPENED" if has_after_story else ("NEXT CASE" if has_next_level else "RETURN TO MAP"), Callable(), MobileGameUI.PINK)
 		next.pressed.connect(_next_level_after_win)
 		actions.add_child(next)
 	else:
@@ -3724,13 +3931,55 @@ func _show_level_result(won: bool) -> void:
 			var retry := MobileGameUI.button(null, "RETRY CASE", Callable(), MobileGameUI.PINK)
 			retry.pressed.connect(_retry_current_level)
 			actions.add_child(retry)
+		if not _tray_recovery_used:
+			var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
+			var required_hits := Vector2i(maxi(0, _evidence_goal - _evidence_count), maxi(0, _obstacles_goal - _obstacles_cleared))
+			if _objective_type == "DESTROY_OBSTACLES":
+				required_hits = Vector2i(0, required_hits.x)
+			var available := {}
+			var owned := {}
+			for kind in result_data.get("settings", {}).get("available_boosters", []):
+				available[kind] = 1
+				owned[kind] = int(_booster_inventory.get(kind, 0))
+			var route_closed := _board.route_barriers_remaining() > 0
+			var target_barriers := route_closed or required_hits.y > 0
+			var rescue := _board.suggest_tray_booster(owned, target_type, target_barriers, required_hits, route_closed)
+			if rescue.is_empty():
+				rescue = _board.suggest_tray_booster(available, target_type, target_barriers, required_hits, route_closed)
+			if not rescue.is_empty():
+				_record_tray_recovery("offered", rescue)
+				var has_tool := int(owned.get(rescue.kind, 0)) > 0
+				var tool_action := "USE %s" if has_tool else "SHOP FOR %s"
+				var shop_caption := tool_action % str(rescue.kind).to_upper()
+				if bool(rescue.get("gate_only", false)) and has_tool:
+					shop_caption = "USE %s ON TRAY SEAL" % str(rescue.kind).to_upper()
+				if not has_tool and is_instance_valid(_coin_shop):
+					var tool_price := int(_coin_shop.price_for(str(rescue.kind), self))
+					if tool_price > 0:
+						shop_caption = "GET %s | %d COINS" % [str(rescue.kind).to_upper(), tool_price]
+				var use_tray := _make_menu_button(shop_caption)
+				use_tray.pressed.connect(_open_tray_recovery_offer.bind(rescue))
+				actions.add_child(use_tray)
+				if not has_tool and not _ad_revived:
+					var reward_reason := " to open the tray seal" if bool(rescue.get("gate_only", false)) else ""
+					_add_reward_offer(
+						actions,
+						"Watch ad: +1 %s%s" % [str(rescue.kind).capitalize(), reward_reason],
+						"continue",
+						_grant_tray_recovery_reward.bind(str(rescue.kind), rescue, _result_layer)
+					)
 		if _can_buy_continue():
-			var play_on := _make_menu_button("CONTINUE: +5 MOVES")
+			var continue_price := int(_coin_shop.price_for("continue", self)) if is_instance_valid(_coin_shop) else 0
+			var continue_caption := "CONTINUE: +5 MOVES"
+			if continue_price > 0:
+				continue_caption = "CONTINUE +5 MOVES | %d COINS" % continue_price
+			var play_on := _make_menu_button(continue_caption)
 			play_on.pressed.connect(_show_continue_shop)
 			actions.add_child(play_on)
-		var life_shop := _make_menu_button("LIFE SHOP")
-		life_shop.pressed.connect(_show_life_shop)
-		actions.add_child(life_shop)
+		if _economy_manager != null and _economy_manager.get_lives() == 0:
+			var life_shop := _make_menu_button("LIFE SHOP")
+			life_shop.pressed.connect(_show_life_shop)
+			actions.add_child(life_shop)
 	if won and first_clear and int(reward_info.get("coins", 0)) > 0:
 		_add_reward_offer(actions, "Watch an ad: +%d bonus coins" % int(reward_info.get("coins", 0)), "completion", func():
 			_economy_manager.add_coins(int(reward_info.get("coins", 0)))
@@ -3746,13 +3995,10 @@ func _show_level_result(won: bool) -> void:
 	entrance.tween_property(card, "modulate:a", 1.0, 0.3)
 	entrance.tween_property(card, "scale", Vector2.ONE, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if won:
-		SignalBus.play_sfx.emit("level_victory")
 		SignalBus.play_sfx.emit("win_sting")
-		if _story_objective_sound_pending:
-			_story_objective_sound_pending = false
-			_play_story_objective_sound_after_mission()
+		if not str(result_data.get("story", {}).get("achieves_objective", "")).is_empty():
+			SignalBus.play_sfx.emit("objective_achieved")
 	else:
-		SignalBus.play_sfx.emit("level_failure")
 		SignalBus.play_sfx.emit("lose_sting")
 
 
@@ -3807,6 +4053,7 @@ func _play_board_clear_celebration() -> void:
 	remaining_specials.sort_custom(func(a: Tile, b: Tile): return a.get_grid_position().y * board.get_width() + a.get_grid_position().x < b.get_grid_position().y * board.get_width() + b.get_grid_position().x)
 	_clear_bonus_coins = 0
 	var first_clear := int(_completed_levels.get(str(_current_level_id), 0)) == 0
+	var scored_tiles := {}
 	for special in remaining_specials:
 		if not is_instance_valid(special): continue
 		var kind := str(special.get_meta("powerup_kind", "rocket"))
@@ -3824,16 +4071,16 @@ func _play_board_clear_celebration() -> void:
 					target_type = int(type)
 		var targets: Array = board._special_targets(kind, cell, target_type)
 		if not targets.has(special): targets.append(special)
-		var cleared: Array[Tile] = []
 		var points := int(rules.get("points_per_booster", 250))
 		for tile in targets:
 			# Every saved booster gets its own turn, even inside another blast.
 			if tile != special and tile.has_powerup(): continue
-			cleared.append(tile)
-			if tile != special: points += int(rules.get("points_per_tile", 10))
+			if tile != special and not scored_tiles.has(tile):
+				points += int(rules.get("points_per_tile", 10))
+				scored_tiles[tile] = true
 			var hit := create_tween().set_parallel(true)
-			hit.tween_property(tile, "scale", Vector2.ZERO, 0.28).set_delay(0.12)
-			hit.tween_property(tile, "modulate:a", 0.0, 0.22).set_delay(0.18)
+			hit.tween_property(tile, "scale", Vector2.ONE * 1.12, 0.12)
+			hit.chain().tween_property(tile, "scale", Vector2.ONE, 0.20)
 		_current_level_points += points
 		_victory_bonus_points += points
 		if first_clear: _clear_bonus_coins = mini(int(rules.get("maximum_coins", 25)), _clear_bonus_coins + int(rules.get("coins_per_booster", 5)))
@@ -3845,28 +4092,24 @@ func _play_board_clear_celebration() -> void:
 			_victory_animating = false
 			panel.queue_free()
 			return
-		for tile in cleared:
-			if is_instance_valid(tile): board.remove_tile(tile.get_grid_position())
 		SignalBus.play_sfx.emit("objective_collected")
 	counter.text = "+%d bonus points | +%d coins" % [_victory_bonus_points, _clear_bonus_coins]
 	await get_tree().create_timer(0.55).timeout
-	for value in board._grid.values():
-		var tile := value as Tile
-		if is_instance_valid(tile):
-			var leave := create_tween()
-			leave.tween_property(tile, "position:y", tile.position.y + get_viewport_rect().size.y, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-			leave.parallel().tween_property(tile, "rotation", randf_range(-0.24, 0.24), 0.34)
-	await get_tree().create_timer(0.38).timeout
-	board.clear()
-	board.queue_redraw()
 	panel.queue_free()
 	_victory_animating = false
 
 
-func _play_story_objective_sound_after_mission() -> void:
-	await get_tree().create_timer(2.0).timeout
-	if _result_layer != null and is_instance_valid(_result_layer):
-		SignalBus.play_sfx.emit("objective_achieved")
+func _exit_winning_board() -> void:
+	var board := _board
+	if not is_instance_valid(board) or not board.visible:
+		return
+	_victory_animating = true
+	var exit_animation := create_tween()
+	exit_animation.tween_property(board, "position:y", board.position.y + get_viewport_rect().size.y, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await exit_animation.finished
+	if is_instance_valid(board):
+		board.hide()
+	_victory_animating = false
 
 
 func _open_coin_shop() -> void:
@@ -3881,6 +4124,51 @@ func _show_life_shop() -> void:
 
 func _can_buy_continue() -> bool:
 	return _result_layer != null and _board != null and not _paid_revived and _board.get_remaining_moves() == 0
+
+
+func _open_tray_recovery_offer(rescue: Dictionary) -> void:
+	_record_tray_recovery("selected", rescue)
+	if int(_booster_inventory.get(rescue.kind, 0)) <= 0:
+		var result_at_request := _result_layer
+		if await _check_online_help("use a tray booster") and is_instance_valid(result_at_request) and _result_layer == result_at_request:
+			_open_booster_shop(rescue.kind)
+		return
+	_recover_with_tray_booster(rescue)
+
+
+func _grant_tray_recovery_reward(kind: String, rescue: Dictionary, result_at_offer: CanvasLayer) -> void:
+	_economy_manager.add_booster(kind, 1)
+	_persist_campaign_progress()
+	_apply_tray_recovery(rescue, result_at_offer)
+
+
+func _recover_with_tray_booster(rescue: Dictionary) -> void:
+	var result_at_request := _result_layer
+	if not await _check_online_help("use a tray booster"):
+		return
+	_apply_tray_recovery(rescue, result_at_request)
+
+
+func _apply_tray_recovery(rescue: Dictionary, result_at_request: CanvasLayer) -> void:
+	if not is_instance_valid(result_at_request) or _result_layer != result_at_request or _tray_recovery_used or int(_booster_inventory.get(rescue.kind, 0)) <= 0:
+		return
+	_board.unlock()
+	if _board.use_booster_at(rescue.kind, rescue.cell):
+		_tray_recovery_used = true
+		_record_tray_recovery("applied", rescue)
+		_dismiss_level_result()
+	else:
+		_board.lock()
+
+
+func _record_tray_recovery(stage: String, rescue: Dictionary) -> void:
+	preload("res://scripts/economy/BalanceMetrics.gd").record({
+		"event": "tray_recovery",
+		"stage": stage,
+		"level": _current_level_id,
+		"booster": rescue.kind,
+		"owned": stage == "applied" or int(_booster_inventory.get(rescue.kind, 0)) > 0,
+	})
 
 
 func _show_continue_shop() -> void:
@@ -3935,6 +4223,17 @@ func _dismiss_level_result() -> void:
 func _next_level_after_win() -> void:
 	if _ads.busy:
 		return
+	var level_manager := get_node_or_null("Managers/LevelManager")
+	var level_data: Dictionary = level_manager.get_level_data() if level_manager != null else {}
+	var after_stories := _unseen_after_level_stories(level_data)
+	if not after_stories.is_empty():
+		_dismiss_level_result()
+		get_tree().paused = false
+		_pending_level_id = -1
+		_pending_story_queue = after_stories.duplicate()
+		_pending_story_id = _pending_story_queue.pop_front()
+		_start_campaign_story(_pending_story_id)
+		return
 	if DailyActivities.invitation_pending(_campaign_progress, TimeHelper.current_unix_time()):
 		_campaign_progress.set_value("daily", "portrait_offer_presented", DailyActivities.slot_at(TimeHelper.current_unix_time()))
 		_persist_campaign_progress()
@@ -3942,17 +4241,9 @@ func _next_level_after_win() -> void:
 		_open_portrait_puzzle()
 		return
 	await _show_result_ad()
-	var level_manager := get_node_or_null("Managers/LevelManager")
-	var level_data: Dictionary = level_manager.get_level_data() if level_manager != null else {}
-	var after_story := str(level_data.get("story", {}).get("after_level", ""))
 	var next_id := _current_level_id + 1
 	_dismiss_level_result()
 	get_tree().paused = false
-	if not after_story.is_empty() and not bool(_campaign_progress.get_value("story_seen",after_story,false)):
-		_pending_level_id = -1
-		_pending_story_id = after_story
-		_start_campaign_story(after_story)
-		return
 	if level_manager != null and level_manager.has_level(next_id):
 		_on_campaign_level_selected(next_id, _current_route_id)
 	else:

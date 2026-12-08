@@ -3,7 +3,8 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "Beyond the crossing, David spots a trace beside the equipment that went dead. He needs to secure the yard before he can retrieve it."
     },
     "metadata": {
         "chapter_end_level": 22,
@@ -27,7 +28,33 @@
         "tile_size": 64,
         "locked_cells": [],
         "blocked_cells": [],
-        "rows": 8
+        "rows": 8,
+        "route_cells": [
+            [
+                1,
+                4
+            ],
+            [
+                2,
+                4
+            ],
+            [
+                3,
+                4
+            ],
+            [
+                4,
+                4
+            ],
+            [
+                5,
+                4
+            ],
+            [
+                6,
+                4
+            ]
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -59,6 +86,11 @@
             "type": "COLLECT_ITEMS",
             "target": "KEY",
             "amount": 36
+        },
+        {
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0
         }
     ],
     "audio": {
@@ -77,7 +109,7 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Technician's Office and gather the evidence that can lead to Ethan.",
+    "description": "Collect 36 key tiles and open the marked crossing. Clear the device beside the reinforced chain, then aim two special hits at the chain.",
     "tutorial": {
         "enabled": false,
         "steps": []
@@ -92,7 +124,7 @@
             },
             {
                 "x": 3,
-                "y": 3,
+                "y": 4,
                 "type": "missile",
                 "health": 1
             },
@@ -100,9 +132,11 @@
                 "x": 4,
                 "y": 4,
                 "type": "chain",
-                "health": 2
+                "health": 2,
+                "requires_special": true
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,

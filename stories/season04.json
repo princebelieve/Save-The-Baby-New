@@ -26,7 +26,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The trace does not belong to the person who left it here."
+          "text": "Look at where you found the trace, beside the equipment that went dead. The service times put it in the gap, after the worker had left."
         },
         {
           "speaker": "Amara",
@@ -53,6 +53,8 @@
     }
   ],
   "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "The workshop record and the planted trace clear the worker. Someone used the power interruption to make it look as if he returned.",
     "version": 2,
     "chapter": 4,
     "season": 1,

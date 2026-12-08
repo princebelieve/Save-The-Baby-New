@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The service company was used by Adrian's estate office."
+          "text": "The mark on the waterfall path matches the ranger's record. The service company was used by Adrian's estate office."
         },
         {
           "speaker": "Amara",
@@ -51,6 +51,8 @@
     "campaign_levels": "031-035",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "completes_mission": true,
+    "evidence_summary": "The ranger's record and the service mark connect the vehicle to a company used by Adrian's estate office. David still needs to establish who retained access."
   }
 }

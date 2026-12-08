@@ -29,6 +29,11 @@
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "That night. He still tells it as though we made a plan together."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'll keep your account with the dates. The photograph still puts Victor in touch with Kellan. What Victor did through him is the next thing to trace."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_015_resolved",
     "unlocks_fact": "episode_016_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "He suggested exploiting Adrian; she refused and left him."
+    "evidence_summary": "He suggested exploiting Adrian; she refused and left him.",
+    "completes_mission": true
   }
 }

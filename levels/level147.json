@@ -9,14 +9,31 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
-    "columns": 7,
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "columns": 8,
     "locked_cells": [],
-    "rows": 8,
+    "rows": 7,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The team closes the compromised access.",
+  "description": "Collect 21 recorder tiles to compare the witness's description with the staff roster.",
   "difficulty": "MEDIUM",
   "level_id": 147,
   "metadata": {
@@ -31,7 +48,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 21 recorder tiles to compare the witness's description with the staff roster.",
     "seed": 1905996,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -52,43 +69,33 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The First Promise Kept 07",
   "objectives": [
     {
-      "amount": 24,
-      "target": "CLOCK",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "RECORDER",
+      "amount": 21
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "lock",
-        "x": 1,
-        "y": 4
-      },
-      {
-        "health": 2,
-        "type": "chain",
-        "x": 5,
-        "y": 1
-      },
-      {
-        "health": 1,
         "type": "tape",
         "x": 2,
-        "y": 3
+        "y": 4,
+        "health": 2
       },
       {
-        "health": 1,
         "type": "lock",
-        "x": 1,
-        "y": 5
+        "x": 5,
+        "y": 2,
+        "health": 1,
+        "required_tile": "RECORDER"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +128,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the first promise kept advances.",
+    "win_outcome": "The roster confirms the pin belongs to the household. It does not name who wore it that night.",
     "briefings": {}
   },
   "tile_pool": {

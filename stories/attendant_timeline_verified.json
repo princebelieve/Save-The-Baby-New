@@ -1,0 +1,55 @@
+{
+  "story_id": "attendant_timeline_verified",
+  "title": "The Missing Page",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/river_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "attendant_timeline_verified",
+      "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The dates match. Adrian came to see you before the family refused to let you in. The attendant wrote down that visit herself."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then ask her about the day I carried Ethan up those steps. She held the door open for me. She'll remember."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I found a reference to that visit, but the page isn't with the others. I'll look for the original entry."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "I used to think it was kindness that she knew when we were coming. I want to know who else was waiting."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 1,
+    "season_title": "The Door That Never Opened",
+    "episode": 5,
+    "episode_id": 5,
+    "campaign_levels": "091-095",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_004_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

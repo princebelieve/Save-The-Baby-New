@@ -9,19 +9,14 @@ class CatalogBilling extends BillingClient:
 		queries += 1
 	func query_purchases(_kind: ProductType, _suspended := false) -> void: pass
 
-class SlowCatalog extends Node:
-	signal released
+class TestAccount extends Node:
 	var user_id := "local-catalog-test"
 	var player_name := "Test player"
 	var wallet := 0
 	var conflict := false
 	var busy := false
-	var response := {"error": "Offline", "status": 0}
 	func signed_in() -> bool: return true
 	func configured() -> bool: return true
-	func api(_path: String, _method: HTTPClient.Method = HTTPClient.METHOD_GET, _data: Dictionary = {}, _authenticated := true, _timeout_seconds := 25.0) -> Dictionary:
-		await released
-		return response
 
 class OfflineAccount extends "res://scripts/online/CloudAccount.gd":
 	func api(_path: String, _method: HTTPClient.Method = HTTPClient.METHOD_GET, _data: Dictionary = {}, _authenticated := true, _timeout_seconds := 25.0) -> Dictionary:
@@ -57,6 +52,8 @@ func _run() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var economy: EconomyManager = game._economy_manager
 	var shop: Node = game._coin_shop
+	check(shop.price_for("rocket", game) == int(economy.get_shop_item("rocket_booster").get("price", 0)), "Point-of-need booster prices use the configured coin shop price")
+	check(shop.price_for("continue", game) == int(economy.get_shop_item("continue").get("price", 0)), "Point-of-need extra-move prices use the configured coin shop price")
 	var account := get_node("/root/CloudAccount")
 	account.token = ""
 	account.user_id = ""
@@ -64,6 +61,7 @@ func _run() -> void:
 	await _check_account_opening(game)
 	await _check_background_notices(game)
 	_check_product_recovery()
+	_check_price_retry_ui(game)
 	economy.set_coins(1000)
 	economy.set_lives(0)
 	shop.open(game,"lives")
@@ -72,8 +70,8 @@ func _run() -> void:
 		get_viewport().get_texture().get_image().save_png("res://.test-data/economy-shop.png")
 	shop._buy("life")
 	var confirmation: ConfirmationDialog
-	for child in shop._dialog.get_children():
-		if child is ConfirmationDialog:
+	for child in game.find_children("*", "ConfirmationDialog", true, false):
+		if child.visible:
 			confirmation = child
 	check(is_instance_valid(confirmation) and confirmation.visible,"Coin purchase requires a visible confirmation within the shop")
 	confirmation.canceled.emit()
@@ -121,10 +119,40 @@ func _run() -> void:
 	await shop._complete_buy("continue",500)
 	check(economy.get_coins() == 450 and active_board.get_remaining_moves() == 5,"A recovered continuation ticket grants moves without charging again")
 	_check_ads(economy)
+	await _check_loss_offer_prices(game, economy)
 	game.queue_free()
 	await get_tree().process_frame
 	print("ECONOMY_CHECKS: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _check_loss_offer_prices(game: Game, economy: EconomyManager) -> void:
+	var manager := game.get_node("Managers/LevelManager")
+	check(manager.load_level(49), "Factory booster-gate level loads for the loss offer")
+	game._current_level_id = 49
+	game._objective_type = "DESTROY_OBSTACLES"
+	game._objective_target = "ELECTRIC_TRAP"
+	game._evidence_goal = 3
+	game._evidence_count = 0
+	game._obstacles_goal = 0
+	game._obstacles_cleared = 0
+	game._moves_remaining = 0
+	game._board._remaining_moves = 0
+	game._booster_inventory = {"rocket": 0, "bomb": 0, "thunder": 0, "ethan": 0}
+	game._result_in_progress = false
+	game._attempt_failure_recorded = true
+	game._ad_revived = false
+	game._tray_recovery_used = false
+	var expected_rescue := game._board.suggest_tray_booster({"rocket": 1, "bomb": 1, "thunder": 1}, -1, true, Vector2i(0, 3), false)
+	await game._show_level_result(false)
+	var captions: Array[String] = []
+	for button in game._result_layer.find_children("*", "Button", true, false):
+		captions.append(str(button.text).replace("\n", ": "))
+	var kind := str(expected_rescue.get("kind", "")).to_upper()
+	var item_id: String = {"ROCKET": "rocket_booster", "BOMB": "bomb_booster", "THUNDER": "thunder_booster"}.get(kind, "")
+	var price: int = int(economy.get_shop_item(item_id).get("price", 0))
+	check(not kind.is_empty() and captions.has("GET %s | %d COINS" % [kind, price]), "Loss offer shows the exact helpful booster and coin cost")
+	check(captions.has("Watch ad: +1 %s to open the tray seal" % kind.capitalize()), "Loss offer names the rewarded booster and the gate it opens")
+	check(captions.has("CONTINUE +5 MOVES | 500 COINS"), "Loss offer shows the exact price for extra moves")
 
 
 func _check_help_preferences(game: Game) -> void:
@@ -197,36 +225,18 @@ func _check_help_preferences(game: Game) -> void:
 func _check_account_opening(game: Game) -> void:
 	var panel: Node = game._account_panel
 	var real_account: Node = panel.account
-	var slow := SlowCatalog.new()
-	add_child(slow)
-	panel.account = slow
+	var test_account := TestAccount.new()
+	add_child(test_account)
+	panel.account = test_account
 	panel.show_account()
 	var dialog: AcceptDialog = panel._login_dialog
-	check(is_instance_valid(dialog) and dialog.visible, "Signed-in account panel opens before slow catalog responds")
+	check(is_instance_valid(dialog) and dialog.visible, "Signed-in account panel opens")
 	panel.show_account()
 	check(panel._login_dialog == dialog, "Repeated account clicks reuse the open dialog")
-	for frame in 3: await get_tree().process_frame
-	var entries: VBoxContainer = dialog.find_child("AccountSupplyEntries", true, false)
-	check(entries != null and entries.get_child_count() == 1, "Slow prices have an inline loading state")
-	slow.released.emit()
-	for frame in 3: await get_tree().process_frame
-	var retry: Button
-	for child in entries.get_children():
-		if child is Button and child.text == "RETRY ONLINE PRICES": retry = child
-	check(retry != null, "Offline prices offer retry without blocking the account screen")
-	if retry != null:
-		slow.response = {"shopVersion": 2, "supplies": {"rocket": {"price": 150}}}
-		retry.pressed.emit()
-		slow.released.emit()
-		for frame in 3: await get_tree().process_frame
-		check(entries.get_child_count() == 1 and entries.get_child(0) is Button and entries.get_child(0).text.contains("150 purchased coins"), "Retry populates supplies after prices arrive")
-	panel._load_account_supplies(dialog, entries, slow.user_id)
 	dialog.queue_free()
 	for frame in 3: await get_tree().process_frame
-	slow.released.emit()
-	for frame in 3: await get_tree().process_frame
 	panel.account = real_account
-	slow.queue_free()
+	test_account.queue_free()
 
 func _check_background_notices(game: Game) -> void:
 	var billing := preload("res://scripts/online/CoinPurchases.gd").new()
@@ -265,18 +275,55 @@ func _check_product_recovery() -> void:
 	add_child(purchases)
 	var client := CatalogBilling.new()
 	purchases._billing = client
+	check(purchases.availability_message() == "Loading Google Play prices...", "Google Play price query has a loading status")
 	purchases._refresh_play_products()
 	purchases.restore()
 	check(client.queries == 1, "Catalog retries are throttled while Google responds")
 	purchases._on_products({"response_code": 0, "product_details": []})
+	check(purchases.has_missing_product_prices() and purchases.availability_message().contains("has not returned any coin packs"), "Empty Play catalog explains why prices are unavailable")
+	purchases.retry_product_prices()
+	check(client.queries == 2 and not purchases._catalog_received, "Players can retry an empty Play price query")
+	purchases._on_products({"response_code": 0, "product_details": []})
 	purchases._catalog_query_started -= 60000
 	purchases.restore()
-	check(client.queries == 2, "Empty Google Play catalog retries without restarting")
+	check(client.queries == 3, "Empty Google Play catalog retries without restarting")
 	purchases.busy = true
 	purchases._catalog_query_started -= 60000
 	purchases.restore()
-	check(client.queries == 2, "Catalog refresh never interrupts an initiated purchase")
+	check(client.queries == 3, "Catalog refresh never interrupts an initiated purchase")
 	purchases.free()
+	client.free()
+
+
+func _check_price_retry_ui(game: Game) -> void:
+	var purchases := get_node("/root/CoinPurchases")
+	var shop: Node = game._coin_shop
+	var saved_billing: BillingClient = purchases._billing
+	var saved_products: Dictionary = purchases.products.duplicate(true)
+	var saved_catalog_received: bool = purchases._catalog_received
+	var saved_query_started: int = purchases._catalog_query_started
+	var client := CatalogBilling.new()
+	purchases._billing = client
+	purchases.products = {}
+	purchases._catalog_received = true
+	purchases._catalog_query_started = -60000
+	shop.open(game)
+	shop._packs_only = true
+	shop._refresh()
+	var retry: Button
+	for button in shop._content.find_children("*", "Button", true, false):
+		if button.text == "RETRY GOOGLE PLAY PRICES":
+			retry = button
+	check(is_instance_valid(retry), "Coin pack shop offers a retry when Google Play prices are missing")
+	if is_instance_valid(retry):
+		retry.pressed.emit()
+	check(client.queries == 1 and not purchases._catalog_received, "Shop price retry requests fresh Google Play details")
+	shop._close()
+	await get_tree().process_frame
+	purchases._billing = saved_billing
+	purchases.products = saved_products
+	purchases._catalog_received = saved_catalog_received
+	purchases._catalog_query_started = saved_query_started
 	client.free()
 
 func _check_ads(economy: EconomyManager) -> void:

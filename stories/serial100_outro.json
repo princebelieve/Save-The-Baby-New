@@ -18,22 +18,27 @@
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "Can he hear me for a little longer?"
+          "text": "Can he hear me for a little longer? I can hear him breathing when the room goes quiet."
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Yes. The visitor is still beside him."
+          "text": "Yes. The visitor is still beside him and has kept the line open. The review has the evidence it asked for."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "Then keep the line open. Finish the notice while I talk to my son."
+          "text": "Then finish the notice beside me. I want Ethan to hear my voice while we still have him on the line."
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Amara… the representative named for the assessment was also at Adrian's last appointment."
+          "text": "The representative named for the assessment was also at Adrian's last appointment. I can put that name on the notice and make the review account for it."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Put it down. Then stay here. He needs to hear that we're still coming."
         }
       ],
       "choices": []
@@ -51,6 +56,7 @@
     "known_before": "episode_099_resolved",
     "unlocks_fact": "episode_100_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Ethan is alive at a verified placement; a supervised return assessment is scheduled, not completed."
+    "evidence_summary": "Ethan is alive at a verified placement; a supervised return assessment is scheduled, not completed.",
+    "completes_mission": true
   }
 }

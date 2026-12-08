@@ -3,7 +3,8 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "chapter03",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "The office is safe to enter. The technician's note is on the far side of the service aisle."
     },
     "metadata": {
         "chapter_end_level": 22,
@@ -102,13 +103,13 @@
             "thunder"
         ]
     },
-    "description": "Clear the four missile hazards in the Technician's Office. They are board obstacles, separate from the Bomb power-up in your inventory.",
+    "description": "Clear the four workshop hazards to enter the technician's office. Each occupies its own square until a nearby match clears it.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "mechanic": "damage_obstacle",
-                "message": "Clear all four missile hazards. They are board obstacles, separate from the Bomb power-up in your inventory. Each needs two hits; match beside one or hit it with a blast. Its covered tile cannot be swapped. You have 16 moves."
+                "message": "Match beside a workshop hazard to clear it in one hit. Once it goes, tiles can fall through the square it occupied."
             }
         ]
     },
@@ -118,25 +119,25 @@
                 "x": 2,
                 "y": 1,
                 "type": "missile",
-                "health": 2
+                "health": 1
             },
             {
                 "x": 5,
                 "y": 1,
                 "type": "missile",
-                "health": 2
+                "health": 1
             },
             {
                 "x": 2,
                 "y": 6,
                 "type": "missile",
-                "health": 2
+                "health": 1
             },
             {
                 "x": 5,
                 "y": 6,
                 "type": "missile",
-                "health": 2
+                "health": 1
             }
         ]
     },

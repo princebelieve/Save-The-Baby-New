@@ -42,6 +42,14 @@ func run() -> void:
 	check(board.get_tile(Vector2i(1,2)) != null and board.is_flow_cell(Vector2i(1,2)), "tape coating permits tile flow")
 	board._refill_system.refill(board)
 	check(board.get_tile(Vector2i(2,2)) == null, "refill never spawns inside a solid hazard")
+	var hazard_cell := Vector2i(2,2)
+	var hazard: Obstacle = board._obstacles[hazard_cell]
+	board._damage_obstacle(hazard_cell, hazard, 2)
+	board.remove_tile(Vector2i(2,3))
+	board.remove_tile(Vector2i(2,4))
+	board._refill_system.refill(board)
+	check(board.get_tile(Vector2i(2,4)) != null, "tiles fall into a lower pocket after the hazard is destroyed")
+	check(not board._refill_system.needs_refill(board), "refill continues after gravity exposes a previously occupied inlet")
 	board.queue_free()
 	await get_tree().process_frame
 	data.obstacles.items = []

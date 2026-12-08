@@ -11,11 +11,23 @@
   "board": {
     "blocked_cells": [
       [
-        0,
-        7
+        4,
+        0
       ],
       [
-        7,
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
         7
       ]
     ],
@@ -23,9 +35,18 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "A witness describes a woman beside the exit.",
+  "description": "Clear all five obstructions in the reconstructed view. Blast the solid barrier to reach the lower clips.",
   "difficulty": "MEDIUM",
   "level_id": 133,
   "metadata": {
@@ -40,7 +61,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear all five obstructions in the reconstructed view. Blast the solid barrier to reach the lower clips.",
     "seed": 1795130,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -61,43 +82,51 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "Someone Held It 03",
   "objectives": [
     {
-      "amount": 24,
-      "target": "CLOCK",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 5
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "chain",
-        "x": 1,
-        "y": 1
+        "type": "electric_trap",
+        "x": 3,
+        "y": 3,
+        "health": 1,
+        "requires_special": true
       },
       {
-        "health": 2,
+        "type": "tape",
+        "x": 2,
+        "y": 4,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 3,
+        "y": 6,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 2,
+        "health": 2
+      },
+      {
         "type": "tape",
         "x": 6,
-        "y": 5
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 6,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "chain",
-        "x": 4,
-        "y": 2
+        "y": 5,
+        "health": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -130,7 +159,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into someone held it advances.",
+    "win_outcome": "The gate was already open before Victor reached it. Someone had been waiting in the yard.",
     "briefings": {}
   },
   "tile_pool": {

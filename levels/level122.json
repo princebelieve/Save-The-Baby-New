@@ -9,14 +9,39 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The contractor's plan is recovered.",
+  "description": "Clear the five fasteners to expose the ends of both runners.",
   "difficulty": "EASY",
   "level_id": 122,
   "metadata": {
@@ -31,7 +56,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear the five fasteners to expose the ends of both runners.",
     "seed": 1708021,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -41,31 +66,50 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "The Door Below 02",
   "objectives": [
     {
-      "amount": 18,
-      "target": "FINGERPRINT",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 5
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
         "type": "tape",
-        "x": 3,
-        "y": 2
+        "x": 1,
+        "y": 2,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "lock",
+        "type": "tape",
+        "x": 2,
+        "y": 4,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 2,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 6,
+        "y": 4,
+        "health": 1
+      },
+      {
+        "type": "tape",
         "x": 4,
-        "y": 1
+        "y": 5,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +142,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the door below advances.",
+    "win_outcome": "The two runners end at the same landing. The current plans omit it.",
     "briefings": {}
   },
   "tile_pool": {

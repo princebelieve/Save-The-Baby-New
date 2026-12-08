@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Morris examines water behind the bolted door.",
+  "description": "Recover the recording of Morris's first inspection.",
   "difficulty": "MEDIUM",
   "level_id": 74,
   "metadata": {
@@ -47,7 +47,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "Rain Inside 04",
   "objectives": [
@@ -83,7 +83,8 @@
         "x": 6,
         "y": 5
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +117,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into rain inside advances.",
+    "win_outcome": "Morris identifies two areas where the trail can be checked against the floor plan.",
     "briefings": {}
   },
   "tile_pool": {

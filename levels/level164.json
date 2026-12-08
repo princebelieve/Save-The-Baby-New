@@ -9,14 +9,44 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
-    "columns": 7,
+    "blocked_cells": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "Nessa supplies a withheld payment record.",
+  "description": "Break all five fasteners on the duplicate-file packet. Blast the solid barrier to reach the lower layers.",
   "difficulty": "MEDIUM",
   "level_id": 164,
   "metadata": {
@@ -31,7 +61,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Break all five fasteners on the duplicate-file packet. Blast the solid barrier to reach the lower layers.",
     "seed": 2040619,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,43 +82,51 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The Clerk's Copy 04",
   "objectives": [
     {
-      "amount": 24,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 5
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 2,
-        "y": 1
-      },
-      {
-        "health": 2,
-        "type": "lock",
-        "x": 1,
-        "y": 5
-      },
-      {
-        "health": 1,
-        "type": "chain",
-        "x": 2,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "tape",
+        "type": "electric_trap",
         "x": 3,
-        "y": 5
+        "y": 4,
+        "health": 2,
+        "requires_special": true
+      },
+      {
+        "type": "tape",
+        "x": 1,
+        "y": 2,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 2,
+        "y": 5,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 2,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 6,
+        "y": 5,
+        "health": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +159,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the clerk's copy advances.",
+    "win_outcome": "The packet contains a duplicate, but the date and payment reference are still folded under its seal.",
     "briefings": {}
   },
   "tile_pool": {

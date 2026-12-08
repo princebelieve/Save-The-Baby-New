@@ -8,9 +8,9 @@ Levels 100, 150, 200 and every 50 levels through 1050 are Critical Cases: 20 phy
 
 The seal survives ordinary matches, board-created special blasts and Ethan assists. A Rocket, Bomb or Thunder fired from the inventory can break it. Cascades triggered by ordinary play do not change this rule. A booster can be earned, received as a scout gift, awarded for a completed ad, or bought; its source does not change its effectiveness. Boosters still require aiming, and using one does not guarantee that the remaining evidence objective will be completed.
 
-The briefing says **CRITICAL CASE**, recommends a supply, and offers access to its shop. It does not announce a mandatory booster or disable Play when inventory is empty. The obstacle is marked **SEAL**. Prices and coin purchases retain their explicit confirmation screens.
+The briefing says **CRITICAL CASE**, recommends a supply, and discloses both the **TRAY ONLY** rule and online connection requirement before play. The obstacle shows a **TRAY** badge, and a resisted hit explains the action. A player must clear it with an owned or earned tray booster, a one-time scout supply when available, a completed rewarded ad, or a coin purchase. The rewarded offer gives the specific tool needed for the gate; it remains opt-in and can be unavailable when ad inventory has no fill. The shop shows the booster price and keeps coin purchases behind its confirmation screen. A booster opens the seal but does not guarantee the rest of the level is won.
 
-Recommendations rotate across Rocket, Bomb and Thunder. Cases 100, 300, 500, 700 and 900 offer one matching scout supply before play. Each gift is saved with its claim marker in the same progress transaction; revisiting or restarting cannot claim it again. Critical first clears award 80 base coins. The other first-clear tiers remain Easy 30, Medium 40 and Hard 60.
+Recommendations rotate across Rocket, Bomb and Thunder. Cases 100, 300, 500, 700 and 900 offer one matching scout supply before play. Each gift is saved with its claim marker in the same progress transaction; revisiting or restarting cannot claim it again. Other Critical Cases require a stored booster or an online offer. Critical first clears award 80 base coins. The other first-clear tiers remain Easy 30, Medium 40 and Hard 60.
 
 ## Return assistance
 
@@ -36,9 +36,9 @@ King's support describes boosters as assistance for difficult levels. Community 
 
 ## Validation
 
-- `difficulty_checks`: 93 passing checks covering all 20 Critical Case definitions and labels; repeated ordinary damage; board-special blasts; Ethan exclusion; all three inventory booster kinds; real inventory consumption; one-time scout supplies; saved return eligibility; a refreshed seed; increased target weights; rollback protection; and one-time assistance consumption.
+- `difficulty_checks`: 179 passing checks. Coverage includes all 20 Critical Case definitions, one-hit gates and disclosures; board badge; repeated ordinary damage; board-special blasts; Ethan exclusion; all three inventory booster kinds; real inventory consumption; one-time scout supplies; saved return eligibility; a refreshed seed; increased target weights; rollback protection; and one-time assistance consumption.
 - All 1,000 added level definitions and opening boards pass the progression suite after these changes.
-- Six actual Critical Case playthroughs, three policies each on cases 100 and 1050, use one inventory Rocket at the start. Case 100 wins two of three; case 1050 wins one of three. No technical assertions fail. A booster opens the seal without automatically winning the case.
+- The release sampler's no-inventory run has no win on level 1050 across three policies. With one Rocket fired at the TRAY seal at the start, two policies win and the third reaches the remaining direct PHONE match with one blocker left. These deterministic bot results demonstrate the gate and remaining objective; they are not player win-rate estimates.
 - Three actual assisted playthroughs on case 105 win three of three, compared with one of three in its ordinary economy-revision definition using the same three policies. Assisted case 105 has 30 moves versus 26 ordinarily. These are bot-policy observations, not human probability estimates.
 - A rendered 450-by-800 briefing check verifies the Critical Case presentation and recommendation flow.
 

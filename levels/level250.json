@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The authenticated record is preserved.",
+  "description": "Secure the original provision. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 250,
   "metadata": {
@@ -76,11 +76,12 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 1,
         "y": 2,
-        "inventory_only": false
+        "inventory_only": false,
+        "required_tile": "PHONE"
       },
       {
         "health": 2,
@@ -98,7 +99,8 @@
         "health": 1,
         "type": "chain",
         "x": 3,
-        "y": 4
+        "y": 4,
+        "inventory_only": true
       },
       {
         "health": 1,
@@ -145,8 +147,9 @@
     "after_level": "serial020_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into money is not a father advances.",
-    "briefings": {}
+    "win_outcome": "David secures the original provision. A payment recorded beside it is marked transfer of care, giving Amara a specific entry to challenge.",
+    "briefings": {},
+    "achieves_objective": "Secure the original provision completed."
   },
   "tile_pool": {
     "tiles": [

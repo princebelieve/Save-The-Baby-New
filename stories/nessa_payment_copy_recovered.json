@@ -1,0 +1,50 @@
+{
+  "story_id": "nessa_payment_copy_recovered",
+  "title": "A Copy in the Receipts",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "nessa_payment_copy_recovered",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "We found Nessa's copy. It's the same contractor named on the docket for the material used to plant the trace."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Adrian did have work done there. Can you tell when this payment actually went through?"
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The copy has a reference and a date. I'll compare it with the payment register before we put it in Adrian's name."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 2,
+    "episode_id": 12,
+    "campaign_levels": "161-165",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_011_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

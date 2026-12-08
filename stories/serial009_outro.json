@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "She stood beside the gate while he passed with Ethan."
+          "text": "The witness could see Ethan as Victor went through. The woman holding the gate stood close enough to touch him."
         },
         {
           "speaker": "Amara",
@@ -29,6 +29,11 @@
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
           "text": "The witness remembers a green staff pin on her coat."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Ask who wore that pin. I want to know who opened the gate for him."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_008_resolved",
     "unlocks_fact": "episode_009_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Amara's sighting is corroborated: Victor had help."
+    "evidence_summary": "Amara's sighting is corroborated: Victor had help.",
+    "completes_mission": true
   }
 }

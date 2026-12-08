@@ -1,0 +1,50 @@
+{
+  "story_id": "victor_proposal_account_recorded",
+  "title": "The Part He Leaves Out",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "victor_proposal_account_recorded",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Victor told me to marry Adrian for his money and come back. He said it as if I owed him the chance."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "What did you tell him?"
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "I told him I wouldn't do it. Ask me what happened next. That is the part he always leaves out."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 6,
+    "episode_id": 16,
+    "campaign_levels": "201-205",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_015_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

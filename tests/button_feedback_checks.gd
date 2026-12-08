@@ -4,14 +4,6 @@ var calls := 0
 var failures := 0
 var checks := 0
 
-class UpdatingPurchases extends Node:
-	const PRODUCTS := {"coins_500": 500}
-	var products: Dictionary = {}
-	func available(product: String) -> bool:
-		return products.has(product)
-	func availability_message() -> String:
-		return "Loading prices..." if products.is_empty() else ""
-
 class SlowAccount extends Node:
 	signal finish
 	var user_id := "test"
@@ -64,26 +56,15 @@ func run() -> void:
 	scroll_button.disabled = true
 	check(scroll_button.mouse_filter == Control.MOUSE_FILTER_PASS, "unavailable scroll-list buttons do not trap swipes")
 	scrolling.queue_free()
-	var purchase_panel := preload("res://scripts/online/AccountPanel.gd").new()
-	var updating := UpdatingPurchases.new()
-	add_child(updating)
-	purchase_panel.purchases = updating
-	add_child(purchase_panel)
-	purchase_panel._login_dialog = AcceptDialog.new()
-	add_child(purchase_panel._login_dialog)
-	var pack := Button.new()
-	purchase_panel._login_dialog.add_child(pack)
-	purchase_panel._purchase_status = Label.new()
-	purchase_panel._login_dialog.add_child(purchase_panel._purchase_status)
-	purchase_panel._coin_buttons = {"coins_500": pack}
-	purchase_panel._refresh_coin_buttons()
-	check(pack.disabled and pack.text.contains("Unavailable"), "missing product data cannot start a purchase")
-	updating.products = {"coins_500": {"formatted_price": "$1.00"}}
-	purchase_panel._refresh_coin_buttons()
-	check(not pack.disabled and pack.text == "500 COINS - $1.00", "late product response updates price and enables the existing button")
-	purchase_panel._login_dialog.queue_free()
-	purchase_panel.queue_free()
-	updating.queue_free()
+	var purchases: Node = get_node("/root/CoinPurchases")
+	purchases.products = {}
+	purchases._on_products({"response_code": BillingClient.BillingResponseCode.OK, "product_details": [{
+		"product_id": "coins_500",
+		"one_time_purchase_offer_details_list": [{"formatted_price": "$1.00"}]
+	}]})
+	check(purchases.products.has("coins_500"), "late Google Play response populates the coin pack")
+	check(str(purchases.products.coins_500.formatted_price) == "$1.00", "formatted Google Play price reaches the shop model")
+	purchases.products = {}
 	synchronous.pressed.connect(func():
 		synchronous.text = "Complete practice first"
 		synchronous.disabled = true)

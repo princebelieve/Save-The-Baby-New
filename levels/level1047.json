@@ -9,6 +9,7 @@
     "parallax": false
   },
   "board": {
+    "detective_start": [5, 1],
     "blocked_cells": [],
     "columns": 8,
     "locked_cells": [],
@@ -16,7 +17,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The review accepts the factual chain.",
+  "description": "Verify the attendance record. Collect 24 fingerprints and clear four barriers. Swipe Morris across the chain to break it, or clear it by matching. The marked seal needs a fingerprint.",
   "difficulty": "MEDIUM",
   "level_id": 1047,
   "metadata": {
@@ -52,7 +53,7 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 28
   },
   "name": "The Other Side of the Line 07",
   "objectives": [
@@ -65,10 +66,11 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 3,
-        "y": 1
+        "y": 1,
+        "required_tile": "FINGERPRINT"
       },
       {
         "health": 2,
@@ -121,7 +123,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the other side of the line advances.",
+    "win_outcome": "The attendance record is verified. David can compare the recorded arrival times with the time the assessment was scheduled.",
     "briefings": {}
   },
   "tile_pool": {

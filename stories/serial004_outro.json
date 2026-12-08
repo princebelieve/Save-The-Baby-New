@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "This maintenance invoice has a staff number."
+          "text": "The staff number on the maintenance invoice matches the contact entry from the office records."
         },
         {
           "speaker": "Amara",
@@ -46,6 +46,7 @@
     "known_before": "episode_003_resolved",
     "unlocks_fact": "episode_004_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "A maintenance invoice names a former attendant."
+    "evidence_summary": "Adrian's maintenance invoice and the office records identify a staff contact who may know why the stairs were omitted from the plan.",
+    "completes_mission": true
   }
 }

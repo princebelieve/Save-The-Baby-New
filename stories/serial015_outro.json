@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "That is Kellan, the estate administrator."
+          "text": "That's Kellan in the uncut frame. The log puts him with Victor before Adrian died."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The same household account paid for this photograph."
+          "text": "The household account paid for the photograph. Now we can ask Kellan why he was meeting Victor and what he did with that account."
         }
       ],
       "choices": []
@@ -46,6 +46,7 @@
     "known_before": "episode_014_resolved",
     "unlocks_fact": "episode_015_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Victor met Kellan, the estate administrator."
+    "evidence_summary": "Victor met Kellan, the estate administrator.",
+    "completes_mission": true
   }
 }

@@ -23,7 +23,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The photographer kept the whole frame."
+          "text": "The photographer kept the whole frame. He numbered his prints, so we can use his log to date it."
         }
       ],
       "choices": []

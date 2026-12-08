@@ -9,14 +9,61 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
-    "columns": 7,
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "detective_start": [
+      1,
+      3
+    ]
   },
-  "description": "An innocent worker is blamed for a trace.",
+  "description": "Send Morris across the chain to reach the marked interview strip. Clear a recorder tile beside the last latch.",
   "difficulty": "MEDIUM",
   "level_id": 119,
   "metadata": {
@@ -31,7 +78,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Send Morris across the chain to reach the marked interview strip. Clear a recorder tile beside the last latch.",
     "seed": 1684264,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -52,43 +99,33 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The Wrong Footprints 09",
   "objectives": [
     {
-      "amount": 24,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 1,
-        "y": 6
-      },
-      {
-        "health": 2,
-        "type": "lock",
-        "x": 2,
-        "y": 3
-      },
-      {
-        "health": 1,
         "type": "chain",
         "x": 2,
-        "y": 5
+        "y": 3,
+        "health": 2
       },
       {
+        "type": "lock",
+        "x": 5,
+        "y": 4,
         "health": 1,
-        "type": "tape",
-        "x": 2,
-        "y": 4
+        "required_tile": "RECORDER"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +158,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the wrong footprints advances.",
+    "win_outcome": "The contractor's delivery account gives Morris a reference for the signed docket.",
     "briefings": {}
   },
   "tile_pool": {

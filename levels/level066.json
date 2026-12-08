@@ -14,9 +14,35 @@
     "locked_cells": [],
     "rows": 7,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ]
   },
-  "description": "David compares conflicting access records.",
+  "description": "Find the cabinet that holds the service account's paperwork.",
   "difficulty": "EASY",
   "level_id": 66,
   "metadata": {
@@ -41,14 +67,14 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 20
   },
   "name": "The Second Account 06",
   "objectives": [
     {
-      "amount": 18,
-      "target": "KEY",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
@@ -65,7 +91,8 @@
         "x": 4,
         "y": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +125,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The cabinet links the service paperwork to the earlier account. David needs the office's own record.",
     "briefings": {}
   },
   "tile_pool": {

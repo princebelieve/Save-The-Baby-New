@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The review accepts the factual chain.",
+  "description": "Reconcile the meeting times. Collect 30 clock tiles and clear six barriers. Hit the BLAST chain with a special.",
   "difficulty": "HARD",
   "level_id": 1048,
   "metadata": {
@@ -66,7 +66,7 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 30
   },
   "name": "The Other Side of the Line 08",
   "objectives": [
@@ -79,10 +79,11 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "chain",
         "x": 6,
-        "y": 5
+        "y": 5,
+        "requires_special": true
       },
       {
         "health": 2,
@@ -147,7 +148,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the other side of the line advances.",
+    "win_outcome": "The appointment times line up. David can now check the spoken instructions against the written schedule.",
     "briefings": {}
   },
   "tile_pool": {

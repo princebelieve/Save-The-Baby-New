@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Collect the recordings from the office papers.",
   "difficulty": "MEDIUM",
   "level_id": 87,
   "metadata": {
@@ -47,7 +47,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "A House Remembered 07",
   "objectives": [
@@ -83,7 +83,8 @@
         "x": 1,
         "y": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +117,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
+    "win_outcome": "The recording confirms which department kept the staff register. Clear its seals to see who was assigned to the work.",
     "briefings": {}
   },
   "tile_pool": {

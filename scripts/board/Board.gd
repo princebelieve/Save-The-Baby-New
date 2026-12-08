@@ -6,6 +6,9 @@ signal move_rejected
 signal match_collected(tile_types: Array)
 signal turn_resolved
 signal booster_used(kind: String)
+signal tray_booster_requested(kind: String, cell: Vector2i)
+signal obstacle_resisted(cell: Vector2i, title: String, requirement: String)
+signal victor_sabotage_resolved(moves_lost: int)
 signal obstacles_cleared(amount: int)
 signal obstacle_damaged(cell: Vector2i, remaining_health: int, destroyed: bool)
 signal tiles_matched_with_cells(tile_types: Array, cells: Array)
@@ -20,6 +23,9 @@ signal ethan_earned(reason: String)
 signal ethan_matched(extra_moves: int)
 var _match_waves := 0
 var _victor_arrived := false
+var _victor_threat_pending := false
+var _resolving_player_match := false
+var _detective_crossing_used := false
 var _special_hit_wave := false
 
 var _grid: Dictionary = {}
@@ -62,7 +68,7 @@ var _board_shuffler: BoardShuffler
 
 func initialize(level_data: Dictionary) -> bool:
 	clear_suggested_move_hint()
-	if _shake_tween != null and _shake_tween.is_running(): _shake_tween.kill()
+	_stop_celebration_shake()
 	_level_data = level_data.duplicate(true)
 	_blocked_cells.clear()
 	var board_config: Dictionary = _level_data.get("board", {})
@@ -75,6 +81,9 @@ func initialize(level_data: Dictionary) -> bool:
 	_remaining_moves = int(_level_data.get("moves", {}).get("total", 0))
 	_match_waves = 0
 	_victor_arrived = false
+	_victor_threat_pending = false
+	_resolving_player_match = false
+	_detective_crossing_used = false
 	_special_hit_wave = false
 	_grid.clear()
 	_clear_systems()
@@ -106,6 +115,18 @@ func initialize(level_data: Dictionary) -> bool:
 		spawn_tween.tween_property(tile, "scale", Vector2.ONE * 1.28, 0.24).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		spawn_tween.tween_property(tile, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	_load_obstacles()
+	for entry in board_data.get("starting_specials", []):
+		var cell := _read_board_cell(entry.get("cell", []))
+		var kind := str(entry.get("kind", "")).to_lower()
+		var powerup := int(Constants.PowerupType.get(kind.to_upper(), -1))
+		var tile: Tile = get_tile(cell)
+		if tile != null and not is_swap_blocked(cell) and powerup >= 0:
+			tile.set_powerup(powerup)
+			tile.set_meta("powerup_kind", kind)
+	if board_data.has("detective_start"):
+		var detective_cell := _read_board_cell(board_data.detective_start)
+		if get_tile(detective_cell) != null and not is_swap_blocked(detective_cell):
+			_replace_character_at(Constants.TileType.DETECTIVE, detective_cell)
 	if _board_shuffler != null and _board_shuffler.needs_shuffle(self):
 		_board_shuffler.shuffle(self)
 
@@ -137,14 +158,15 @@ func _draw() -> void:
 	for y in get_height():
 		for x in get_width():
 			var position := Vector2i(x, y)
+			if _blocked_cells.has(position):
+				continue
 			var inset := 2.0
 			var cell := Rect2(Vector2(x * _tile_size + inset, y * _tile_size + inset), Vector2(_tile_size - inset * 2.0, _tile_size - inset * 2.0))
-			var fill := Color("#091724") if _blocked_cells.has(position) else (Color("#18354b") if (x + y) % 2 == 0 else Color("#1c3b50"))
+			var fill := Color("#18354b") if (x + y) % 2 == 0 else Color("#1c3b50")
 			draw_rect(cell, fill, true)
-			draw_rect(cell, Color(0.36, 0.54, 0.63, 0.26) if _blocked_cells.has(position) else Color(0.55, 0.75, 0.82, 0.16), false, 1.0)
-			if _blocked_cells.has(position):
-				draw_line(cell.position + Vector2(8, 8), cell.end - Vector2(8, 8), Color(0.36, 0.54, 0.63, 0.18), 2.0)
-				draw_line(Vector2(cell.end.x - 8, cell.position.y + 8), Vector2(cell.position.x + 8, cell.end.y - 8), Color(0.36, 0.54, 0.63, 0.18), 2.0)
+			if _level_data.get("board", {}).get("route_cells", []).has([x, y]):
+				draw_rect(cell.grow(-3), Color("#f8d778"), false, 4.0)
+			draw_rect(cell, Color(0.55, 0.75, 0.82, 0.16), false, 1.0)
 
 
 func reset() -> void:
@@ -280,6 +302,15 @@ func is_refill_source(cell: Vector2i) -> bool:
 	return false
 
 
+func route_barriers_remaining() -> int:
+	var remaining := 0
+	for entry in _level_data.get("board", {}).get("route_cells", []):
+		var cell := _read_board_cell(entry)
+		if not is_playable_cell(cell) or _obstacles.has(cell):
+			remaining += 1
+	return remaining
+
+
 func _read_board_cell(value: Variant) -> Vector2i:
 	if value is Vector2i:
 		return value
@@ -365,7 +396,7 @@ func swap_tiles(position_a: Vector2i, position_b: Vector2i) -> bool:
 		_reject_move("tutorial")
 		return false
 	var special_tile: Tile = tile_a if tile_a.has_powerup() else (tile_b if tile_b.has_powerup() else null)
-	if special_tile == null and int(tile_a.get_tile_type()) != Constants.TileType.VICTOR and int(tile_b.get_tile_type()) != Constants.TileType.VICTOR and not _move_validator.is_valid_swipe(tile_a, tile_b):
+	if special_tile == null and not _move_validator.is_valid_swipe(tile_a, tile_b):
 		_reject_move("no_match")
 		_animate_invalid_move(tile_a, tile_b)
 		return false
@@ -390,7 +421,7 @@ func _animate_swap_then_resolve(tile_a: Tile, tile_b: Tile, special_tile: Tile =
 	await tween.finished
 	_spend_move()
 	_match_waves = 0
-	if int(tile_a.get_tile_type()) == Constants.TileType.VICTOR or int(tile_b.get_tile_type()) == Constants.TileType.VICTOR:
+	if not uses_victor_sabotage() and (int(tile_a.get_tile_type()) == Constants.TileType.VICTOR or int(tile_b.get_tile_type()) == Constants.TileType.VICTOR):
 		# A disaster replaces pieces, without collecting evidence or damaging blockers.
 		powerup_blast.emit("victor", tile_a.get_grid_position())
 		await animate_match_tiles(get_all_tiles())
@@ -399,7 +430,9 @@ func _animate_swap_then_resolve(tile_a: Tile, tile_b: Tile, special_tile: Tile =
 		var partner := tile_b if special_tile == tile_a else tile_a
 		await _resolve_special_powerup(special_tile, partner)
 	else:
+		_resolving_player_match = true
 		await _cascade_processor.process_animated(self)
+		_resolving_player_match = false
 	await _finish_character_turn(true)
 	_locked = false
 	turn_resolved.emit()
@@ -424,8 +457,8 @@ func _cell_center(grid_position: Vector2i) -> Vector2:
 	return Vector2((grid_position.x + 0.5) * _tile_size, (grid_position.y + 0.5) * _tile_size)
 
 
-func notify_match_tiles(tiles: Array, inventory_hit: bool = false) -> void:
-	var booster_hit := inventory_hit or _special_hit_wave
+func notify_match_tiles(tiles: Array, inventory_hit: bool = false, special_hit: bool = false) -> void:
+	var special_action_hit := inventory_hit or special_hit or _special_hit_wave
 	_special_hit_wave = false
 	var tile_types: Array = []
 	var cells: Array = []
@@ -441,7 +474,7 @@ func notify_match_tiles(tiles: Array, inventory_hit: bool = false) -> void:
 	match_collected.emit(tile_types)
 	tiles_matched_with_cells.emit(tile_types, cells)
 	SignalBus.matches_found.emit(tiles)
-	_damage_nearby_obstacles(tiles,booster_hit)
+	_damage_nearby_obstacles(tiles,special_action_hit,inventory_hit)
 
 
 func find_valid_swap() -> Array[Vector2i]:
@@ -584,6 +617,12 @@ func find_valid_swap_near_obstacle() -> Array[Vector2i]:
 				for found_match in _match_finder.find_all_matches(self):
 					for tile in found_match.get_tiles():
 						for obstacle_cell in _obstacles.keys():
+							var obstacle: Obstacle = _obstacles[obstacle_cell]
+							if bool(obstacle.get_meta("requires_special", false)) or bool(obstacle.get_meta("inventory_only", false)) or _obstacles.has(obstacle.get_meta("after_clear", Vector2i(-1, -1))):
+								continue
+							var required := str(obstacle.get_meta("required_tile", ""))
+							if not required.is_empty() and int(tile.get_tile_type()) != int(Constants.TileType.get(required, -1)):
+								continue
 							if absi(tile.get_grid_position().x - obstacle_cell.x) + absi(tile.get_grid_position().y - obstacle_cell.y) <= 1:
 								touches_obstacle = true
 								break
@@ -703,6 +742,10 @@ func cancel_booster_mode() -> void:
 func _load_obstacles() -> void:
 	_obstacles.clear()
 	var definitions: Array = _level_data.get("obstacles", {}).get("items", [])
+	var prerequisite_cells := {}
+	for definition in definitions:
+		if definition is Dictionary and definition.has("after_clear"):
+			prerequisite_cells[_read_board_cell(definition.after_clear)] = true
 	for definition in definitions:
 		if typeof(definition) != TYPE_DICTIONARY:
 			continue
@@ -724,11 +767,32 @@ func _load_obstacles() -> void:
 		add_child(obstacle)
 		if bool(definition.get("inventory_only",false)):
 			obstacle.set_meta("inventory_only",true)
-		obstacle.configure_board_overlay(float(_tile_size), bool(definition.get("inventory_only",false)))
+		if definition.has("required_tile"):
+			obstacle.set_meta("required_tile", str(definition.required_tile).to_upper())
+		if bool(definition.get("requires_special", false)):
+			obstacle.set_meta("requires_special", true)
+		if definition.has("after_clear"):
+			obstacle.set_meta("after_clear", _read_board_cell(definition.after_clear))
+		if bool(definition.get("requires_direct_match", false)):
+			obstacle.set_meta("requires_direct_match", true)
+		var rule_badge := ""
+		if bool(definition.get("inventory_only", false)):
+			rule_badge = "TRAY"
+		elif bool(definition.get("requires_special", false)):
+			rule_badge = "BLAST"
+		elif definition.has("required_tile"):
+			rule_badge = str(definition.required_tile).to_upper()
+		if bool(definition.get("requires_direct_match", false)):
+			rule_badge = "MATCH"
+		if definition.has("after_clear"):
+			rule_badge = "2 " + rule_badge
+		elif prerequisite_cells.has(cell):
+			rule_badge = "1 " + rule_badge
+		obstacle.configure_board_overlay(float(_tile_size), rule_badge)
 		_obstacles[cell] = obstacle
 
 
-func _damage_nearby_obstacles(tiles: Array, inventory_hit: bool = false) -> void:
+func _damage_nearby_obstacles(tiles: Array, special_hit: bool = false, inventory_hit: bool = false) -> void:
 	if _obstacles.is_empty():
 		return
 	var hit_cells: Dictionary = {}
@@ -738,30 +802,93 @@ func _damage_nearby_obstacles(tiles: Array, inventory_hit: bool = false) -> void
 			if absi(cell.x - tile_cell.x) + absi(cell.y - tile_cell.y) <= 1:
 				hit_cells[cell] = true
 	var cleared := 0
+	var occupied_at_start := _obstacles.duplicate()
 	for cell in hit_cells:
 		var obstacle: Obstacle = _obstacles.get(cell)
 		if not is_instance_valid(obstacle):
 			_obstacles.erase(cell)
 			continue
-		if bool(obstacle.get_meta("inventory_only",false)) and not inventory_hit:
+		var prerequisite: Vector2i = obstacle.get_meta("after_clear", Vector2i(-1, -1))
+		if occupied_at_start.has(prerequisite):
+			obstacle_resisted.emit(cell, "Second seal", "Clear the first chain before hitting this seal.")
 			continue
-		obstacle.damage(1)
-		var destroyed := obstacle.is_destroyed()
-		obstacle_damaged.emit(cell, obstacle.get_obstacle_state().get_health(), destroyed)
+		if bool(obstacle.get_meta("requires_direct_match", false)) and (inventory_hit or not _resolving_player_match or _match_waves != 1):
+			var target := str(obstacle.get_meta("required_tile", "clue")).to_lower()
+			obstacle_resisted.emit(cell, "Match seal", "Make a %s match on or beside this seal with your swap." % target)
+			continue
+		if bool(obstacle.get_meta("inventory_only",false)) and not inventory_hit:
+			obstacle_resisted.emit(cell, "Reinforced barrier", "Hit this barrier with an eligible tray booster.")
+			continue
+		if bool(obstacle.get_meta("requires_special", false)) and not special_hit:
+			obstacle_resisted.emit(cell, "Blast barrier", "Hit this barrier with a special piece or a booster. You can create a special by matching pieces on the board.")
+			continue
+		var required_tile := str(obstacle.get_meta("required_tile", ""))
+		if not required_tile.is_empty() and not tiles.any(func(tile): return int(tile.get_tile_type()) == int(Constants.TileType.get(required_tile, -1)) and tile.get_grid_position().distance_to(cell) <= 1.0):
+			obstacle_resisted.emit(cell, "Locked latch", "Clear a %s on or beside the latch to open it." % required_tile.to_lower())
+			continue
+		if _damage_obstacle(cell, obstacle, 1):
+			cleared += 1
+	if cleared > 0:
+		obstacles_cleared.emit(cleared)
+
+
+func _damage_obstacle(cell: Vector2i, obstacle: Obstacle, amount: int) -> bool:
+	obstacle.damage(amount)
+	var destroyed := obstacle.is_destroyed()
+	obstacle_damaged.emit(cell, obstacle.get_obstacle_state().get_health(), destroyed)
+	if destroyed:
+		_obstacles.erase(cell)
+		var destroy := create_tween().set_parallel(true)
+		destroy.tween_property(obstacle, "scale", Vector2.ZERO, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		destroy.tween_property(obstacle, "modulate:a", 0.0, 0.16)
+		destroy.finished.connect(obstacle.queue_free)
+	else:
 		var shake := create_tween()
 		shake.tween_property(obstacle, "rotation", 0.08, 0.05)
 		shake.tween_property(obstacle, "rotation", -0.08, 0.05)
 		shake.tween_property(obstacle, "rotation", 0.0, 0.05)
-		if destroyed:
-			_obstacles.erase(cell)
-			cleared += 1
-			var destroy := create_tween()
-			destroy.set_parallel(true)
-			destroy.tween_property(obstacle, "scale", Vector2.ZERO, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-			destroy.tween_property(obstacle, "modulate:a", 0.0, 0.16)
-			destroy.finished.connect(obstacle.queue_free)
-	if cleared > 0:
-		obstacles_cleared.emit(cleared)
+	return destroyed
+
+
+func detective_landing(start: Vector2i, direction: Vector2i) -> Vector2i:
+	var invalid := Vector2i(-1, -1)
+	if absi(direction.x) + absi(direction.y) != 1 or _detective_crossing_used or not _level_data.get("board", {}).has("detective_start"):
+		return invalid
+	var detective: Tile = get_tile(start)
+	if detective == null or int(detective.get_tile_type()) != Constants.TileType.DETECTIVE or is_swap_blocked(start):
+		return invalid
+	var barrier: Obstacle = _obstacles.get(start + direction)
+	var landing := start + direction * 2
+	var landing_tile: Tile = get_tile(landing)
+	if barrier == null or is_swap_blocked(landing) or landing_tile == null or int(landing_tile.get_tile_type()) in [Constants.TileType.ETHAN, Constants.TileType.VICTOR]:
+		return invalid
+	if barrier.has_meta("required_tile") or barrier.has_meta("after_clear") or barrier.has_meta("inventory_only"):
+		return invalid
+	for obstacle in _obstacles.values():
+		if obstacle.get_meta("after_clear", invalid) == start + direction:
+			return invalid
+	return landing
+
+
+func _cross_with_detective(start: Vector2i, direction: Vector2i) -> bool:
+	var landing := detective_landing(start, direction)
+	if _locked or landing.x < 0 or _remaining_moves <= 0:
+		return false
+	_detective_crossing_used = true
+	_locked = true
+	clear_suggested_move_hint()
+	var detective: Tile = get_tile(start)
+	var partner: Tile = get_tile(landing)
+	var barrier_cell := start + direction
+	var barrier: Obstacle = _obstacles[barrier_cell]
+	set_tile(start, partner, false)
+	set_tile(landing, detective, false)
+	detective.position = _cell_center(start)
+	partner.position = _cell_center(landing)
+	if _damage_obstacle(barrier_cell, barrier, barrier.get_obstacle_state().get_health()):
+		obstacles_cleared.emit(1)
+	_animate_swap_then_resolve(detective, partner)
+	return true
 
 
 func use_ethan_gift() -> bool:
@@ -877,6 +1004,58 @@ func _special_targets(kind: String, origin: Vector2i, target_type: int) -> Array
 	return targets
 
 
+func suggest_tray_booster(inventory: Dictionary, objective_type: int, target_obstacles: bool, finish_requirements := Vector2i.ZERO, finish_route := false) -> Dictionary:
+	var best := {}
+	var best_score := 0
+	var gate_candidate := {}
+	var gate_score := 0
+	for kind in ["rocket", "bomb", "thunder"]:
+		if int(inventory.get(kind, 0)) <= 0:
+			continue
+		for tile in get_all_tiles():
+			var origin: Vector2i = tile.get_grid_position()
+			var targets := _special_targets(kind, origin, int(tile.get_tile_type()))
+			var score := 0
+			var blockers := {}
+			var cleared := {}
+			var tray_seals := {}
+			for hit in targets:
+				if int(hit.get_tile_type()) == objective_type:
+					score += 1
+				if target_obstacles:
+					for offset in [Vector2i.ZERO, Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+						var cell: Vector2i = hit.get_grid_position() + offset
+						var obstacle: Obstacle = _obstacles.get(cell)
+						if obstacle != null:
+							if _obstacles.has(obstacle.get_meta("after_clear", Vector2i(-1, -1))):
+								continue
+							if bool(obstacle.get_meta("requires_direct_match", false)):
+								continue
+							var required := str(obstacle.get_meta("required_tile", ""))
+							if required.is_empty() or int(hit.get_tile_type()) == int(Constants.TileType.get(required, -1)):
+								blockers[cell] = true
+								if bool(obstacle.get_meta("inventory_only", false)):
+									tray_seals[cell] = true
+								if obstacle.get_obstacle_state().get_health() == 1:
+									cleared[cell] = true
+			if not tray_seals.is_empty():
+				var candidate_score := tray_seals.size() * 100 + blockers.size()
+				if candidate_score > gate_score:
+					gate_score = candidate_score
+					gate_candidate = {"kind": kind, "cell": origin, "gate_only": true}
+			if score < finish_requirements.x or cleared.size() < finish_requirements.y:
+				continue
+			if finish_route and _level_data.get("board", {}).get("route_cells", []).any(func(entry):
+				var cell := _read_board_cell(entry)
+				return not is_playable_cell(cell) or (_obstacles.has(cell) and not cleared.has(cell))):
+				continue
+			score += blockers.size() * 3
+			if score > best_score:
+				best_score = score
+				best = {"kind": kind, "cell": origin}
+	return best if not best.is_empty() else gate_candidate
+
+
 func expand_special_targets(tiles: Array, excluded: Tile = null) -> Array:
 	_special_hit_wave = false
 	var expanded: Array = []
@@ -902,18 +1081,28 @@ func expand_special_targets(tiles: Array, excluded: Tile = null) -> Array:
 
 
 func play_celebration_shake(intensity: float = 1.0) -> void:
-	if _shake_tween != null and _shake_tween.is_running():
-		_shake_tween.kill()
-	else:
-		_shake_origin = position
-	position = _shake_origin
+	_stop_celebration_shake()
+	_shake_origin = position
 	SignalBus.play_sfx.emit("board_rumble")
 	var strength := 20.0 * clampf(intensity, 0.5, 2.0)
 	_shake_tween = create_tween()
-	for delta in [Vector2(1,0.35),Vector2(-1,-0.45),Vector2(0.8,0.55),Vector2(-0.75,-0.3),Vector2(0.5,0.4),Vector2(-0.35,-0.25),Vector2(0.2,0.15)]:
-		_shake_tween.tween_property(self,"position",_shake_origin + delta * strength,0.055)
-		_shake_tween.tween_property(self,"position",_shake_origin,0.075).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_shake_tween.finished.connect(func(): position = _shake_origin)
+	for delta in [Vector2(1, 0.35), Vector2(-0.72, -0.32), Vector2(0.42, 0.22), Vector2(-0.18, -0.1)]:
+		_shake_tween.tween_property(self, "position", _shake_origin + delta * strength, 0.04)
+	_shake_tween.tween_property(self, "position", _shake_origin, 0.08)
+	_shake_tween.finished.connect(_stop_celebration_shake)
+
+
+func _stop_celebration_shake() -> void:
+	if _shake_tween == null:
+		return
+	_shake_tween.kill()
+	_shake_tween = null
+	position = _shake_origin
+
+
+func set_layout_y(layout_y: float) -> void:
+	_stop_celebration_shake()
+	position.y = layout_y
 
 
 func _resolve_external_clear(tiles: Array, effect: String, finish_turn: bool = true, combo_origins: Array = [], inventory_hit: bool = false, preserved: Tile = null) -> void:
@@ -929,7 +1118,8 @@ func _resolve_external_clear(tiles: Array, effect: String, finish_turn: bool = t
 			combo_cells.append(tile.get_grid_position())
 		rocket_combo.emit(combo_origins, combo_cells)
 		await get_tree().create_timer(0.49 + combo_cells.size() * 0.022).timeout
-	notify_match_tiles(unique_tiles,inventory_hit or effect in ["rocket", "bomb", "thunder", "rocket_combo"])
+	var special_effect := effect in ["rocket", "bomb", "thunder", "rocket_combo", "large_bomb", "wide_rocket"]
+	notify_match_tiles(unique_tiles, inventory_hit, special_effect)
 	if preserved != null:
 		preserved.set_meta("collection_counted", true)
 		unique_tiles.erase(preserved)
@@ -1046,11 +1236,23 @@ func _finish_character_turn(player_swap := false) -> void:
 	if player_swap and _match_waves >= int(rules.get("ethan_cascade_waves", 8)):
 		ethan_earned.emit("EIGHT-WAVE CASCADE")
 	_match_waves = 0
+	if _victor_threat_pending and player_swap:
+		_victor_threat_pending = false
+		var victor_present := get_all_tiles().any(func(tile): return int(tile.get_tile_type()) == Constants.TileType.VICTOR)
+		var lost := mini(2, _remaining_moves) if victor_present else 0
+		for move in lost:
+			_spend_move()
+		victor_sabotage_resolved.emit(lost)
 	var total := int(_level_data.get("moves", {}).get("total", 0))
 	if not _victor_arrived and _remaining_moves > 0 and total > 0 and total - _remaining_moves >= ceili(total * float(rules.get("victor_move_fraction", 0.75))):
 		if _place_character(Constants.TileType.VICTOR):
 			_victor_arrived = true
+			_victor_threat_pending = uses_victor_sabotage()
 			character_arrived.emit("victor")
+
+
+func uses_victor_sabotage() -> bool:
+	return bool(_level_data.get("settings", {}).get("victor_sabotage", false))
 
 
 func _resolve_gifted_ethan() -> void:
@@ -1228,6 +1430,12 @@ func _begin_pointer_gesture(screen_position: Vector2) -> void:
 	if _tap_selection != null and _tap_selection != _drag_start:
 		var first_position := _tap_selection.get_grid_position()
 		var second_position := _drag_start.get_grid_position()
+		var delta := second_position - first_position
+		if (absi(delta.x) == 2 and delta.y == 0 or absi(delta.y) == 2 and delta.x == 0) and _cross_with_detective(first_position, delta / 2):
+			_tap_selection.reset_tile_modulate()
+			_tap_selection = null
+			_drag_start = null
+			return
 		if absi(first_position.x - second_position.x) + absi(first_position.y - second_position.y) == 1:
 			swap_tiles(first_position, second_position)
 			_tap_selection.reset_tile_modulate()
@@ -1238,6 +1446,12 @@ func _begin_pointer_gesture(screen_position: Vector2) -> void:
 		_tap_selection.reset_tile_modulate()
 	_tap_selection = _drag_start
 	_tap_selection.set_tile_modulate(Color(1.18, 1.18, 0.85, 1.0))
+	var start := _tap_selection.get_grid_position()
+	for direction in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+		var landing := detective_landing(start, direction)
+		if landing.x >= 0:
+			show_suggested_move_hint([start, landing])
+			break
 
 
 func _tile_at_screen_position(screen_position: Vector2) -> Tile:
@@ -1260,6 +1474,9 @@ func _finish_swipe(target: Tile, drag_delta: Vector2) -> void:
 			offset = Vector2i.RIGHT if drag_delta.x > 0 else Vector2i.LEFT
 		else:
 			offset = Vector2i.DOWN if drag_delta.y > 0 else Vector2i.UP
+		if _cross_with_detective(start.get_grid_position(), offset):
+			start.reset_tile_modulate()
+			return
 		target = get_tile(start.get_grid_position() + offset)
 	if target != null and start != target:
 		start.reset_tile_modulate()
@@ -1292,7 +1509,7 @@ func _finish_pointer_gesture(screen_position: Vector2) -> void:
 			_drag_start = null
 			_tap_selection = null
 			return
-		use_booster_at(selected_kind, release_tile.get_grid_position())
+		tray_booster_requested.emit(selected_kind, release_tile.get_grid_position())
 		_drag_start = null
 		_tap_selection = null
 		return

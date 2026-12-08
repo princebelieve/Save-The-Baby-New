@@ -18,12 +18,12 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Someone sent you a warning about the house."
+          "text": "The attendant's visitor list led me to her old message files. There's a warning addressed to you with no receipt beside it."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I answered every message about repairs. Find the one you mean."
+          "text": "I answered every message about repairs. Find out whether that one ever reached me."
         }
       ],
       "choices": []

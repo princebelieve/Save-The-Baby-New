@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The team confronts the transport contractor.",
+  "description": "The team confronts the transport contractor. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 600,
   "metadata": {
@@ -100,7 +100,8 @@
         "health": 1,
         "type": "chain",
         "x": 5,
-        "y": 4
+        "y": 4,
+        "inventory_only": true
       },
       {
         "health": 1,

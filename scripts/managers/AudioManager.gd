@@ -47,7 +47,7 @@ var _voice_current_id := ""
 var _music_volume_db_before_voice := 0.0
 var _pending_voice: Dictionary = {}
 var _voice_not_before := 0
-var _last_praise_tick := -10000 # Kept for diagnostics; praise is no longer discarded by time cooldowns.
+var _last_praise_tick := -10000
 var _last_sfx_tick: Dictionary = {}
 var _impact_variation := 0
 var _outgoing_music: AudioStreamPlayer
@@ -181,6 +181,8 @@ func play_sfx(sound) -> void:
 	var cues: Dictionary = _audio_config.get("voice_cues", {})
 	if cues.has(id):
 		_queue_voice(id, stream, cues[id])
+		return
+	if _voice_player.playing and id.begins_with("tile_match"):
 		return
 	var now := Time.get_ticks_msec()
 	var limits: Dictionary = _audio_config.get("sfx_limits", {}).get(id, {})
@@ -494,6 +496,8 @@ func _on_voice_finished() -> void:
 
 func _queue_voice(id: String, stream: AudioStream, cue: Dictionary) -> void:
 	var now := Time.get_ticks_msec()
+	if bool(cue.get("praise", false)) and now - _last_praise_tick < 1000:
+		return
 	var priority := int(cue.get("priority", 10))
 	# Never cut a spoken cue mid-word. Let the current line finish, then play
 	# the highest-priority queued line (for example, praise after "Power up!").
@@ -514,6 +518,8 @@ func _process(_delta: float) -> void:
 		_pending_voice.clear()
 		return
 	if _voice_player.playing or now < _voice_not_before: return
+	if bool(_pending_voice.get("praise", false)) and _sfx_players.any(func(player): return is_instance_valid(player) and player.playing):
+		return
 	var cue := _pending_voice.duplicate()
 	_pending_voice.clear()
 	_voice_current_id = str(cue["id"])

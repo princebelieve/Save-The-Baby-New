@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "David compares conflicting access records.",
+  "description": "Collect clocks to check the first account against Amara's dates.",
   "difficulty": "EASY",
   "level_id": 62,
   "metadata": {
@@ -41,7 +41,7 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 27
   },
   "name": "The Second Account 02",
   "objectives": [
@@ -65,7 +65,8 @@
         "x": 6,
         "y": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +99,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The account Amara recognises fits her timeline. David still needs to check the second one.",
     "briefings": {}
   },
   "tile_pool": {

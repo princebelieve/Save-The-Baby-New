@@ -12,20 +12,65 @@
     "blocked_cells": [
       [
         0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
         7
       ],
       [
-        6,
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
         7
       ]
     ],
-    "columns": 7,
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "An innocent worker is blamed for a trace.",
+  "description": "Break all five fasteners. Aim the starting rocket at the solid barrier, then work the layered clips in the lower pockets.",
   "difficulty": "HARD",
   "level_id": 118,
   "metadata": {
@@ -40,7 +85,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Break all five fasteners. Aim the starting rocket at the solid barrier, then work the layered clips in the lower pockets.",
     "seed": 1676345,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -61,55 +106,51 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 24
   },
   "name": "The Wrong Footprints 08",
   "objectives": [
     {
-      "amount": 30,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 5
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "chain",
-        "x": 4,
-        "y": 5
-      },
-      {
-        "health": 2,
-        "type": "tape",
-        "x": 2,
-        "y": 1
-      },
-      {
+        "type": "electric_trap",
+        "x": 3,
+        "y": 4,
         "health": 1,
-        "type": "lock",
+        "requires_special": true
+      },
+      {
+        "type": "tape",
         "x": 1,
-        "y": 1
+        "y": 3,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "chain",
-        "x": 3,
-        "y": 4
+        "type": "tape",
+        "x": 5,
+        "y": 2,
+        "health": 2
       },
       {
-        "health": 1,
+        "type": "tape",
+        "x": 6,
+        "y": 5,
+        "health": 3
+      },
+      {
         "type": "tape",
         "x": 4,
-        "y": 6
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 3,
-        "y": 6
+        "y": 6,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -142,7 +183,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the wrong footprints advances.",
+    "win_outcome": "The marked sheet came from a batch signed out to an estate contractor.",
     "briefings": {}
   },
   "tile_pool": {

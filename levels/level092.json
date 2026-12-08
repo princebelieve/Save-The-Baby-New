@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The attendant asks why the family distrusts Amara.",
+  "description": "Recover 18 recorder tiles to put the attendant's statement in order.",
   "difficulty": "EASY",
   "level_id": 92,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Recover 18 recorder tiles to put the attendant's statement in order.",
     "seed": 1470451,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -41,31 +41,32 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 25
   },
   "name": "Before the Marriage 02",
   "objectives": [
     {
-      "amount": 18,
+      "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "amount": 18
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "x": 2,
+        "y": 4,
         "type": "tape",
-        "x": 4,
-        "y": 3
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "lock",
         "x": 4,
-        "y": 5
+        "y": 4,
+        "type": "tape",
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +99,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into before the marriage advances.",
+    "win_outcome": "The attendant remembers Adrian's proposal. Her notes give David a date he can check.",
     "briefings": {}
   },
   "tile_pool": {

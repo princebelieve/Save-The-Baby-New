@@ -1,7 +1,7 @@
 {
     "level_id": 1,
     "name": "The First Clue",
-    "description": "Learn to swipe, match, and gather evidence for Ethan's rescue.",
+    "description": "Match keys to record where Amara was standing when she last saw Ethan.",
     "difficulty": "INTRODUCTION",
     "board": {
         "rows": 8,
@@ -61,6 +61,7 @@
     },
     "story": {
         "before_level": "chapter01",
+        "win_outcome": "David records where Amara last saw Victor with Ethan. The back door beside her was still bolted.",
         "after_level": "",
         "first_clear": "",
         "return_to_map": false

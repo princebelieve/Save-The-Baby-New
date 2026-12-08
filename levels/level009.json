@@ -3,13 +3,14 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "chapter02",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "David saves the time of Victor's demand. The worker's account points across the old bridge, where David can get off the road and ask Amara what Victor meant."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Victor called while David was checking the village turn. Recover the phone record so David can keep the time of the call with the worker's account.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -22,12 +23,45 @@
         "balance_version": 2
     },
     "board": {
-        "columns": 8,
+        "columns": 7,
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [[0,0],[7,0],[0,1],[7,1]],
-        "rows": 8
+        "blocked_cells": [
+            [
+                0,
+                0
+            ],
+            [
+                6,
+                0
+            ],
+            [
+                0,
+                1
+            ],
+            [
+                6,
+                1
+            ],
+            [
+                0,
+                5
+            ],
+            [
+                6,
+                5
+            ],
+            [
+                0,
+                6
+            ],
+            [
+                6,
+                6
+            ]
+        ],
+        "rows": 7
     },
     "powerups": {
         "enabled": true,
@@ -53,12 +87,13 @@
             20
         ]
     },
-    "difficulty": "INTRODUCTION",
+    "difficulty": "STANDARD",
     "objectives": [
         {
             "type": "COLLECT_ITEMS",
             "target": "PHONE",
-            "amount": 34
+            "amount": 21,
+            "instruction": "Collect 21 phone tiles to save the call details."
         }
     ],
     "audio": {
@@ -77,9 +112,9 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Victor called while David was checking the village turn. Recover the phone record so David can keep the time of the call with the worker's account.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "mechanic": "damage_obstacle",
@@ -90,19 +125,26 @@
     "obstacles": {
         "items": [
             {
-                "x": 5,
-                "y": 5,
+                "x": 1,
+                "y": 3,
                 "type": "chain",
-                "health": 2
+                "health": 1
+            },
+            {
+                "x": 5,
+                "y": 4,
+                "type": "tape",
+                "health": 1
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 25
+        "total": 23
     },
     "rewards": {
         "powerups": [],

@@ -3,7 +3,8 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "The back-door bolt is still seated and the frame is intact. David looks for a route that does not cross that threshold."
     },
     "metadata": {
         "chapter_end_level": 8,
@@ -22,12 +23,12 @@
         "balance_version": 2
     },
     "board": {
-        "columns": 8,
+        "columns": 7,
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8
+        "blocked_cells": [[0, 0], [6, 0], [0, 6], [6, 6]],
+        "rows": 7
     },
     "powerups": {
         "enabled": false,
@@ -54,7 +55,7 @@
         {
             "type": "COLLECT_ITEMS",
             "target": "KEY",
-            "amount": 32
+            "amount": 15
         }
     ],
     "audio": {
@@ -69,7 +70,7 @@
         "time_limit": 0,
         "available_boosters": []
     },
-    "description": "Follow David's trail through Amara's Home and gather the evidence that can lead to Ethan.",
+    "description": "Collect 15 key tiles to inspect the bolt and the frame of the back door.",
     "tutorial": {
         "enabled": false,
         "steps": []

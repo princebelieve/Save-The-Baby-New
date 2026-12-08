@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The contractor was paid after Adrian died."
+          "text": "Nessa's copy and the register carry the same reference. The contractor was paid six days after Adrian's death."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Someone in that office did. The authorisation is what we need next."
+          "text": "Someone in the estate office did. The register records the payment, and the authorisation is filed elsewhere. That's the paper we need next."
         }
       ],
       "choices": []
@@ -46,6 +46,7 @@
     "known_before": "episode_011_resolved",
     "unlocks_fact": "episode_012_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The contractor was paid after Adrian died."
+    "evidence_summary": "The contractor was paid after Adrian died.",
+    "completes_mission": true
   }
 }

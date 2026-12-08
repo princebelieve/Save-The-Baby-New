@@ -1,0 +1,50 @@
+{
+  "story_id": "estate_photograph_dated",
+  "title": "The Whole Frame",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "estate_photograph_dated",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The frame number matches the log. The photograph was taken before Adrian died."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "And there he is, beside Victor. I know that coat, but I want to see his face beside a staff record before we say his name."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'll check both the estate's copy and the photographer's order. Someone paid him to take that picture."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 5,
+    "episode_id": 15,
+    "campaign_levels": "191-195",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_014_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

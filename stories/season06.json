@@ -18,7 +18,7 @@
         {
           "speaker": "Detective Morris",
           "portrait": "res://assets/sprites/characters/detective_portrait_cutout.png",
-          "text": "I have taken the witness's account. We will protect the person and preserve the original statement.",
+          "text": "The statement you recovered matches the time in the dispatch log. I have secured the original recording. We will protect the witness.",
           "routes": [
             "police"
           ]
@@ -59,6 +59,8 @@
     "campaign_levels": "026-030",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "completes_mission": true,
+    "evidence_summary": "A witness places a marked service vehicle on the north road before the heavy rain. The company mark and staff coat can be checked. The witness did not see Ethan."
   }
 }

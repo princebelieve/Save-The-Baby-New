@@ -9,14 +9,48 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "starting_specials": [
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "Amara seeks the household staff list.",
+  "description": "Blast the chain on the left and the solid barrier on the right. Clear both layered clips to recover the clerk's copy.",
   "difficulty": "HARD",
   "level_id": 158,
   "metadata": {
@@ -31,7 +65,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Blast the chain on the left and the solid barrier on the right. Clear both layered clips to recover the clerk's copy.",
     "seed": 1993105,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,55 +86,46 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 24
   },
   "name": "A Seat at the Table 08",
   "objectives": [
     {
-      "amount": 30,
-      "target": "CLOCK",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 4
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 3,
-        "y": 3
+        "type": "chain",
+        "x": 2,
+        "y": 3,
+        "health": 1,
+        "requires_special": true
       },
       {
-        "health": 2,
-        "type": "lock",
+        "type": "electric_trap",
         "x": 5,
-        "y": 5
+        "y": 4,
+        "health": 2,
+        "requires_special": true
       },
       {
-        "health": 1,
-        "type": "chain",
-        "x": 1,
-        "y": 5
-      },
-      {
-        "health": 1,
         "type": "tape",
-        "x": 3,
-        "y": 6
+        "x": 1,
+        "y": 5,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "lock",
-        "x": 4,
-        "y": 2
-      },
-      {
-        "health": 1,
-        "type": "chain",
-        "x": 4,
-        "y": 6
+        "type": "tape",
+        "x": 6,
+        "y": 2,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -133,7 +158,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a seat at the table advances.",
+    "win_outcome": "The clerk kept a separate copy after Orena's office took the issue book back.",
     "briefings": {}
   },
   "tile_pool": {

@@ -1,0 +1,50 @@
+{
+  "story_id": "household_audience_secured",
+  "title": "At Orena's Door",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "household_audience_secured",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The door clerk confirmed your appointment. Take the witness's description in with you and ask Orena who was issued the green pin."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "I'll ask her about Ethan first. I want to hear how she answers before she sees the pin."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'll wait by the door. If she cuts the visit short, we can still ask what the clerk saw."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 1,
+    "episode_id": 11,
+    "campaign_levels": "151-155",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_010_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

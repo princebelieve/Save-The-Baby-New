@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The contractor's plan is recovered.",
+  "description": "Clear four strips to expose both edges of the doorstep.",
   "difficulty": "EASY",
   "level_id": 126,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear four strips to expose both edges of the doorstep.",
     "seed": 1739697,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -41,31 +41,44 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 22
   },
   "name": "The Door Below 06",
   "objectives": [
     {
-      "amount": 18,
-      "target": "KEY",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 4
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "lock",
-        "x": 2,
-        "y": 3
+        "type": "tape",
+        "x": 1,
+        "y": 3,
+        "health": 1
       },
       {
-        "health": 1,
-        "type": "chain",
+        "type": "tape",
         "x": 2,
-        "y": 6
+        "y": 3,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 3,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 6,
+        "y": 3,
+        "health": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +111,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the door below advances.",
+    "win_outcome": "The dust at the doorstep was disturbed from the house side.",
     "briefings": {}
   },
   "tile_pool": {

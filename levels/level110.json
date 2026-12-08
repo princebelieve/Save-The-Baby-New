@@ -9,14 +9,86 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
-    "columns": 7,
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "starting_specials": [
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "David finds an intercepted warning to Amara.",
+  "description": "Recover 21 clock tiles and open the warning's attachment. Hit the chain twice with blasts, then match clocks directly beside the seal.",
   "difficulty": "HARD",
   "level_id": 110,
   "metadata": {
@@ -31,7 +103,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Recover 21 clock tiles and open the warning's attachment. Hit the chain twice with blasts, then match clocks directly beside the seal.",
     "seed": 1612993,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -52,55 +124,50 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 24
   },
   "name": "The Unsent Warning 10",
   "objectives": [
     {
-      "amount": 30,
-      "target": "FINGERPRINT",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "CLOCK",
+      "amount": 21
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 1,
-        "y": 1
-      },
-      {
-        "health": 2,
-        "type": "lock",
-        "x": 4,
-        "y": 6
-      },
-      {
-        "health": 1,
         "type": "chain",
-        "x": 5,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "tape",
-        "x": 3,
-        "y": 1
-      },
-      {
-        "health": 1,
-        "type": "lock",
         "x": 4,
-        "y": 2
+        "y": 3,
+        "health": 2,
+        "requires_special": true
       },
       {
-        "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 5,
-        "y": 5
+        "y": 5,
+        "health": 1,
+        "required_tile": "CLOCK",
+        "requires_direct_match": true,
+        "after_clear": [
+          4,
+          3
+        ]
+      },
+      {
+        "type": "tape",
+        "x": 6,
+        "y": 5,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -133,8 +200,9 @@
     "after_level": "serial006_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the unsent warning advances.",
-    "briefings": {}
+    "win_outcome": "The attachment names the danger. An old access permission was being used again.",
+    "briefings": {},
+    "achieves_objective": "The intercepted warning recovered."
   },
   "tile_pool": {
     "tiles": [

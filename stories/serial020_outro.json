@@ -18,17 +18,22 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "We have secured the original provision."
+          "text": "I have the original provision. Look at the payment in the margin, beside the words transfer of care."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "Good. Now show me why a payment beside it says transfer of care."
+          "text": "They wrote it as if a payment gave someone the right to take him. Where is my signature?"
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "There should not have been a transfer without you knowing."
+          "text": "It isn't on this entry. Keep the provision beside the payment record. We need the person who authorized the payment to explain both."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then I want to hear who asked for the transfer, in their own words."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_019_resolved",
     "unlocks_fact": "episode_020_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Victor's alleged debt is exposed as an unsupported demand."
+    "evidence_summary": "Victor's alleged debt is exposed as an unsupported demand.",
+    "completes_mission": true
   }
 }

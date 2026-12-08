@@ -18,12 +18,17 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The witness remembers a second person at the exit."
+          "text": "I followed the stair to the service gate. A witness across the yard remembers someone standing beside it as Victor approached."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "Did that person see what Victor was carrying?"
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'll check what she could see from her window, then ask her to tell me what happened in her own words."
         }
       ],
       "choices": []

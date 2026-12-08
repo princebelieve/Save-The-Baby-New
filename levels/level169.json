@@ -9,23 +9,48 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        6
-      ],
-      [
-        7,
-        6
-      ]
-    ],
+    "blocked_cells": [],
     "columns": 8,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "detective_start": [
+      1,
+      3
+    ]
   },
-  "description": "Nessa supplies a withheld payment record.",
+  "description": "Send Morris across the chain, then make a direct key match at the estate-account latch.",
   "difficulty": "MEDIUM",
   "level_id": 169,
   "metadata": {
@@ -40,7 +65,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Send Morris across the chain, then make a direct key match at the estate-account latch.",
     "seed": 2080214,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -61,43 +86,34 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The Clerk's Copy 09",
   "objectives": [
     {
-      "amount": 24,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
         "type": "chain",
-        "x": 1,
-        "y": 4
-      },
-      {
-        "health": 2,
-        "type": "tape",
         "x": 2,
-        "y": 1
+        "y": 3,
+        "health": 2
       },
       {
-        "health": 1,
         "type": "lock",
-        "x": 2,
-        "y": 3
-      },
-      {
+        "x": 5,
+        "y": 5,
         "health": 1,
-        "type": "chain",
-        "x": 3,
-        "y": 5
+        "required_tile": "KEY",
+        "requires_direct_match": true
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -130,7 +146,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the clerk's copy advances.",
+    "win_outcome": "The account belongs to the estate office. The person who approved the payment is recorded separately.",
     "briefings": {}
   },
   "tile_pool": {

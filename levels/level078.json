@@ -9,14 +9,31 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Morris examines water behind the bolted door.",
+  "description": "Break the three barriers covering the access panel. Use a special on the BLAST chain.",
   "difficulty": "HARD",
   "level_id": 78,
   "metadata": {
@@ -47,55 +64,39 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 25
   },
   "name": "Rain Inside 08",
   "objectives": [
     {
-      "amount": 30,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "CHAIN",
+      "amount": 3
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "lock",
+        "type": "chain",
         "x": 2,
-        "y": 1
+        "y": 3,
+        "health": 1,
+        "requires_special": true
       },
       {
-        "health": 1,
         "type": "chain",
-        "x": 4,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "tape",
-        "x": 3,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "lock",
         "x": 5,
-        "y": 2
+        "y": 3,
+        "health": 2
       },
       {
-        "health": 1,
         "type": "chain",
-        "x": 4,
-        "y": 5
-      },
-      {
-        "health": 1,
-        "type": "tape",
-        "x": 3,
-        "y": 1
+        "x": 6,
+        "y": 5,
+        "health": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -128,7 +129,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into rain inside advances.",
+    "win_outcome": "The panel exposes an internal descent. Its location can now be checked against the recorded time.",
     "briefings": {}
   },
   "tile_pool": {

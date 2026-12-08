@@ -18,23 +18,24 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "This credential existed before you moved in."
+          "text": "The issue record and the old recording agree. This credential was already active before you moved in."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I chose the new locks myself."
+          "text": "I chose the new locks myself. I remember putting the old keys on the table so the installer could take them away."
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Then somebody kept an older way of getting through them."
+          "text": "Somebody kept an older way of getting through. That explains your name in the log. Now we can ask who kept the credential after the locks changed."
         }
       ],
       "choices": []
     }
   ],
   "metadata": {
+    "completes_mission": true,
     "version": 2,
     "season": 1,
     "season_title": "The Door That Never Opened",

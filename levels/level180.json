@@ -9,14 +9,90 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
-    "columns": 7,
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "starting_specials": [
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "Victor claims Amara owes him her prosperity.",
+  "description": "Collect 22 recorder tiles and open the daybook strip. Blast the chain with the offered starting rocket, then match recorders directly beside the seal.",
   "difficulty": "HARD",
   "level_id": 180,
   "metadata": {
@@ -31,7 +107,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 22 recorder tiles and open the daybook strip. Blast the chain with the offered starting rocket, then match recorders directly beside the seal.",
     "seed": 2167323,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,55 +128,50 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 25
   },
   "name": "The Price of Shoes 10",
   "objectives": [
     {
-      "amount": 30,
-      "target": "CLOCK",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "RECORDER",
+      "amount": 22
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "type": "chain",
+        "x": 2,
+        "y": 3,
+        "health": 1,
+        "requires_special": true
+      },
+      {
         "type": "lock",
         "x": 5,
-        "y": 5
-      },
-      {
-        "health": 2,
-        "type": "chain",
-        "x": 5,
-        "y": 4
-      },
-      {
+        "y": 5,
         "health": 1,
+        "required_tile": "RECORDER",
+        "requires_direct_match": true,
+        "after_clear": [
+          2,
+          3
+        ]
+      },
+      {
         "type": "tape",
-        "x": 5,
-        "y": 6
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 3,
-        "y": 2
-      },
-      {
-        "health": 1,
-        "type": "chain",
-        "x": 4,
-        "y": 4
-      },
-      {
-        "health": 1,
-        "type": "tape",
-        "x": 4,
-        "y": 5
+        "x": 6,
+        "y": 5,
+        "health": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -133,8 +204,9 @@
     "after_level": "serial013_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the price of shoes advances.",
-    "briefings": {}
+    "win_outcome": "The daybook and the clerk's recollection corroborate Victor's visit. The estate's handling of the payment still needs an authorisation.",
+    "briefings": {},
+    "achieves_objective": "Victor's visit to Adrian's office corroborated."
   },
   "tile_pool": {
     "tiles": [

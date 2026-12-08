@@ -16,6 +16,11 @@
       "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
       "dialogues": [
         {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Morris found the drawing listed on the contractor's docket. Look at this line beneath the passage."
+        },
+        {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "If this plan is right, where does that stair end?"

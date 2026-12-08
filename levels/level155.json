@@ -10,13 +10,47 @@
   },
   "board": {
     "blocked_cells": [],
-    "columns": 7,
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "detective_start": [
+      1,
+      4
+    ]
   },
-  "description": "Amara seeks the household staff list.",
+  "description": "Recover 20 recorder tiles and open the marked approach. Send Morris across the chain, then match recorders directly beside the seal.",
   "difficulty": "HARD",
   "level_id": 155,
   "metadata": {
@@ -31,7 +65,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Recover 20 recorder tiles and open the marked approach. Send Morris across the chain, then match recorders directly beside the seal.",
     "seed": 1969348,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,55 +86,45 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 24
   },
   "name": "A Seat at the Table 05",
   "objectives": [
     {
-      "amount": 30,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "RECORDER",
+      "amount": 20
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
-        "x": 4,
-        "y": 1
-      },
-      {
-        "health": 2,
-        "type": "lock",
-        "x": 2,
-        "y": 3
-      },
-      {
-        "health": 1,
         "type": "chain",
         "x": 2,
-        "y": 1
+        "y": 4,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "tape",
-        "x": 4,
-        "y": 2
-      },
-      {
-        "health": 1,
         "type": "lock",
-        "x": 4,
-        "y": 3
+        "x": 5,
+        "y": 5,
+        "health": 1,
+        "required_tile": "RECORDER",
+        "requires_direct_match": true
       },
       {
-        "health": 1,
-        "type": "chain",
-        "x": 3,
-        "y": 4
+        "type": "tape",
+        "x": 6,
+        "y": 5,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -130,11 +154,12 @@
   },
   "story": {
     "before_level": "",
-    "after_level": "",
+    "after_level": "household_audience_secured",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a seat at the table advances.",
-    "briefings": {}
+    "win_outcome": "The invitation and the door clerk's account agree. Amara can take the witness's description straight to Orena.",
+    "briefings": {},
+    "achieves_objective": "Amara's meeting with Orena secured."
   },
   "tile_pool": {
     "tiles": [

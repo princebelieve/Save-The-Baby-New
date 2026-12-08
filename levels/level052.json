@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Check the fingerprints on the entry record. Collect 18 fingerprint tiles and clear 2 barriers.",
   "difficulty": "EASY",
   "level_id": 52,
   "metadata": {
@@ -50,7 +50,7 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 29
   },
   "name": "The Borrowed Credential 02",
   "objectives": [
@@ -107,7 +107,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
+    "win_outcome": "The print on the papers shows who handled them. It cannot tell David who opened the door. The timestamp is the next check.",
     "briefings": {}
   },
   "tile_pool": {

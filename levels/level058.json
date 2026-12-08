@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Clear the sealed inventory and compare the signatures. Collect 30 fingerprint tiles and clear 6 barriers. Hit the BLAST chain with a special. Two barriers are reinforced. Read their hit counts and plan where to use specials.",
   "difficulty": "HARD",
   "level_id": 58,
   "metadata": {
@@ -56,7 +56,7 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 23
   },
   "name": "The Borrowed Credential 08",
   "objectives": [
@@ -69,19 +69,20 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "chain",
         "x": 2,
-        "y": 1
+        "y": 1,
+        "requires_special": true
       },
       {
-        "health": 1,
+        "health": 3,
         "type": "tape",
         "x": 3,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 4,
         "type": "lock",
         "x": 3,
         "y": 5
@@ -137,7 +138,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
+    "win_outcome": "The sealed inventory has the same credential number. David can now compare when it was issued with the date Amara moved in.",
     "briefings": {}
   },
   "tile_pool": {

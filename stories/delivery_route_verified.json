@@ -1,0 +1,39 @@
+{
+  "story_id": "delivery_route_verified",
+  "title": "The Lane by the Fence",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/garden_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara"
+  ],
+  "scenes": [
+    {
+      "scene_id": "delivery_route_verified",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "text": "I walked the delivery route and stood where the worker unloaded. He could see the service door from there."
+        },
+        {
+          "speaker": "Amara",
+          "text": "Then we were watching the wrong door. Was Ethan in the vehicle?"
+        },
+        {
+          "speaker": "David",
+          "text": "He only saw headlights. The car turned toward the village, but he couldn't see who was inside."
+        },
+        {
+          "speaker": "Amara",
+          "text": "Check the village turn while there are still tracks. If Victor calls, stay close enough to hear him."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "The delivery worker saw a vehicle leave the service lane toward the village. The driver and passengers are still unconfirmed."
+  }
+}

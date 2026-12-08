@@ -6,6 +6,7 @@ var _screen: Control
 var _back_button: Button
 var _content: VBoxContainer
 var _catalog: Dictionary = {}
+var _catalog_error := ""
 var _busy := false
 var _board: Board
 var _was_locked := true
@@ -30,6 +31,7 @@ func open(current_game: Game, focus := "") -> void:
 	_focus = focus
 	_status = ""
 	_catalog = {}
+	_catalog_error = ""
 	_packs_only = false
 	_board = game._board
 	var on_navigation_screen := is_instance_valid(game._campaign_layer) or is_instance_valid(game._launch_layer) or is_instance_valid(game._daily_rewards_layer)
@@ -112,13 +114,14 @@ func _load_catalog() -> void:
 	var account := get_node("/root/CloudAccount")
 	if account.signed_in():
 		_catalog_loading = true
+		_catalog_error = ""
 		_refresh()
 		var response: Dictionary = await account.api("/v1/catalog")
 		_catalog_loading = false
 		if not response.has("error") and int(response.get("shopVersion",0)) >= 2:
 			_catalog = response.get("supplies",{})
 		else:
-			_status = "Online coin spending is updating. Earned coins and free recovery remain available."
+			_catalog_error = "Online coin prices are unavailable. Earned coins and free recovery remain available."
 		_refresh()
 
 func _text(value: String) -> void:
@@ -142,6 +145,16 @@ func _button(value: String, action: Callable, disabled := false, target_parent: 
 
 func _price(kind: String) -> int:
 	return int(_catalog.get(kind,game._economy_manager.get_shop_item(ITEMS[kind])).get("price",0))
+
+
+func price_for(kind: String, current_game: Game) -> int:
+	if not ITEMS.has(kind) or current_game == null or current_game._economy_manager == null:
+		return 0
+	var fallback := int(current_game._economy_manager.get_shop_item(ITEMS[kind]).get("price", 0))
+	var account := get_node_or_null("/root/CloudAccount")
+	if account != null and account.signed_in() and _catalog.has(kind):
+		return int(_catalog[kind].get("price", fallback))
+	return fallback
 
 func _refresh() -> void:
 	if not is_instance_valid(_content):
@@ -168,6 +181,9 @@ func _refresh() -> void:
 		_add_notice_card(_status, Color("#fff0c9"))
 	if _catalog_loading:
 		_add_notice_card("Checking online offers. Your earned coins are ready to use.", Color("#e2f7f1"))
+	if not _catalog_error.is_empty():
+		_add_notice_card(_catalog_error, Color("#fff0c9"))
+		_button("RETRY ONLINE COIN PRICES", func(): _load_catalog())
 	_back_button.disabled = _busy or purchases.processing_purchase()
 	if _busy or purchases.processing_purchase():
 		_add_notice_card("Your purchase is being confirmed. Your items will appear here shortly.", Color("#e2f7f1"))
@@ -341,6 +357,12 @@ func _show_coin_packs() -> void:
 			_add_notice_card("Load this Google account’s cloud progress before spending purchased coins.", Color("#fff0c9"))
 			_button("LOAD CLOUD PROGRESS",func(): game._navigate_bottom_tab("account"))
 	_add_notice_card(purchases.availability_message(), Color("#e2f7f1"))
+	if purchases.can_retry_product_prices() and purchases.has_missing_product_prices():
+		_button(
+			"RETRY GOOGLE PLAY PRICES",
+			purchases.retry_product_prices,
+			purchases.processing_purchase()
+		)
 	if account.signed_in():
 		_button("RESTORE PENDING PURCHASES",game._account_panel._check_pending_purchases)
 	for product in purchases.PRODUCTS:

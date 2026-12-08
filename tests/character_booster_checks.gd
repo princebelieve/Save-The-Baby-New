@@ -62,6 +62,10 @@ func _ready() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	await check_garden_latch()
+	await check_bridge_route()
+	await check_campaign_threats()
+	await check_detective_crossing()
 	await check_booster_parity()
 	await check_ethan_gifts()
 	await check_smart_ethan()
@@ -77,6 +81,8 @@ func run() -> void:
 		check(tray_board.get_remaining_moves() == moves_before, "tray booster and its cascades preserve every move: " + kind)
 		tray_board.queue_free()
 		await get_tree().process_frame
+
+
 	# The partner completes a vertical match OFF the rocket's column after swapping.
 	for reversed_swap in [false, true]:
 		var board := fixture()
@@ -190,6 +196,106 @@ func run() -> void:
 	board.queue_free()
 	print("CHARACTER_BOOSTER_CHECKS: %d checks; %d failures" % [checks, failures.size()])
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func check_bridge_route() -> void:
+	var board := FastBoard.new()
+	add_child(board)
+	check(board.initialize(JsonLoader.load_file("res://levels/level010.json")), "bridge route initializes")
+	var welcome_rocket: Tile = board.get_tile(Vector2i(1, 3))
+	check(welcome_rocket.has_powerup() and welcome_rocket.get_meta("powerup_kind") == "rocket", "briefed rocket is placed on the starting board")
+	check(board.route_barriers_remaining() == 4, "the bridge starts with four route barriers")
+	var on_route := Vector2i(2, 3)
+	board._damage_obstacle(on_route, board._obstacles[on_route], 2)
+	check(board.route_barriers_remaining() == 3, "the remaining barriers still block the bridge after the first chain clears")
+	board.remove_tile(on_route)
+	board._gravity_solver.apply_gravity(board)
+	board._refill_system.refill(board)
+	check(board.get_tile(on_route) != null, "the cleared bridge cell receives a falling tile")
+	var seal := Vector2i(6, 4)
+	var key := put(board, Vector2i(5, 4), Constants.TileType.KEY)
+	board._damage_nearby_obstacles([key])
+	check(not board._obstacles.has(seal) and board.route_barriers_remaining() == 2, "a key hit opens the far lock")
+	for cell in [Vector2i(4, 3), Vector2i(6, 5)]:
+		board._damage_obstacle(cell, board._obstacles[cell], 2)
+	check(board.route_barriers_remaining() == 0, "clearing the tape and last chain opens the route")
+	board.queue_free()
+	await get_tree().process_frame
+
+
+func check_garden_latch() -> void:
+	var board := FastBoard.new()
+	add_child(board)
+	var data := JsonLoader.load_file("res://levels/level005.json")
+	check(board.initialize(data), "garden latch level initializes")
+	var latch := Vector2i(2, 3)
+	var adjacent := Vector2i(2, 2)
+	var resisted: Array[Vector2i] = []
+	board.obstacle_resisted.connect(func(cell, _title, _requirement): resisted.append(cell))
+	board._damage_nearby_obstacles([put(board, adjacent, Constants.TileType.PHONE)])
+	check(board._obstacles.has(latch) and resisted == [latch], "garden latch resists an adjacent non-key clear")
+	board._damage_nearby_obstacles([put(board, adjacent, Constants.TileType.KEY)])
+	check(board._obstacles.has(latch), "first adjacent key clear weakens the catch")
+	board._damage_nearby_obstacles([board.get_tile(adjacent)])
+	check(not board._obstacles.has(latch), "the second adjacent key clear opens the catch")
+	board.queue_free()
+	await get_tree().process_frame
+
+
+func check_campaign_threats() -> void:
+	var board := FastBoard.new()
+	add_child(board)
+	var data := JsonLoader.load_file("res://levels/level750.json")
+	check(board.initialize(data), "ordered campaign board initializes")
+	var seal := Vector2i(5, 2)
+	var chain := Vector2i(5, 4)
+	var phone := put(board, Vector2i(5, 3), Constants.TileType.PHONE)
+	board._damage_nearby_obstacles([phone], true)
+	check(board._obstacles.has(chain) and board._obstacles.has(seal), "a board-created blast cannot open the first tray-only chain or the second seal")
+	board._damage_nearby_obstacles([phone])
+	check(board._obstacles.has(chain) and board._obstacles.has(seal), "ordinary matches cannot bypass the tray-only chain")
+	check(board.use_booster_at("rocket", chain), "an online tray booster can open the first chain")
+	await settle(board)
+	check(not board._obstacles.has(chain) and board._obstacles.has(seal), "the tray booster opens the chain while preserving the second-seal order")
+	phone = put(board, Vector2i(5, 3), Constants.TileType.PHONE)
+	board._damage_nearby_obstacles([phone])
+	check(not board._obstacles.has(seal), "the matching clue opens the second seal after the tray-only chain clears")
+	board._victor_arrived = true
+	board._victor_threat_pending = true
+	var first := Vector2i(0, 0)
+	var second := Vector2i(1, 0)
+	put(board, first, Constants.TileType.VICTOR)
+	check(not board.swap_tiles(first, second), "Victor cannot refresh a sabotage board by being swapped")
+	var moves := board.get_remaining_moves()
+	await board._finish_character_turn(true)
+	check(board.get_remaining_moves() == moves - 2, "ignoring Victor costs two moves")
+	board._victor_threat_pending = true
+	put(board, first, Constants.TileType.PHONE)
+	await board._finish_character_turn(true)
+	check(board.get_remaining_moves() == moves - 2, "clearing Victor prevents the penalty")
+	board.queue_free()
+	await get_tree().process_frame
+
+
+func check_detective_crossing() -> void:
+	var board := FastBoard.new()
+	add_child(board)
+	check(board.initialize(JsonLoader.load_file("res://levels/level1047.json")), "detective case initializes")
+	var start := Vector2i(5, 1)
+	var landing := Vector2i(5, 3)
+	var barrier := Vector2i(5, 2)
+	var moves := board.get_remaining_moves()
+	var cleared := [0]
+	board.obstacles_cleared.connect(func(amount: int): cleared[0] += amount)
+	check(board.detective_landing(start, Vector2i.DOWN) == landing, "detective previews the far side of the chain")
+	board._drag_start = board.get_tile(start)
+	board._finish_swipe(board.get_tile(barrier), Vector2(0, 50))
+	await settle(board)
+	check(not board._obstacles.has(barrier) and cleared[0] >= 1, "detective swipe destroys the chain and credits the objective")
+	check(board.get_remaining_moves() == moves - 1, "detective crossing costs one move")
+	check(board.detective_landing(landing, Vector2i.DOWN).x < 0, "detective crossing can only be used once per board")
+	board.queue_free()
+	await get_tree().process_frame
+
 
 func check_booster_parity() -> void:
 	for variant in 6:
@@ -385,7 +491,13 @@ func check_ethan_tray_button() -> void:
 		for x in 6: put(board, Vector2i(x,y), [0,1,3][(x+2*y)%3])
 	put(board, Vector2i(0,0), Constants.TileType.CLOCK)
 	put(board, Vector2i(1,0), Constants.TileType.CLOCK)
-	game._on_booster_pressed("ethan")
+	var account := get_node("/root/CloudAccount")
+	var online_url: String = account.base_url
+	account.base_url = ""
+	await game._use_online_tray_booster("ethan", Vector2i(-1, -1))
+	account.base_url = online_url
+	check(game._economy_manager.get_ethan_count() == 2, "offline tray use keeps Ethan in inventory")
+	check(board.use_ethan_gift(), "Ethan places automatically once tray use is authorized")
 	await settle(board)
 	check(game._economy_manager.get_ethan_count() == 1, "one tray tap consumes exactly one stored Ethan")
 	check(board.get_remaining_moves() == 6 and game._moves_remaining == 6, "last-move Ethan bonus reaches the real HUD")
@@ -419,5 +531,23 @@ func check_ethan_tray_button() -> void:
 	game._suppress_character_rewards_this_turn = true
 	game._on_ethan_earned("EIGHT-WAVE CASCADE")
 	check(game._economy_manager.get_ethan_count() == 102, "scripted clears cannot award gifts")
+	var reward_manager: RewardManager = game.get_node("Managers/RewardManager")
+	var milestone := reward_manager.get_special_move_milestone()
+	game._economy_manager.set_booster_count("rocket", 2)
+	reward_manager.grant_special_move("rocket", milestone, 2)
+	check(game._economy_manager.get_booster_count("rocket") == 3, "milestone restores a low rocket supply")
+	var coins := game._economy_manager.get_coins()
+	reward_manager.grant_special_move("rocket", milestone * 2, 3)
+	check(game._economy_manager.get_booster_count("rocket") == 3 and game._economy_manager.get_coins() == coins + 25, "a stocked milestone awards coins without taking away rockets")
+	var mission_cues: Array[String] = []
+	var record_voice := func(cue: String):
+		if cue == "mission_completed":
+			mission_cues.append(cue)
+	game._campaign_progress.set_value("missions", "season01", false)
+	SignalBus.play_sfx.connect(record_voice)
+	game._on_story_finished("season01")
+	game._on_story_finished("season01")
+	SignalBus.play_sfx.disconnect(record_voice)
+	check(mission_cues.size() == 1, "the authored mission outcome plays its voice cue once")
 	game.queue_free()
 	await get_tree().process_frame

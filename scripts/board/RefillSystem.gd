@@ -30,10 +30,11 @@ func refill(board, animate: bool = false) -> Array:
 				paths[tile] = [origins[tile], tile.position]
 				spawned[tile] = true
 				added = true
-		for movement in gravity.apply_gravity(board):
+		var falls := gravity.apply_gravity(board)
+		for movement in falls:
 			var path: Array = movement.path
 			paths[movement.tile].append_array(path.slice(1))
-		if not added: break
+		if not added and falls.is_empty(): break
 	gravity.free()
 	# Choose refill types at their settled cells, not at the inlet. Otherwise
 	# inlet-safe tiles can manufacture long accidental cascades after falling.

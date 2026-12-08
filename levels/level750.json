@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The sponsor appears in Adrian's appointment book.",
+  "description": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 750,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
     "seed": 6681153,
     "recommended_booster": "bomb",
     "scout_supply": false,
@@ -59,7 +59,7 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 29
   },
   "name": "A Familiar Name 10",
   "objectives": [
@@ -72,17 +72,24 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 5,
         "y": 2,
-        "inventory_only": false
+        "inventory_only": false,
+        "required_tile": "PHONE",
+        "after_clear": [
+          5,
+          4
+        ]
       },
       {
-        "health": 2,
+        "health": 1,
         "type": "chain",
         "x": 5,
-        "y": 4
+        "y": 4,
+        "requires_special": true,
+        "inventory_only": true
       },
       {
         "health": 2,
@@ -126,6 +133,7 @@
     "stars": 3
   },
   "settings": {
+    "victor_sabotage": true,
     "allow_boosters": true,
     "allow_shuffle": true,
     "available_boosters": [
@@ -141,8 +149,9 @@
     "after_level": "serial070_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a familiar name advances.",
-    "briefings": {}
+    "win_outcome": "The appointment places the sponsor with Adrian on his last evening. David needs the record Adrian kept of that meeting.",
+    "briefings": {},
+    "achieves_objective": "Verify the sponsor in Adrian's appointment book completed."
   },
   "tile_pool": {
     "tiles": [

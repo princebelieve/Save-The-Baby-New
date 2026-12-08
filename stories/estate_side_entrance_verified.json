@@ -1,0 +1,50 @@
+{
+  "story_id": "estate_side_entrance_verified",
+  "title": "Past the Visitor Desk",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "estate_side_entrance_verified",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Morris followed the side entrance to the private corridor. Whoever Victor came to see could meet him without the clerk knowing."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "He told me he had never been inside. Can the witness place him with anyone?"
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "She remembers two people leaving the corridor. I'll ask what makes her sure it was Victor and when she saw him."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 4,
+    "episode_id": 14,
+    "campaign_levels": "181-185",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_013_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

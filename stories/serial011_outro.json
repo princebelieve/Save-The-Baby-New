@@ -23,7 +23,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The clerk at the door left you a message."
+          "text": "The clerk left you a message when he realised she wasn't going to answer. He kept his own copy of the staff record."
         },
         {
           "speaker": "Amara",
@@ -46,6 +46,7 @@
     "known_before": "episode_010_resolved",
     "unlocks_fact": "episode_011_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Orena receives her but refuses to discuss Ethan's status."
+    "evidence_summary": "Orena receives her but refuses to discuss Ethan's status.",
+    "completes_mission": true
   }
 }

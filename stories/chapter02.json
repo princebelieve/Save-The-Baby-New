@@ -33,12 +33,12 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "He ended the call. My recording started too late."
+          "text": "He hung up before I could record the demand. I can still save the time and the number."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I thought hearing his voice would make this easier to prove. Now I can only hear what he said."
+          "text": "Then keep those. I can tell you exactly what he said when we're off this road."
         }
       ],
       "choices": []

@@ -66,8 +66,7 @@
     "door_close": "res://assets/audio/sfx/actions/door_close.wav",
     "thunder_crack": "res://assets/audio/sfx/thunder_crack.wav",
     "thunder_roll": "res://assets/audio/sfx/thunder_roll.wav",
-    "level_victory": "res://assets/audio/sfx/kenney/voiceover/mission_completed.ogg",
-    "level_failure": "res://assets/audio/sfx/kenney/voiceover/mission_failed.ogg",
+    "mission_completed": "res://assets/audio/sfx/kenney/voiceover/mission_completed.ogg",
     "tile_match_2": "res://assets/audio/sfx/actions/tile_match_2.wav",
     "tile_match_3": "res://assets/audio/sfx/actions/tile_match_3.wav",
     "tile_fall": "res://assets/audio/sfx/actions/tile_fall.wav",
@@ -164,11 +163,7 @@
       "priority": 80,
       "praise": false
     },
-    "level_victory": {
-      "priority": 100,
-      "praise": false
-    },
-    "level_failure": {
+    "mission_completed": {
       "priority": 100,
       "praise": false
     }

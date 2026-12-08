@@ -24,6 +24,16 @@
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "Adrian asked me to marry him. His mother would not let me sit down."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "We traced the staff number to her. She kept notes of who came to the house. I want to check what she wrote about your visits."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Start with the day Adrian proposed. I remember it without looking. If she got that right, ask her about the day I brought Ethan."
         }
       ],
       "choices": []

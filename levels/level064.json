@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "David compares conflicting access records.",
+  "description": "Check the prints on the supporting records.",
   "difficulty": "MEDIUM",
   "level_id": 64,
   "metadata": {
@@ -56,7 +56,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 26
   },
   "name": "The Second Account 04",
   "objectives": [
@@ -92,7 +92,8 @@
         "x": 4,
         "y": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -125,7 +126,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The supporting papers lead back to the same service account. Its original entry is behind a reinforced seal.",
     "briefings": {}
   },
   "tile_pool": {

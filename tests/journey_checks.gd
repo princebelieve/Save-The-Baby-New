@@ -40,7 +40,9 @@ func run() -> void:
 	check(not game._show_new_chapter(first, "alone"), "replaying a chapter does not repeat its introduction")
 	var season := JsonLoader.load_file("res://levels/level051.json")
 	check(game._show_new_chapter(season, "alone"), "new season introduces its new location")
-	check(str(game._chapter_layer.get_child(0).details.season_title) == "The River Between Us", "season title is taken from authored story metadata")
+	var authored_season_title := str(season.get("metadata", {}).get("season_title", ""))
+	check(not authored_season_title.is_empty(), "season has an authored story title")
+	check(str(game._chapter_layer.get_child(0).details.season_title) == authored_season_title, "season title is taken from authored story metadata")
 	game._handle_back_request()
 	check(game._chapter_layer == null and not game._campaign_progress.get_value("chapter_introductions", "7", false), "Back leaves introduction without entering or marking the chapter")
 	game._highest_unlocked_level = 1

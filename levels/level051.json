@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Recover the access log. Collect 18 recorder tiles and clear 2 barriers.",
   "difficulty": "EASY",
   "level_id": 51,
   "metadata": {
@@ -41,7 +41,7 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 30
   },
   "name": "The Borrowed Credential 01",
   "objectives": [
@@ -98,7 +98,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
+    "win_outcome": "The exported log contains an entry under Amara's name. Before David can trust it, he needs to check who was physically at the door.",
     "briefings": {}
   },
   "tile_pool": {

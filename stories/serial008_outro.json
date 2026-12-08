@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Victor could leave without opening the garden gate."
+          "text": "I followed the stair from the passage to the service yard. Victor could have left without touching the garden gate."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "And somebody had to let him through the service gate."
+          "text": "The service gate had to open from the yard. Your sighting gives us a route to check, and now we need the person who opened it."
         }
       ],
       "choices": []
@@ -46,6 +46,7 @@
     "known_before": "episode_007_resolved",
     "unlocks_fact": "episode_008_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Victor could leave while the ordinary doors stayed locked."
+    "evidence_summary": "Victor could leave while the ordinary doors stayed locked.",
+    "completes_mission": true
   }
 }

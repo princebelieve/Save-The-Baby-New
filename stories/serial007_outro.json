@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The trace was planted. He was not at the house."
+          "text": "Morris matched the stock code on the planted trace to an estate delivery. The worker's own sample doesn't put him at the house."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,12 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The material came through a contractor used by the estate."
+          "text": "The contractor signed for the backing. The docket also lists an old drawing of the house, one we haven't seen."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Tell Morris to get that drawing. If it shows a way into the house we missed, I want to see where it leads."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_006_resolved",
     "unlocks_fact": "episode_007_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Morris establishes that evidence was planted."
+    "evidence_summary": "Morris establishes that evidence was planted.",
+    "completes_mission": true
   }
 }

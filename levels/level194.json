@@ -9,14 +9,39 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The complete photograph is recovered.",
+  "description": "Clear all five fasteners on the log and print copies. Work across the two halves of the board.",
   "difficulty": "MEDIUM",
   "level_id": 194,
   "metadata": {
@@ -31,7 +56,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear all five fasteners on the log and print copies. Work across the two halves of the board.",
     "seed": 2278189,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,43 +77,50 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 24
   },
   "name": "The Other Side of the Picture 04",
   "objectives": [
     {
-      "amount": 24,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 5
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
         "type": "tape",
         "x": 1,
-        "y": 2
+        "y": 2,
+        "health": 2
       },
       {
-        "health": 2,
-        "type": "lock",
+        "type": "tape",
         "x": 2,
-        "y": 5
+        "y": 5,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "chain",
-        "x": 2,
-        "y": 1
-      },
-      {
-        "health": 1,
         "type": "tape",
         "x": 5,
-        "y": 2
+        "y": 2,
+        "health": 2
+      },
+      {
+        "type": "tape",
+        "x": 6,
+        "y": 5,
+        "health": 3
+      },
+      {
+        "type": "chain",
+        "x": 4,
+        "y": 4,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +153,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the other side of the picture advances.",
+    "win_outcome": "The print and contact sheet align with the dated entry. The complete image is still inside its sleeve.",
     "briefings": {}
   },
   "tile_pool": {

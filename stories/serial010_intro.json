@@ -16,6 +16,11 @@
       "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
       "dialogues": [
         {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The witness's green staff pin gives us somewhere to look. Before we leave, Morris wants to find out why the old permission could still open the gate."
+        },
+        {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "I cannot sleep here if he can come back that way."

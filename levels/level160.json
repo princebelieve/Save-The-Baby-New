@@ -11,21 +11,88 @@
   "board": {
     "blocked_cells": [
       [
-        0,
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
         6
       ],
       [
-        7,
+        3,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
         6
+      ],
+      [
+        4,
+        7
       ]
     ],
     "columns": 8,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "starting_specials": [
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "Amara seeks the household staff list.",
+  "description": "Collect 22 recorder tiles and open the message compartment. Blast the chain twice, then match recorders directly beside the seal.",
   "difficulty": "HARD",
   "level_id": 160,
   "metadata": {
@@ -40,7 +107,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 22 recorder tiles and open the message compartment. Blast the chain twice, then match recorders directly beside the seal.",
     "seed": 2008943,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -61,55 +128,50 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 25
   },
   "name": "A Seat at the Table 10",
   "objectives": [
     {
-      "amount": 30,
-      "target": "KEY",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "RECORDER",
+      "amount": 22
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
         "type": "chain",
         "x": 2,
-        "y": 3
-      },
-      {
+        "y": 3,
         "health": 2,
-        "type": "tape",
-        "x": 4,
-        "y": 4
+        "requires_special": true
       },
       {
-        "health": 1,
         "type": "lock",
-        "x": 1,
-        "y": 2
+        "x": 5,
+        "y": 5,
+        "health": 1,
+        "required_tile": "RECORDER",
+        "requires_direct_match": true,
+        "after_clear": [
+          2,
+          3
+        ]
       },
       {
-        "health": 1,
-        "type": "chain",
-        "x": 1,
-        "y": 1
-      },
-      {
-        "health": 1,
         "type": "tape",
-        "x": 1,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 1,
-        "y": 4
+        "x": 6,
+        "y": 5,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -142,8 +204,9 @@
     "after_level": "serial011_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a seat at the table advances.",
-    "briefings": {}
+    "win_outcome": "Orena refuses to discuss Ethan. The clerk's message gives Amara a way to continue the inquiry.",
+    "briefings": {},
+    "achieves_objective": "The household clerk's message recovered."
   },
   "tile_pool": {
     "tiles": [

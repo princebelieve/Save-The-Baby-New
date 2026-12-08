@@ -1,5 +1,7 @@
 {
     "story": {
+        "achieves_objective": "Garden gate examined. Its latch shows no sign of forced entry.",
+        "win_outcome": "Tell Amara what the latch reveals about the route into the house.",
         "return_to_map": true,
         "after_level": "season01",
         "before_level": "",
@@ -54,9 +56,10 @@
     "difficulty": "STANDARD",
     "objectives": [
         {
-            "type": "COLLECT_ITEMS",
-            "target": "KEY",
-            "amount": 30
+            "type": "DESTROY_OBSTACLES",
+            "target": "LOCK",
+            "instruction": "Clear keys beside both catches on the garden gate",
+            "amount": 2
         }
     ],
     "audio": {
@@ -73,20 +76,23 @@
             "rocket"
         ]
     },
-    "description": "Follow David's trail through Amara's Home and gather the evidence that can lead to Ethan.",
+    "description": "Clear keys beside both catches on the garden gate. Each catch needs two key hits before David can check the latch.",
     "tutorial": {
         "enabled": false,
         "steps": []
     },
     "obstacles": {
-        "items": []
+        "items": [
+            {"x": 2, "y": 3, "type": "lock", "health": 2, "required_tile": "KEY"},
+            {"x": 5, "y": 4, "type": "lock", "health": 2, "required_tile": "KEY"}
+        ]
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 24
+        "total": 18
     },
     "rewards": {
         "powerups": [],
@@ -95,5 +101,5 @@
         "stars": 3,
         "first_try_bonus": 10
     },
-    "name": "A Broken Latch"
+    "name": "The Garden Latch"
 }

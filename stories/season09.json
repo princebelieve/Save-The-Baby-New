@@ -51,6 +51,8 @@
     "campaign_levels": "041-045",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "completes_mission": true,
+    "evidence_summary": "The control-room footage corroborates Amara's sighting of Victor. It does not identify who granted him access. David needs to check the household record."
   }
 }

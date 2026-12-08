@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The review accepts the factual chain.",
+  "description": "Recover the instruction that names the assessment. Collect 24 recorder tiles and clear all four barriers. Clear a recorder beside the marked seal.",
   "difficulty": "MEDIUM",
   "level_id": 1049,
   "metadata": {
@@ -52,7 +52,7 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 27
   },
   "name": "The Other Side of the Line 09",
   "objectives": [
@@ -71,10 +71,11 @@
         "y": 2
       },
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 1,
-        "y": 5
+        "y": 5,
+        "required_tile": "RECORDER"
       },
       {
         "health": 1,
@@ -121,7 +122,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the other side of the line advances.",
+    "win_outcome": "The recording confirms the assessment is scheduled. David has the evidence he needs for the notice, and the visitor says Amara can speak to Ethan while he finishes it.",
     "briefings": {}
   },
   "tile_pool": {

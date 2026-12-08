@@ -1,7 +1,9 @@
 {
     "story": {
+        "achieves_objective": "The delivery route and the worker's account are verified.",
+        "win_outcome": "The worker saw headlights by the fence and heard a vehicle pull away toward the village. He could not identify who was inside.",
         "return_to_map": true,
-        "after_level": "",
+        "after_level": "delivery_route_verified",
         "before_level": "",
         "first_clear": ""
     },
@@ -9,7 +11,7 @@
         "chapter_end_level": 8,
         "map_landmark": "tree_bush_topdown_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Recover the worker's call records and clear the marked lane. Swap the starting Thunder with a color that touches the chain marked BLAST, or hit it with another special.",
         "author": "Save The Baby",
         "chapter_title": "Amara's Home",
         "map_background": "garden_map_tile_cutout.png",
@@ -26,8 +28,88 @@
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8
+        "blocked_cells": [
+            [
+                3,
+                0
+            ],
+            [
+                3,
+                1
+            ],
+            [
+                3,
+                2
+            ],
+            [
+                3,
+                5
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                3,
+                7
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                4,
+                6
+            ],
+            [
+                4,
+                7
+            ]
+        ],
+        "rows": 8,
+        "route_cells": [
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                4,
+                3
+            ],
+            [
+                5,
+                3
+            ],
+            [
+                5,
+                4
+            ],
+            [
+                5,
+                5
+            ],
+            [
+                6,
+                5
+            ]
+        ],
+        "starting_specials": [
+            {
+                "cell": [
+                    1,
+                    3
+                ],
+                "kind": "thunder"
+            }
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -53,12 +135,18 @@
             20
         ]
     },
-    "difficulty": "INTRODUCTION",
+    "difficulty": "HARD",
     "objectives": [
         {
             "type": "COLLECT_ITEMS",
             "target": "PHONE",
-            "amount": 31
+            "amount": 23,
+            "instruction": "Collect 23 phone tiles and open the lane."
+        },
+        {
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0
         }
     ],
     "audio": {
@@ -77,9 +165,9 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Amara's Home and gather the evidence that can lead to Ethan.",
+    "description": "Recover the worker's call records and clear the marked lane. Swap the starting Thunder with a color that touches the chain marked BLAST, or hit it with another special.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "booster": "thunder",
@@ -88,14 +176,35 @@
         ]
     },
     "obstacles": {
-        "items": []
+        "items": [
+            {
+                "x": 3,
+                "y": 3,
+                "type": "chain",
+                "health": 1,
+                "requires_special": true
+            },
+            {
+                "x": 6,
+                "y": 5,
+                "type": "chain",
+                "health": 2
+            },
+            {
+                "x": 5,
+                "y": 5,
+                "type": "tape",
+                "health": 2
+            }
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 21
+        "total": 23
     },
     "rewards": {
         "powerups": [],
@@ -104,5 +213,5 @@
         "stars": 3,
         "first_try_bonus": 10
     },
-    "name": "A Note in the Garden"
+    "name": "Headlights by the Fence"
 }

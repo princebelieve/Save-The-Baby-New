@@ -23,9 +23,31 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ]
   },
-  "description": "David compares conflicting access records.",
+  "description": "Open the aisle to the house account file. The chain and the tape sit at opposite ends of the lane.",
   "difficulty": "EASY",
   "level_id": 61,
   "metadata": {
@@ -50,20 +72,20 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 20
   },
   "name": "The Second Account 01",
   "objectives": [
     {
-      "amount": 18,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "CHAIN",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 2,
         "y": 2
@@ -71,10 +93,11 @@
       {
         "health": 1,
         "type": "tape",
-        "x": 4,
-        "y": 1
+        "x": 5,
+        "y": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +130,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The file contains two accounts for the same address. David needs to compare the times on both.",
     "briefings": {}
   },
   "tile_pool": {

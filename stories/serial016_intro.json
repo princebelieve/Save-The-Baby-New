@@ -16,6 +16,11 @@
       "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
       "dialogues": [
         {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The photograph puts Victor beside Kellan before Adrian died. Before I ask Kellan about that meeting, tell me what Victor knew about Adrian's proposal."
+        },
+        {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
           "text": "Victor smiled when I told him Adrian had proposed."

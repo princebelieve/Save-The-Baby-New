@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Collect the dates on the bills.",
   "difficulty": "EASY",
   "level_id": 82,
   "metadata": {
@@ -50,7 +50,7 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 26
   },
   "name": "A House Remembered 02",
   "objectives": [
@@ -74,7 +74,8 @@
         "x": 5,
         "y": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +108,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
+    "win_outcome": "Several bills predate the change of locks. Check when the repair work began.",
     "briefings": {}
   },
   "tile_pool": {

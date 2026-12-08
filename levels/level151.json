@@ -9,23 +9,14 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        7
-      ],
-      [
-        7,
-        7
-      ]
-    ],
-    "columns": 8,
+    "blocked_cells": [],
+    "columns": 7,
     "locked_cells": [],
-    "rows": 8,
+    "rows": 7,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara seeks the household staff list.",
+  "description": "Clear the four clips on the visitor copies to recover Amara's appointment.",
   "difficulty": "EASY",
   "level_id": 151,
   "metadata": {
@@ -40,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear the four clips on the visitor copies to recover Amara's appointment.",
     "seed": 1937672,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -50,31 +41,44 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 22
   },
   "name": "A Seat at the Table 01",
   "objectives": [
     {
-      "amount": 18,
-      "target": "KEY",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 4
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "chain",
-        "x": 4,
-        "y": 3
-      },
-      {
-        "health": 1,
         "type": "tape",
         "x": 1,
-        "y": 6
+        "y": 1,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 2,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 1,
+        "y": 5,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 5,
+        "health": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +111,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a seat at the table advances.",
+    "win_outcome": "Orena has agreed to receive Amara. The invitation gives her a time but names no one else who will be there.",
     "briefings": {}
   },
   "tile_pool": {

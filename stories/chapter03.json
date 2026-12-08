@@ -1,55 +1,55 @@
 {
-  "story_id": "chapter03",
-  "title": "What He Called Luck",
-  "background_music": "case_investigation",
-  "default_background": "res://assets/sprites/backgrounds/factory_map_section.jpeg",
-  "portrait": "res://assets/sprites/characters/detective_portrait_cutout.png",
-  "characters": [
-    "david",
-    "amara",
-    "victor",
-    "detective_morris"
-  ],
-  "scenes": [
-    {
-      "scene_id": "chapter03",
-      "stage_direction": "Rain, interrupted sleep and a missing infant. Preserve the distinction between Amara's true sighting and the unexplained means of entry.",
-      "dialogues": [
+    "story_id": "chapter03",
+    "title": "The Workshop Record",
+    "background_music": "case_investigation",
+    "default_background": "res://assets/sprites/backgrounds/factory_map_section.jpeg",
+    "portrait": "res://assets/sprites/characters/detective_portrait_cutout.png",
+    "characters": [
+        "david",
+        "amara",
+        "victor",
+        "detective_morris"
+    ],
+    "scenes": [
         {
-          "speaker": "Amara",
-          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I used to sell breakfast before sunrise, then deliver parcels after lunch."
-        },
-        {
-          "speaker": "David",
-          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Was Victor working with you?"
-        },
-        {
-          "speaker": "Amara",
-          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "He said his aura brought the customers. Once I bought him shoes and he thanked his luck."
-        },
-        {
-          "speaker": "David",
-          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Not you?"
-        },
-        {
-          "speaker": "Amara",
-          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I kept waiting for it. I don't know why that is the part I remember now."
+            "scene_id": "chapter03",
+            "stage_direction": "Rain, interrupted sleep and a missing infant. Preserve the distinction between Amara's true sighting and the unexplained means of entry.",
+            "dialogues": [
+                {
+                    "speaker": "Amara",
+                    "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+                    "text": "The repair shop is where the camera last saw the vehicle. Did the technician actually work on it?"
+                },
+                {
+                    "speaker": "David",
+                    "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+                    "text": "There's a job entry, but the shop owner can't tell me when the vehicle arrived. The technician kept the times in the workshop."
+                },
+                {
+                    "speaker": "Amara",
+                    "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+                    "text": "The delivery worker was heading home by then. His wife says people are already saying he came back."
+                },
+                {
+                    "speaker": "David",
+                    "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+                    "text": "I'll check the records before we let a rumour turn into evidence. The equipment in his aisle is still in the way."
+                },
+                {
+                    "speaker": "Amara",
+                    "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+                    "text": "If there was a boy in that vehicle, ask whether anyone heard him. Ethan cries when a room goes dark."
+                }
+            ],
+            "choices": []
         }
-      ],
-      "choices": []
+    ],
+    "metadata": {
+        "version": 2,
+        "chapter": 3,
+        "campaign_levels": "016-022",
+        "tutorial_chapter": true,
+        "authored_dialogue_revision": 1,
+        "ethan_status": "missing"
     }
-  ],
-  "metadata": {
-    "version": 2,
-    "chapter": 3,
-    "campaign_levels": "016-022",
-    "tutorial_chapter": true,
-    "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
-  }
 }

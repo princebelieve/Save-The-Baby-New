@@ -76,7 +76,10 @@ func _check_missed_days() -> void:
 
 
 func _solve(progress: ConfigFile, attempt: Dictionary, now: int) -> Dictionary:
-	attempt.pieces = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+	attempt.pieces = []
+	var count := int(attempt.get("columns", 3)) * int(attempt.get("rows", 3))
+	for index in count:
+		attempt.pieces.append(index)
 	progress.set_value("daily", "attempt", attempt)
 	return DailyActivities.finish_portrait(progress, int(attempt.slot), now)
 
@@ -86,25 +89,30 @@ func _check_slots() -> void:
 	var morning := MONDAY + 3600
 	var first := DailyActivities.start_portrait(progress, morning)
 	check(not first.is_empty(), "Morning portrait available")
-	check(int(first.deadline) == morning + 120, "Full portrait timer is 120 seconds")
+	var first_duration := int(DailyActivities.puzzle_for_slot(int(first.get("slot", 0))).get("seconds", 0))
+	check(int(first.get("deadline", 0)) == morning + first_duration, "Portrait timer matches the selected difficulty")
 	check(DailyActivities.start_portrait(progress, morning + 1).is_empty(), "Cannot restart slot to reset time")
-	check(int(_solve(progress, first, morning + 30).coins) == 20, "First portrait grants 15 coins and first stamp")
+	check(int(_solve(progress, first, morning + 30).get("coins", 0)) == 20, "First portrait grants 15 coins and first stamp")
 	check(DailyActivities.finish_portrait(progress, int(first.slot), morning + 31).is_empty(), "Double completion rejected")
 	check(not DailyActivities.available(progress, MONDAY + 43199), "Still locked one second before second slot")
 	check(DailyActivities.available(progress, MONDAY + 43200), "Second slot opens exactly at noon UTC")
 	var second := DailyActivities.start_portrait(progress, MONDAY + 43200)
-	check(int(_solve(progress, second, MONDAY + 43220).coins) == 15, "Second portrait gives only portrait reward, no duplicate stamp")
+	check(int(_solve(progress, second, MONDAY + 43220).get("coins", 0)) == 15, "Second portrait gives only portrait reward, no duplicate stamp")
 	check(int(progress.get_value("daily", "streak", 0)) == 1, "Two portraits count as one daily stamp")
 	check(not DailyActivities.available(progress, MONDAY + 86399), "No third rewarded slot in a UTC day")
 	check(DailyActivities.available(progress, MONDAY + 86400), "Next day's portrait unlocks at midnight")
 	var expired := ConfigFile.new()
 	var attempt := DailyActivities.start_portrait(expired, morning)
-	check(DailyActivities.active_attempt(expired, morning + 120).is_empty(), "Expiry enforced at exact deadline")
-	check(_solve(expired, attempt, morning + 120).is_empty(), "Solving at deadline earns no reward")
+	var deadline := int(attempt.get("deadline", 0))
+	check(DailyActivities.active_attempt(expired, deadline).is_empty(), "Expiry enforced at exact deadline")
+	check(_solve(expired, attempt, deadline).is_empty(), "Solving at deadline earns no reward")
 	var midnight := ConfigFile.new()
-	attempt = DailyActivities.start_portrait(midnight, MONDAY + 86399)
-	check(int(attempt.deadline) == MONDAY + 86400, "Slot boundary clips portrait deadline")
-	check(_solve(midnight, attempt, MONDAY + 86400).is_empty(), "Old slot cannot pay after midnight")
+	var start := MONDAY + 86399
+	attempt = DailyActivities.start_portrait(midnight, start)
+	var duration := int(DailyActivities.puzzle_for_slot(int(attempt.slot)).seconds)
+	check(int(attempt.deadline) == start + duration, "Started portrait keeps its full timer across midnight")
+	check(not DailyActivities.active_attempt(midnight, start + 1).is_empty(), "Portrait attempt remains active after the slot changes")
+	check(not _solve(midnight, attempt, start + 1).is_empty(), "A started portrait can finish after midnight")
 
 
 func _check_missions() -> void:

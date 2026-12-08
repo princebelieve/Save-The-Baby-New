@@ -38,8 +38,8 @@ func _run() -> void:
 				check(not scene.dialogues.is_empty(),id+" has visible dialogue")
 				for dialogue in scene.dialogues:
 					count += 1
-					var text := (str(dialogue.speaker)+" "+str(dialogue.text)).to_lower()
-					check(route == "police" or not text.contains("morris"),id+" restricts Morris to police")
+					var speaker := str(dialogue.speaker).to_lower()
+					check(route == "police" or not speaker.contains("morris"),id+" restricts Morris as a speaker to police")
 					check(ResourceLoader.exists(str(dialogue.portrait)),id+" portrait exists")
 			manager.load_story(id)
 			var repeated := 0

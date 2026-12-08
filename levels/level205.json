@@ -9,23 +9,48 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        7
-      ],
-      [
-        6,
-        7
-      ]
-    ],
-    "columns": 7,
+    "blocked_cells": [],
+    "columns": 8,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "detective_start": [
+      1,
+      4
+    ]
   },
-  "description": "Amara explains why she left Victor.",
+  "description": "Collect 21 recorder tiles and open the marked statement. Send Morris over the chain and make a direct recorder match beside the seal.",
   "difficulty": "HARD",
   "level_id": 205,
   "metadata": {
@@ -40,7 +65,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 21 recorder tiles and open the marked statement. Send Morris over the chain and make a direct recorder match beside the seal.",
     "seed": 2365298,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -61,55 +86,45 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 25
   },
   "name": "The Proposal 05",
   "objectives": [
     {
-      "amount": 30,
-      "target": "FINGERPRINT",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "RECORDER",
+      "amount": 21
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "chain",
         "x": 2,
-        "y": 3
-      },
-      {
-        "health": 2,
-        "type": "tape",
-        "x": 3,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 2,
-        "y": 1
-      },
-      {
-        "health": 1,
+        "y": 4,
         "type": "chain",
-        "x": 1,
-        "y": 4
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "tape",
         "x": 5,
-        "y": 6
+        "y": 5,
+        "type": "lock",
+        "health": 1,
+        "required_tile": "RECORDER",
+        "requires_direct_match": true
       },
       {
-        "health": 1,
-        "type": "lock",
-        "x": 2,
-        "y": 2
+        "x": 6,
+        "y": 5,
+        "type": "tape",
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -139,11 +154,12 @@
   },
   "story": {
     "before_level": "",
-    "after_level": "",
+    "after_level": "victor_proposal_account_recorded",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the proposal advances.",
-    "briefings": {}
+    "win_outcome": "Victor proposed using the marriage to take Adrian's money. Amara refused.",
+    "briefings": {},
+    "achieves_objective": "Amara's account of Victor's proposal recorded."
   },
   "tile_pool": {
     "tiles": [

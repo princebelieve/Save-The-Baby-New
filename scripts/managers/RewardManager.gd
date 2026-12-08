@@ -63,8 +63,8 @@ func grant_rewards(reward_data) -> void:
 	emit_signal("reward_granted", reward_data)
 
 
-func grant_special_move(kind: String, created_count: int) -> Array:
-	var rewards: Array = _calculator.calculate_special_move_rewards(kind, created_count)
+func grant_special_move(kind: String, created_count: int, owned: int = 0) -> Array:
+	var rewards: Array = _calculator.calculate_special_move_rewards(kind, created_count, owned)
 	if rewards.is_empty():
 		return rewards
 	_distributor.grant_rewards(rewards)

@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The water came down these internal steps."
+          "text": "The first wet mark and the prints on the landing point to these internal steps. The back door was still bolted."
         },
         {
           "speaker": "Amara",
@@ -46,6 +46,7 @@
     "known_before": "episode_002_resolved",
     "unlocks_fact": "episode_003_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The water came from an internal service stair."
+    "evidence_summary": "The wet trail and the landing evidence lead to internal steps missing from the plan. The next question is who knew about the passage.",
+    "completes_mission": true
   }
 }

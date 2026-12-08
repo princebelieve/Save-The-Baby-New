@@ -11,21 +11,42 @@
   "board": {
     "blocked_cells": [
       [
-        0,
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
         6
       ],
       [
-        7,
-        6
+        4,
+        7
       ]
     ],
     "columns": 8,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "The team closes the compromised access.",
+  "description": "Clear all four seals on the gate records. The solid barrier needs two blasts. A rocket is ready on the board.",
   "difficulty": "HARD",
   "level_id": 148,
   "metadata": {
@@ -40,7 +61,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear all four seals on the gate records. The solid barrier needs two blasts. A rocket is ready on the board.",
     "seed": 1913915,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -61,55 +82,45 @@
     ]
   },
   "moves": {
-    "total": 27
+    "total": 24
   },
   "name": "The First Promise Kept 08",
   "objectives": [
     {
-      "amount": 30,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "DESTROY_OBSTACLES",
+      "target": "ALL",
+      "amount": 4
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "chain",
+        "type": "electric_trap",
         "x": 3,
-        "y": 3
+        "y": 4,
+        "health": 2,
+        "requires_special": true
       },
       {
-        "health": 2,
+        "type": "tape",
+        "x": 1,
+        "y": 5,
+        "health": 2
+      },
+      {
         "type": "tape",
         "x": 5,
-        "y": 2
+        "y": 2,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "lock",
-        "x": 2,
-        "y": 3
-      },
-      {
-        "health": 1,
-        "type": "chain",
-        "x": 5,
-        "y": 1
-      },
-      {
-        "health": 1,
         "type": "tape",
-        "x": 4,
-        "y": 1
-      },
-      {
-        "health": 1,
-        "type": "lock",
-        "x": 3,
-        "y": 2
+        "x": 6,
+        "y": 5,
+        "health": 3
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -142,7 +153,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the first promise kept advances.",
+    "win_outcome": "The old permission is ready to be withdrawn. Morris still has to check the gate against the revised list.",
     "briefings": {}
   },
   "tile_pool": {

@@ -14,9 +14,39 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ]
+    ]
   },
-  "description": "Victor claims Amara owes him her prosperity.",
+  "description": "Clear the marked visitor desk trail to reach the office daybook.",
   "difficulty": "EASY",
   "level_id": 176,
   "metadata": {
@@ -31,7 +61,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear the marked visitor desk trail to reach the office daybook.",
     "seed": 2135647,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -41,31 +71,38 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 22
   },
   "name": "The Price of Shoes 06",
   "objectives": [
     {
-      "amount": 18,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
         "type": "tape",
-        "x": 1,
-        "y": 5
+        "x": 2,
+        "y": 2,
+        "health": 1
       },
       {
-        "health": 1,
-        "type": "lock",
-        "x": 2,
-        "y": 3
+        "type": "tape",
+        "x": 4,
+        "y": 2,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 4,
+        "health": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +135,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the price of shoes advances.",
+    "win_outcome": "The daybook keeps walk-ins separate from the approved appointment list.",
     "briefings": {}
   },
   "tile_pool": {

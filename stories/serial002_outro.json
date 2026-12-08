@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The service account stayed with his estate office."
+          "text": "The dates on the original entry and the office copy agree. The service account stayed with Adrian's estate office after the funeral."
         },
         {
           "speaker": "Amara",
@@ -46,6 +46,7 @@
     "known_before": "episode_001_resolved",
     "unlocks_fact": "episode_002_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "An estate service account remained active."
+    "evidence_summary": "The original records show that the estate office retained the service account after the funeral. The next lead is the person who handled Amara's paperwork.",
+    "completes_mission": true
   }
 }

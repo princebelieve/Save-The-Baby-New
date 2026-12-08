@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Adrian's acknowledgement is recovered.",
+  "description": "Adrian\u0027s acknowledgement is recovered. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 400,
   "metadata": {
@@ -103,7 +103,8 @@
         "health": 1,
         "type": "chain",
         "x": 5,
-        "y": 4
+        "y": 4,
+        "inventory_only": true
       },
       {
         "health": 1,

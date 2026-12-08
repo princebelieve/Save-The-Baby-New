@@ -103,11 +103,34 @@ func availability_message() -> String:
 		return "Loading Google Play prices..."
 	if products.is_empty():
 		return "Google Play has not returned any coin packs. Please check that this game is installed through Google Play with an eligible account."
+	if products.size() < PRODUCTS.size():
+		return "Google Play returned %d of %d coin pack prices. You can retry the price check." % [products.size(), PRODUCTS.size()]
 	if _checking_catalog:
 		return "Checking the coin shop..."
 	if not _server_enabled:
 		return "Coin purchases are temporarily unavailable. You can keep playing."
 	return ""
+
+
+func has_missing_product_prices() -> bool:
+	return products.size() < PRODUCTS.size()
+
+
+func can_retry_product_prices() -> bool:
+	return _billing != null
+
+
+func retry_product_prices() -> void:
+	if _billing == null or busy:
+		return
+	_catalog_query_started = -60000
+	_catalog_received = false
+	if not _billing.is_ready():
+		_billing.start_connection()
+	else:
+		_refresh_play_products()
+	changed.emit()
+
 
 func available(product: String) -> bool:
 	var account := get_node("/root/CloudAccount")

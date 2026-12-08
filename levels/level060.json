@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Verify the old credential against the recording. Collect 28 recorder tiles and clear six barriers. Clear a recorder beside the marked seal. Hit the BLAST chain with a special.",
   "difficulty": "HARD",
   "level_id": 60,
   "metadata": {
@@ -47,12 +47,12 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 29
   },
   "name": "The Borrowed Credential 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 28,
       "target": "RECORDER",
       "type": "COLLECT_ITEMS"
     }
@@ -60,16 +60,18 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 1,
         "type": "lock",
         "x": 4,
-        "y": 6
+        "y": 6,
+        "required_tile": "RECORDER"
       },
       {
         "health": 1,
         "type": "chain",
         "x": 1,
-        "y": 4
+        "y": 4,
+        "requires_special": true
       },
       {
         "health": 1,
@@ -128,8 +130,9 @@
     "after_level": "serial001_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
-    "briefings": {}
+    "win_outcome": "The old credential survived the change of locks. Someone who kept it could enter the house under Amara's name.",
+    "briefings": {},
+    "achieves_objective": "Old credential verified. It predates the change of locks."
   },
   "tile_pool": {
     "tiles": [

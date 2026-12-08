@@ -3,13 +3,14 @@
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "win_outcome": "Only the late bus stops near the market after the rain starts. The neighbor whose window faces the stop might have seen the vehicle."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "A quieter clearing board after the bridge. The four single-hit catches spread the work across the board.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -78,7 +79,7 @@
             20
         ]
     },
-    "difficulty": "HARD",
+    "difficulty": "STANDARD",
     "objectives": [
         {
             "type": "DESTROY_OBSTACLES",
@@ -102,13 +103,13 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Open all four catches on the bus stop's timetable cabinet. Each catch opens with one adjacent hit.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "mechanic": "damage_obstacle",
-                "message": "Break all four locks. Each needs two hits, and a locked tile cannot be swapped. Match beside a lock; use blasts when ordinary matches cannot reach it. You have 18 moves."
+                "message": "Match beside any of the four cabinet locks. Each opens after one hit."
             }
         ]
     },
@@ -116,27 +117,27 @@
         "items": [
             {
                 "x": 1,
+                "y": 1,
+                "type": "lock",
+                "health": 1
+            },
+            {
+                "x": 7,
                 "y": 2,
                 "type": "lock",
-                "health": 2
+                "health": 1
+            },
+            {
+                "x": 0,
+                "y": 5,
+                "type": "lock",
+                "health": 1
             },
             {
                 "x": 6,
-                "y": 2,
+                "y": 7,
                 "type": "lock",
-                "health": 2
-            },
-            {
-                "x": 1,
-                "y": 5,
-                "type": "lock",
-                "health": 2
-            },
-            {
-                "x": 6,
-                "y": 5,
-                "type": "lock",
-                "health": 2
+                "health": 1
             }
         ]
     },
@@ -145,7 +146,7 @@
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 23
+        "total": 20
     },
     "rewards": {
         "powerups": [],

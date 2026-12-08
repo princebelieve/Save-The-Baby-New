@@ -18,17 +18,22 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The time is established. We know which instruction is current."
+          "text": "The independent receipt puts the instruction after the earlier account. We can pin that time down without asking either side to remember it."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I can stop imagining ten different cars for the same hour."
+          "text": "I have been trying to follow every car anyone mentioned. Show me where we should start."
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The review can now work from the authenticated timeline."
+          "text": "Here, with the instruction that was current. The review can work backward from a time we can prove."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Attach the receipt itself. I want them to see the same thing you just showed me."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_094_resolved",
     "unlocks_fact": "episode_095_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The team identifies the current placement instruction."
+    "evidence_summary": "The team identifies the current placement instruction.",
+    "completes_mission": true
   }
 }

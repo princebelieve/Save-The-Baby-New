@@ -193,7 +193,7 @@ func reset_modulate() -> void:
 		_sprite.modulate = Color(1, 1, 1, 0.55 if _overlay_size > 0 and not bool(get_meta("solid", false)) else 1.0)
 
 
-func configure_board_overlay(cell_size: float, reinforced := false) -> void:
+func configure_board_overlay(cell_size: float, rule_badge := "") -> void:
 	# Fade only the covering artwork. Keep the small identity/health badges solid
 	# so the tile underneath is readable without hiding the obstacle itself.
 	_overlay_size = cell_size - 8.0
@@ -219,9 +219,9 @@ func configure_board_overlay(cell_size: float, reinforced := false) -> void:
 	_health_label.add_theme_constant_override("outline_size", 3)
 	add_child(_health_label)
 	_update_health_label()
-	if reinforced:
+	if not rule_badge.is_empty():
 		var seal := Label.new()
-		seal.text = "SEAL"
+		seal.text = rule_badge
 		seal.position = Vector2(-cell_size * 0.14, cell_size * 0.22)
 		seal.add_theme_font_size_override("font_size", maxi(9, roundi(cell_size * 0.16)))
 		seal.add_theme_color_override("font_color", Color("#fff4ad"))

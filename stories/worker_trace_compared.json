@@ -1,0 +1,50 @@
+{
+  "story_id": "worker_trace_compared",
+  "title": "The Trace on the Lift",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/river_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "worker_trace_compared",
+      "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Morris finished the comparison. The mark they blamed on the worker is repeated in the material that carried the trace."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then his wife has been waiting for him to answer for someone else's evidence."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "I'll tell her what we found. Then I'll ask Morris to trace where that material came from."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 1,
+    "season_title": "The Door That Never Opened",
+    "episode": 7,
+    "episode_id": 7,
+    "campaign_levels": "111-115",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_006_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

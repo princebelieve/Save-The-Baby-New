@@ -16,6 +16,11 @@
       "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
       "dialogues": [
         {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "We're still looking for the payment authorisation. In the meantime, the clerk remembers Victor at the estate office. You said you'd know the shoes he wore then."
+        },
+        {
           "speaker": "Victor",
           "portrait": "res://assets/sprites/characters/victor_portrait_v2.png",
           "text": "You never had this kind of luck before me, Amara."

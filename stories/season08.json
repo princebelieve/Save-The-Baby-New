@@ -51,6 +51,8 @@
     "campaign_levels": "036-040",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "completes_mission": true,
+    "evidence_summary": "The marks documented at the internal doorway support Amara's account. The route Victor took through the house remains open to investigation."
   }
 }

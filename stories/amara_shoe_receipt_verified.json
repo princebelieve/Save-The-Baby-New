@@ -1,0 +1,50 @@
+{
+  "story_id": "amara_shoe_receipt_verified",
+  "title": "Six Weeks at the Stove",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/iron_gate_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "amara_shoe_receipt_verified",
+      "stage_direction": "The conversation moves between Amara's home and the estate's public offices. Keep documents distinct from what people claim about them.",
+      "dialogues": [
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "I paid for the rent that month too. He put the shoes on and told me I owed my good luck to him."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Your receipt gives us the date. I'll ask the clerk what he remembers before I show him anything."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Find out whether he saw Victor speak to anyone. A pair of shoes can't tell us who was helping him."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 2,
+    "season_title": "The Fortune He Claimed",
+    "episode": 3,
+    "episode_id": 13,
+    "campaign_levels": "171-175",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_012_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

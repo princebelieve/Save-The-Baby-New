@@ -18,17 +18,22 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The appointment belongs to the last evening before Adrian died."
+          "text": "The sponsor's appointment is on the last evening before Adrian died. The time is written next to the name."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I thought the old questions could wait until Ethan came home."
+          "text": "I kept pushing questions about that evening aside. I thought I could ask them when Ethan was home."
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "This one may be part of bringing him home. Did Adrian keep a record of the meeting?"
+          "text": "If Adrian kept a record of what the sponsor wanted that night, we may finally be able to ask why the same people are turning up now."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then we look for Adrian's copy. I want to read what he wrote while the meeting was still fresh."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_069_resolved",
     "unlocks_fact": "episode_070_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The kidnapping and his death share a documented connection."
+    "evidence_summary": "The kidnapping and his death share a documented connection.",
+    "completes_mission": true
   }
 }

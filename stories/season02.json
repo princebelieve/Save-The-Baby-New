@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "When he says money, what does he mean?"
+          "text": "We have the time and number from Victor's call. When he said my money, what did he mean?"
         },
         {
           "speaker": "Amara",
@@ -38,7 +38,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "We keep the call record and what you remember. We won't let his word become the name of a real debt."
+          "text": "We'll keep the call record and your account. The worker saw a vehicle head toward the village. I'll check what it left on this side of the bridge."
         }
       ],
       "choices": []
@@ -48,9 +48,11 @@
     "version": 2,
     "chapter": 2,
     "season": 1,
-    "campaign_levels": "006-010",
+    "campaign_levels": "009-010",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "evidence_summary": "Victor demanded Ethan's private provision. David retained the call details and Amara's account.",
+    "completes_mission": true
   }
 }

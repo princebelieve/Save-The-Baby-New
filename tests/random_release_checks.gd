@@ -11,6 +11,7 @@ var _probe_continue := false
 var _inventory_start := false
 var _return_assist := false
 var _candidate := false
+var _seed_offset := 0
 
 
 func _ready() -> void:
@@ -58,6 +59,8 @@ func _run() -> void:
 			_focused = true
 		if argument.begins_with("--output="):
 			_output = argument.trim_prefix("--output=")
+		if argument.begins_with("--seed-offset="):
+			_seed_offset = int(argument.trim_prefix("--seed-offset="))
 	print("RANDOM_RELEASE_SAMPLE: ", sample)
 	for level_id in sample:
 		for policy in ["evidence_first", "blockers_first", "varied_legal"]:
@@ -95,6 +98,9 @@ func _play_level(level_id: int, policy: String) -> void:
 	RandomGenerator.initialize(SAMPLE_SEED + level_id)
 	var path := "res://.test-data/balance-baseline-levels/level%03d.json" % level_id if _baseline else "res://levels/level%03d.json" % level_id
 	var data := JsonLoader.load_file(path)
+	if _seed_offset != 0:
+		data = data.duplicate(true)
+		data.metadata["seed"] = int(data.metadata.get("seed", SAMPLE_SEED + level_id)) + _seed_offset
 	if _candidate:
 		data = data.duplicate(true)
 		data.moves.total = maxi(1, roundi(float(data.moves.total) * 0.9))
@@ -115,18 +121,22 @@ func _play_level(level_id: int, policy: String) -> void:
 	var collected := [0]
 	var resolved := [0]
 	var clears := [0]
-	var target := int(Constants.TileType.get(str(data.objectives[0].target)))
+	var sabotage_moves := [0]
+	var target := int(Constants.TileType.get(str(data.objectives[0].target), -1))
 	var goal := int(data.objectives[0].amount)
 	var destroy_goal := str(data.objectives[0].type) == "DESTROY_OBSTACLES"
+	var required_blockers := 0 if destroy_goal else int(data.obstacles.get("required_clears", data.obstacles.items.size()))
 	board.match_collected.connect(func(types: Array):
 		for type in types:
 			if int(type) == target:
 				collected[0] += 1)
 	board.turn_resolved.connect(func(): resolved[0] += 1)
 	board.obstacles_cleared.connect(func(amount: int): clears[0] += amount)
+	board.victor_sabotage_resolved.connect(func(amount: int): sabotage_moves[0] += amount)
 	var turns := 0
 	var rejection := false
 	var maximum_turn_ms := 0
+	var turn_trace: Array[Dictionary] = []
 	var move_rng := RandomNumberGenerator.new()
 	move_rng.seed = SAMPLE_SEED + level_id * 97
 	var boosters_used := 0
@@ -148,8 +158,9 @@ func _play_level(level_id: int, policy: String) -> void:
 			check(false, "No legal move during level %d (%s), turn %d" % [level_id, policy, turns])
 			break
 		var previous_moves := board.get_remaining_moves()
+		var previous_sabotage: int = sabotage_moves[0]
 		var started := Time.get_ticks_msec()
-		if not board.swap_tiles(move[0], move[1]):
+		if not _play_move(board, move):
 			rejection = true
 			check(false, "Legal move rejected in level %d (%s)" % [level_id, policy])
 			break
@@ -160,28 +171,70 @@ func _play_level(level_id: int, policy: String) -> void:
 			check(false, "Turn froze in level %d (%s)" % [level_id, policy])
 			break
 		turns += 1
-		check(board.get_remaining_moves() == previous_moves - 1, "Exactly one move spent per turn: %d" % level_id)
+		var turn_sabotage: int = sabotage_moves[0] - previous_sabotage
+		check(board.get_remaining_moves() == previous_moves - 1 - turn_sabotage, "Turn spends one move plus any announced sabotage: %d" % level_id)
+		turn_trace.append({"from": str(move[0]), "to": str(move[1]), "moves_left": board.get_remaining_moves(), "collected": collected[0], "blockers_left": board._obstacles.size(), "victor_moves_lost": turn_sabotage})
 		check(resolved[0] == turns, "Exactly one completion signal per turn: %d" % level_id)
 		check(board.is_stable(), "Cascades settle: %d" % level_id)
 		check(not board._refill_system.needs_refill(board), "Every open supply inlet refills: %d" % level_id)
-		if (clears[0] >= goal if destroy_goal else collected[0] >= goal) and board._obstacles.is_empty():
+		if (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0:
 			break
-	var won: bool = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and board._obstacles.is_empty()
+	var won: bool = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
 	var initial_collected: int = collected[0]
 	var initial_blockers: int = board._obstacles.size()
+	var initial_sabotage: int = sabotage_moves[0]
+	var loss_reasons: Array[String] = []
+	var booster_rescue := {}
+	var booster_rescued := false
+	if not won:
+		for cell in board._obstacles:
+			var obstacle: Obstacle = board._obstacles[cell]
+			var rule := "ordinary damage"
+			if board._obstacles.has(obstacle.get_meta("after_clear", Vector2i(-1, -1))):
+				rule = "clear the prerequisite first"
+			elif obstacle.has_meta("inventory_only"):
+				rule = "tray booster"
+			elif obstacle.has_meta("requires_direct_match"):
+				rule = "direct %s match" % obstacle.get_meta("required_tile", "clue")
+			elif obstacle.has_meta("requires_special"):
+				rule = "special blast"
+			elif obstacle.has_meta("required_tile"):
+				rule = "clear a nearby %s" % obstacle.get_meta("required_tile")
+			loss_reasons.append("%s: %s (%d hits left)" % [cell, rule, obstacle.get_obstacle_state().get_health()])
+		var needed := Vector2i(maxi(0, goal - collected[0]), maxi(0, required_blockers - clears[0]))
+		if destroy_goal:
+			needed = Vector2i(0, maxi(0, goal - clears[0]))
+		var route_closed := board.route_barriers_remaining() > 0
+		var available_recovery := {}
+		for kind in data.settings.get("available_boosters", []):
+			available_recovery[kind] = 1
+		if bool(data.settings.get("allow_boosters", true)):
+			booster_rescue = board.suggest_tray_booster(available_recovery, target if not destroy_goal else -1, needed.y > 0 or route_closed, needed, route_closed)
+		if _probe_continue and not booster_rescue.is_empty() and board.use_booster_at(booster_rescue.kind, booster_rescue.cell):
+			var booster_deadline := Time.get_ticks_msec() + 10000
+			while board.is_locked() and Time.get_ticks_msec() < booster_deadline:
+				await get_tree().process_frame
+			check(not board.is_locked(), "Loss-screen booster settles")
+			var campaign_goal_complete: bool = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
+			if bool(booster_rescue.get("gate_only", false)):
+				booster_rescued = not board._obstacles.values().any(func(obstacle): return bool(obstacle.get_meta("inventory_only", false)))
+				check(booster_rescued, "A booster offered for a tray-only gate opens that gate")
+			else:
+				booster_rescued = campaign_goal_complete
+				check(booster_rescued, "A booster offered as sufficient actually finishes the board")
 	var continued_win := false
-	if not won and _probe_continue:
+	if not won and _probe_continue and booster_rescue.is_empty():
 		board.add_reward_moves(5)
 		for _extra in 5:
 			var extra_move := _choose_move(board,target,policy,move_rng,collected[0] >= goal)
-			if extra_move.size() != 2 or not board.swap_tiles(extra_move[0],extra_move[1]):
+			if extra_move.size() != 2 or not _play_move(board, extra_move):
 				check(false,"Continuation accepts a legal move: %d" % level_id)
 				break
 			var deadline := Time.get_ticks_msec() + 10000
 			while board.is_locked() and Time.get_ticks_msec() < deadline:
 				await get_tree().process_frame
 			check(not board.is_locked(),"Continuation settles: %d" % level_id)
-			continued_win = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and board._obstacles.is_empty()
+			continued_win = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
 			if continued_win:
 				break
 	check(not won or turns > 1, "Non-tutorial case does not win itself immediately: %d" % level_id)
@@ -192,7 +245,11 @@ func _play_level(level_id: int, policy: String) -> void:
 		"blockers_left": initial_blockers, "blockers_cleared": clears[0],
 		"won_with_five_extra_moves":continued_win,
 		"tray_boosters_used":boosters_used, "return_assistance":bool(data.settings.get("return_assistance",false)),
-		"rejected_move": rejection, "maximum_turn_wall_ms": maximum_turn_ms
+		"rejected_move": rejection, "maximum_turn_wall_ms": maximum_turn_ms,
+		"seed_offset": _seed_offset, "turn_trace": turn_trace,
+		"remaining_obstacle_rules": loss_reasons, "victor_moves_lost": initial_sabotage,
+		"booster_offered": booster_rescue.get("kind", ""), "won_with_offered_booster": booster_rescued and not bool(booster_rescue.get("gate_only", false)),
+		"offered_tray_gate_opened": booster_rescued and bool(booster_rescue.get("gate_only", false))
 	})
 	# Keep completed attempts if an external timeout interrupts a long batch.
 	var checkpoint := FileAccess.open(_output,FileAccess.WRITE)
@@ -202,7 +259,23 @@ func _play_level(level_id: int, policy: String) -> void:
 	await get_tree().process_frame
 
 
+func _play_move(board: Board, move: Array[Vector2i]) -> bool:
+	var delta := move[1] - move[0]
+	if absi(delta.x) + absi(delta.y) == 2:
+		return board._cross_with_detective(move[0], delta / 2)
+	return board.swap_tiles(move[0], move[1])
+
+
 func _choose_move(board: Board, target: int, policy: String, rng: RandomNumberGenerator, evidence_done: bool = false) -> Array[Vector2i]:
+	if policy != "varied_legal" and board._level_data.get("board", {}).has("detective_start"):
+		for tile in board.get_all_tiles():
+			if tile.get_tile_type() != Constants.TileType.DETECTIVE:
+				continue
+			var start: Vector2i = tile.get_grid_position()
+			for direction in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+				var landing := board.detective_landing(start, direction)
+				if landing.x >= 0:
+					return [start, landing]
 	var specials: Array[Array] = []
 	var all_moves: Array[Array] = []
 	for tile in board.get_all_tiles():
@@ -222,7 +295,7 @@ func _choose_move(board: Board, target: int, policy: String, rng: RandomNumberGe
 		var selected: Array = specials[rng.randi_range(0, specials.size() - 1)]
 		return [selected[0], selected[1]]
 	var move: Array[Vector2i] = []
-	if evidence_done and not board._obstacles.is_empty():
+	if evidence_done and policy != "varied_legal" and not board._obstacles.is_empty():
 		move = board.find_valid_swap_near_obstacle()
 	if policy == "blockers_first" and not board._obstacles.is_empty():
 		move = board.find_valid_swap_near_obstacle()

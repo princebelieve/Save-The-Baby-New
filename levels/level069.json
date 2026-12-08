@@ -14,9 +14,39 @@
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ]
+    ]
   },
-  "description": "David compares conflicting access records.",
+  "description": "Collect the recorded instructions and open the marked turn. Clear a recorder beside the lock.",
   "difficulty": "MEDIUM",
   "level_id": 69,
   "metadata": {
@@ -47,7 +77,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "The Second Account 09",
   "objectives": [
@@ -55,6 +85,11 @@
       "amount": 24,
       "target": "RECORDER",
       "type": "COLLECT_ITEMS"
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
@@ -81,9 +116,11 @@
         "health": 1,
         "type": "lock",
         "x": 2,
-        "y": 4
+        "y": 4,
+        "required_tile": "RECORDER"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -116,7 +153,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The instructions show that the account remained with the estate office. The dates can establish whether that continued after the funeral.",
     "briefings": {}
   },
   "tile_pool": {

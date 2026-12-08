@@ -1,5 +1,6 @@
 {
     "story": {
+        "win_outcome": "From the worker's stopping point, David can see the service door and the turn out of the lane. He can now check what the worker remembers.",
         "return_to_map": true,
         "after_level": "",
         "before_level": "",
@@ -9,7 +10,7 @@
         "chapter_end_level": 8,
         "map_landmark": "tree_bush_topdown_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Follow the worker's approach along the marked track from the fence to his stopping point.",
         "author": "Save The Baby",
         "chapter_title": "Amara's Home",
         "map_background": "garden_map_tile_cutout.png",
@@ -26,8 +27,71 @@
         "spawn_points": [],
         "tile_size": 64,
         "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8
+        "blocked_cells": [
+            [
+                3,
+                0
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                3,
+                1
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                3,
+                5
+            ],
+            [
+                4,
+                5
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                4,
+                6
+            ]
+        ],
+        "rows": 7,
+        "route_cells": [
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                4,
+                3
+            ],
+            [
+                4,
+                4
+            ],
+            [
+                5,
+                4
+            ],
+            [
+                6,
+                4
+            ]
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -55,9 +119,10 @@
     "difficulty": "STANDARD",
     "objectives": [
         {
-            "type": "COLLECT_ITEMS",
-            "target": "PHONE",
-            "amount": 30
+            "type": "OPEN_ROUTE",
+            "target": "CHAIN",
+            "amount": 0,
+            "instruction": "Open the track. Match beside the chains to break their layers."
         }
     ],
     "audio": {
@@ -75,20 +140,40 @@
             "bomb"
         ]
     },
-    "description": "Follow David's trail through Amara's Home and gather the evidence that can lead to Ethan.",
+    "description": "Follow the worker's approach along the marked track from the fence to his stopping point.",
     "tutorial": {
         "enabled": false,
         "steps": []
     },
     "obstacles": {
-        "items": []
+        "items": [
+            {
+                "x": 2,
+                "y": 3,
+                "type": "chain",
+                "health": 1
+            },
+            {
+                "x": 5,
+                "y": 4,
+                "type": "chain",
+                "health": 2
+            },
+            {
+                "x": 6,
+                "y": 4,
+                "type": "tape",
+                "health": 1
+            }
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 25
+        "total": 20
     },
     "rewards": {
         "powerups": [],

@@ -9,14 +9,31 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        6
+      ]
+    ],
     "columns": 8,
     "locked_cells": [],
     "rows": 7,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara seeks the household staff list.",
+  "description": "Collect 19 recorder tiles to set down the witness's description for the meeting.",
   "difficulty": "EASY",
   "level_id": 152,
   "metadata": {
@@ -31,7 +48,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 19 recorder tiles to set down the witness's description for the meeting.",
     "seed": 1945591,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -41,31 +58,32 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "A Seat at the Table 02",
   "objectives": [
     {
-      "amount": 18,
+      "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "amount": 19
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
         "type": "tape",
-        "x": 5,
-        "y": 4
+        "x": 2,
+        "y": 3,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "lock",
+        "type": "tape",
         "x": 6,
-        "y": 5
+        "y": 4,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +116,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a seat at the table advances.",
+    "win_outcome": "The description identifies the household pin. The name of the person wearing it is still missing.",
     "briefings": {}
   },
   "tile_pool": {

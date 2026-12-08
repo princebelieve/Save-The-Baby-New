@@ -1,0 +1,25 @@
+{
+  "story_id": "access_log_verified",
+  "title": "A Name at the Door",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/garden_map_tile.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": ["david", "amara"],
+  "scenes": [
+    {
+      "scene_id": "access_log_verified",
+      "dialogues": [
+        {"speaker": "Amara", "text": "That's the third copy with my name on it. If someone shows this to Morris, what will he think I did?"},
+        {"speaker": "David", "text": "The backup tells us what the door read. Listen to the recording again. There's a click, but there is no voice and no image of who was there."},
+        {"speaker": "Amara", "text": "So someone could walk in under my name while I was upstairs with Ethan."},
+        {"speaker": "David", "text": "If they had a credential the door still accepted. We need the issue record, not another copy of this same entry."},
+        {"speaker": "Amara", "text": "Start with the old records. I remember choosing the new locks. Whoever wrote this entry is counting on nobody asking what came before."}
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "The original access log records a credential under Amara's name. The recording does not identify the person holding it."
+  }
+}

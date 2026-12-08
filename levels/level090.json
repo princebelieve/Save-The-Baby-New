@@ -9,14 +9,74 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ]
+    ],
     "columns": 7,
     "locked_cells": [],
     "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "kind": "rocket"
+      }
+    ]
   },
-  "description": "Amara searches Adrian's ordinary household papers.",
+  "description": "Recover the contact record and open the marked turn. Blast chain 1 before making a direct phone match beside seal 2.",
   "difficulty": "HARD",
   "level_id": 90,
   "metadata": {
@@ -47,55 +107,50 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 29
   },
   "name": "A House Remembered 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 26,
       "target": "PHONE",
       "type": "COLLECT_ITEMS"
+    },
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "lock",
-        "x": 5,
-        "y": 3
-      },
-      {
-        "health": 1,
         "type": "chain",
         "x": 3,
-        "y": 4
+        "y": 4,
+        "health": 1,
+        "requires_special": true
       },
       {
-        "health": 1,
-        "type": "tape",
-        "x": 3,
-        "y": 5
-      },
-      {
-        "health": 1,
         "type": "lock",
-        "x": 3,
-        "y": 1
-      },
-      {
-        "health": 1,
-        "type": "chain",
         "x": 5,
-        "y": 1
+        "y": 3,
+        "health": 1,
+        "required_tile": "PHONE",
+        "requires_direct_match": true,
+        "after_clear": [
+          3,
+          4
+        ]
       },
       {
-        "health": 1,
         "type": "tape",
         "x": 4,
-        "y": 4
+        "y": 4,
+        "health": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -128,8 +183,9 @@
     "after_level": "serial004_outro",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into a house remembered advances.",
-    "briefings": {}
+    "win_outcome": "The invoice and contact record point to the same staff member. Amara can tell David where she remembers seeing her.",
+    "briefings": {},
+    "achieves_objective": "Adrian's invoice is linked to a staff contact."
   },
   "tile_pool": {
     "tiles": [

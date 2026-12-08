@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Recover the original recording for that time. Collect 24 recorder tiles and clear 4 barriers.",
   "difficulty": "MEDIUM",
   "level_id": 54,
   "metadata": {
@@ -47,7 +47,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 28
   },
   "name": "The Borrowed Credential 04",
   "objectives": [
@@ -116,7 +116,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
+    "win_outcome": "The recording confirms the system accepted a credential. It leaves the person holding it unidentified.",
     "briefings": {}
   },
   "tile_pool": {

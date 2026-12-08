@@ -9,23 +9,40 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        6
-      ],
-      [
-        7,
-        6
-      ]
-    ],
+    "blocked_cells": [],
     "columns": 8,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
-    "tile_size": 64
+    "tile_size": 64,
+    "route_cells": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ]
   },
-  "description": "The contractor's plan is recovered.",
+  "description": "Clear the three strips along the marked stair on the old drawing.",
   "difficulty": "EASY",
   "level_id": 121,
   "metadata": {
@@ -40,7 +57,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Clear the three strips along the marked stair on the old drawing.",
     "seed": 1700102,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -50,31 +67,38 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 22
   },
   "name": "The Door Below 01",
   "objectives": [
     {
-      "amount": 18,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "chain",
-        "x": 6,
-        "y": 4
+        "type": "tape",
+        "x": 2,
+        "y": 2,
+        "health": 1
       },
       {
-        "health": 1,
         "type": "tape",
-        "x": 1,
-        "y": 2
+        "x": 3,
+        "y": 3,
+        "health": 1
+      },
+      {
+        "type": "tape",
+        "x": 3,
+        "y": 4,
+        "health": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +131,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the door below advances.",
+    "win_outcome": "The old plan places the first step behind the lower passage wall.",
     "briefings": {}
   },
   "tile_pool": {

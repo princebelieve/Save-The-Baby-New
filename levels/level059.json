@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara's name appears in the access log.",
+  "description": "Establish when the credential was first issued. Collect 24 clock tiles and clear 4 barriers.",
   "difficulty": "MEDIUM",
   "level_id": 59,
   "metadata": {
@@ -47,7 +47,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "The Borrowed Credential 09",
   "objectives": [
@@ -116,7 +116,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the borrowed credential advances.",
+    "win_outcome": "The issue date comes before Amara moved in. The recording should identify how the old credential was kept active.",
     "briefings": {}
   },
   "tile_pool": {

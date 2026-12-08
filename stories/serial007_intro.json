@@ -24,6 +24,16 @@
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
           "text": "Then we need to be certain before we give anyone his name."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "The intercepted warning tells us someone could get in. It doesn't name the worker. Morris wants to compare the trace from the house with a sample we know is his."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Do it before anyone tells his wife we've made up our minds."
         }
       ],
       "choices": []

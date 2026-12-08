@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "David compares conflicting access records.",
+  "description": "Collect the office recordings. Remove barriers only where they obstruct useful matches.",
   "difficulty": "MEDIUM",
   "level_id": 67,
   "metadata": {
@@ -56,7 +56,7 @@
     ]
   },
   "moves": {
-    "total": 32
+    "total": 27
   },
   "name": "The Second Account 07",
   "objectives": [
@@ -92,7 +92,8 @@
         "x": 2,
         "y": 2
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -125,7 +126,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the second account advances.",
+    "win_outcome": "The recordings point to the estate office. Its copy must be checked against the papers David found.",
     "briefings": {}
   },
   "tile_pool": {

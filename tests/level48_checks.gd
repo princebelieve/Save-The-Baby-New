@@ -185,6 +185,7 @@ func choose(board: Board, collected: int) -> Array[Vector2i]:
 				if not board.is_inside(b) or board.is_swap_blocked(b): continue
 				var first: Tile = board.get_tile(a)
 				var second: Tile = board.get_tile(b)
+				if first == null or second == null: continue
 				var special: Tile = first if first.has_powerup() else (second if second.has_powerup() else null)
 				if special == null and not board._move_validator.is_valid_swipe(first,second): continue
 				board._grid[a] = second
@@ -233,7 +234,7 @@ func _level48_survey() -> void:
 			for type in types:
 				if int(type) == Constants.TileType.CLOCK: count[0] += 1)
 		var trace: Array = []
-		while board.get_remaining_moves() > 0 and (count[0] < 30 or not board._obstacles.is_empty()):
+		while board.get_remaining_moves() > 0 and (count[0] < 30 or board.route_barriers_remaining() > 0):
 			var move := choose(board,count[0])
 			if move.size() != 2: break
 			if not board.swap_tiles(move[0],move[1]):
@@ -241,7 +242,7 @@ func _level48_survey() -> void:
 				break
 			trace.append([[move[0].x,move[0].y],[move[1].x,move[1].y]])
 			await settled(board)
-		var won: bool = count[0] >= 30 and board._obstacles.is_empty()
+		var won: bool = count[0] >= 30 and board.route_barriers_remaining() == 0
 		reports.append({"seed":48000+seed_id,"won":won,"collected":count[0],"blockers_left":board._obstacles.size(),"turns":trace.size(),"moves":trace})
 		board.queue_free()
 		await get_tree().process_frame

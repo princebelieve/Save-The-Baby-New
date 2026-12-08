@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Morris examines water behind the bolted door.",
+  "description": "Collect the prints near the bolted door.",
   "difficulty": "EASY",
   "level_id": 72,
   "metadata": {
@@ -41,7 +41,7 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 35
+    "total": 26
   },
   "name": "Rain Inside 02",
   "objectives": [
@@ -65,7 +65,8 @@
         "x": 5,
         "y": 1
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +99,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into rain inside advances.",
+    "win_outcome": "The prints give Morris a reference point. Follow the water back from the door.",
     "briefings": {}
   },
   "tile_pool": {

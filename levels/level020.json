@@ -3,7 +3,9 @@
         "return_to_map": true,
         "after_level": "season04",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "achieves_objective": "Workshop yard secured. The trace can be checked.",
+        "win_outcome": "David recovers the trace from beside the equipment. Morris can now compare where it was left with the technician's service times."
     },
     "metadata": {
         "chapter_end_level": 22,
@@ -28,23 +30,48 @@
         "locked_cells": [],
         "blocked_cells": [
             [
-                0,
+                3,
                 0
             ],
             [
-                7,
-                0
+                3,
+                1
             ],
             [
-                0,
+                3,
+                6
+            ],
+            [
+                3,
                 7
             ],
             [
-                7,
+                4,
+                0
+            ],
+            [
+                4,
+                1
+            ],
+            [
+                4,
+                6
+            ],
+            [
+                4,
                 7
             ]
         ],
-        "rows": 8
+        "rows": 8,
+        "starting_specials": [
+            {
+                "cell": [
+                    2,
+                    2
+                ],
+                "kind": "rocket"
+            }
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -94,13 +121,13 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Technician's Office and gather the evidence that can lead to Ethan.",
+    "description": "Disarm all four yard traps. Aim the starting rocket at one BLAST trap and make a special for the other. Nearby matches can clear the layered lower traps.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "mechanic": "damage_obstacle",
-                "message": "Disable all four electric traps. This case has no tile-collection goal. Each trap needs two hits. Match beside one or use a blast. The tile under a trap is locked until it breaks; you have 16 moves."
+                "message": "A BLAST trap needs a special or booster. The layered traps on this board can also be damaged by nearby matches."
             }
         ]
     },
@@ -110,13 +137,15 @@
                 "x": 1,
                 "y": 2,
                 "type": "electric_trap",
-                "health": 2
+                "health": 1,
+                "requires_special": true
             },
             {
                 "x": 6,
-                "y": 2,
+                "y": 3,
                 "type": "electric_trap",
-                "health": 2
+                "health": 1,
+                "requires_special": true
             },
             {
                 "x": 1,
@@ -128,7 +157,7 @@
                 "x": 6,
                 "y": 5,
                 "type": "electric_trap",
-                "health": 2
+                "health": 3
             }
         ]
     },
@@ -137,7 +166,7 @@
         "image": "res://assets/sprites/backgrounds/dirt_board_background.jpeg"
     },
     "moves": {
-        "total": 21
+        "total": 24
     },
     "rewards": {
         "powerups": [],

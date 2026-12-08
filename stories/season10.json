@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "There is an authorised entry during the time you were asleep."
+          "text": "I found the original entry at the access desk. The time matches the window we checked. Someone was authorised to enter while you were asleep."
         },
         {
           "speaker": "Amara",
@@ -51,6 +51,8 @@
     "campaign_levels": "046-050",
     "episode": "A continuing rescue mystery; the final clue opens the next episode.",
     "authored_dialogue_revision": 1,
-    "ethan_status": "missing"
+    "ethan_status": "missing",
+    "completes_mission": false,
+    "evidence_summary": "The original access entry bears Amara's name. The record identifies an authorisation, while the identity of the person who used it remains open."
   }
 }

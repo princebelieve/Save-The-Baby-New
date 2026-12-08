@@ -1,0 +1,23 @@
+{
+  "story_id": "guard_route_review",
+  "title": "The Loading Bay",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/factory_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": ["david", "amara"],
+  "scenes": [
+    {
+      "scene_id": "guard_route_review",
+      "dialogues": [
+        {"speaker": "David", "text": "The prints and the guard's report agree. Someone entered through the gap and changed the route toward the loading bay."},
+        {"speaker": "Amara", "text": "Did the guard see Ethan?"},
+        {"speaker": "David", "text": "No. He heard a cart and saw the bay door shut. We still need the control-room footage."},
+        {"speaker": "Amara", "text": "Then find out what the camera recorded before we decide what that route means."}
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "evidence_summary": "The guard's report and the prints place an unknown entrant at the loading bay. The report does not identify the entrant."
+  }
+}

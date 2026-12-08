@@ -11,7 +11,7 @@
                 "Every accepted swap costs a move. Compare your options before choosing.",
                 "Watch the goal and moves. Clear the clues before your turns run out.",
                 "Winning earns coins. Failed missions cost a life; lives return over time.",
-                "Open Amara's case file to revisit any lesson you have seen."
+                "Connect to open Amara's Case File and revisit the lessons you have seen."
             ],
             "journal_pages": [
                 {},
@@ -50,7 +50,7 @@
             "pages": [
                 "Match four in a straight line to create a rocket.",
                 "Swap a rocket with a neighbor to clear its row and column.",
-                "Rocket clears a row and column wherever it is used. From the tray, tap Rocket and choose its target; on the board, swap it with a neighbor.",
+                "Rocket clears a row and column wherever it is used. Connect to use a rocket from the tray, or swap an on-board rocket with a neighbor.",
                 "Tray boosters are limited. Aim where a blast will advance the goal.",
                 "Creating 15 special pieces earns a matching booster supply."
             ],
@@ -86,7 +86,7 @@
                     "illustration": "res://assets/sprites/ui/icons/coins_icon.png"
                 }
             ],
-            "intro": "Match four in a straight line to create a rocket."
+            "intro": "Match four in a line to make a rocket. This board has one ready. Swap it to aim its row and column across the marked route."
         },
         {
             "level": 6,
@@ -193,14 +193,14 @@
             "intro": "Match five in a straight line to create thunder."
         },
         {
-            "level": 9,
+            "level": 7,
             "id": "chain",
             "title": "Chains: plan nearby matches",
             "pages": [
-                "Victor has chained the path. Evidence alone will not finish this case. The dark corner spaces are gaps: pieces cannot be swapped there or fall through them.",
+                "Chains can block the marked path. Dark gaps are outside the board, so pieces cannot be swapped there or fall through them.",
                 "Match on or beside a chain to damage it once per clearing wave. The tile under a chain is locked and cannot be swapped until the chain breaks.",
-                "Durable chains need more than one hit. Blasts can reach them too.",
-                "You must clear every blocker as well as collecting the goal evidence."
+                "Durable chains need more than one hit. A chain marked BLAST only takes damage from a special or booster.",
+                "Check the goal before you spend moves. On a marked route, a blocker off the line may be optional."
             ],
             "journal_pages": [
                 {},
@@ -223,15 +223,15 @@
                     "illustration": "res://assets/sprites/powerups/tiles/key_objective_icon.jpeg"
                 }
             ],
-            "intro": "Match beside the chain to break its layers."
+            "intro": "Match on or beside an ordinary chain to break one layer. A chain marked BLAST needs a special or booster."
         },
         {
             "level": 12,
             "id": "lock",
             "title": "Locks: open a route",
             "pages": [
-                "Clear all four locks. Each needs two hits, and tiles beneath locks cannot be swapped.",
-                "Blasts also damage locks. Position a special near a blocked cell when ordinary matches cannot reach it.",
+                "Clear the cabinet locks. The lock's layers show how many hits it needs, and the tile beneath a lock cannot be swapped.",
+                "A lock marked with a tile type needs that tile cleared beside it. For a seal marked MATCH, make the required match with your own swap.",
                 "The lock counter is the whole objective in this case; there is no separate evidence-collection goal."
             ],
             "journal_pages": [
@@ -254,7 +254,7 @@
                     "illustration": "res://assets/sprites/powerups/tiles/key_objective_icon.jpeg"
                 }
             ],
-            "intro": "Break the locks to free the tiles underneath."
+            "intro": "Clear the cabinet locks on both sides of the board. Match beside a lock to free the tile underneath."
         },
         {
             "level": 16,
@@ -262,8 +262,8 @@
             "title": "Missile hazards: clear the board devices",
             "pages": [
                 "These olive missiles are board obstacles, separate from the red Bomb power-up in your inventory.",
-                "Match beside a missile or hit it with a blast. Each missile needs two hits, and the covered tile cannot be swapped.",
-                "Clear all four missiles within 16 moves. This case has no tile-collection goal."
+                "A missile occupies a board square. A nearby match clears these one-hit devices and lets tiles fall into the space.",
+                "Clear all four devices to enter the office. There is no tile-collection goal in this case."
             ],
             "journal_pages": [
                 {},
@@ -280,7 +280,7 @@
                     "illustration": "res://assets/sprites/obstacles/missile_obstacle_icon.jpeg"
                 }
             ],
-            "intro": "These missiles block the board. Match beside them to clear a layer."
+            "intro": "Match beside each workshop device to clear it. Tiles can fall through its square once it's gone."
         },
         {
             "level": 20,
@@ -288,8 +288,8 @@
             "title": "Electric traps: reach awkward cells",
             "pages": [
                 "Electric traps mark another blocked part of the rescue route.",
-                "A nearby match or a blast damages them. Check how many hits remain.",
-                "Build a special where ordinary matches cannot easily reach."
+                "A trap marked BLAST only takes damage from a special or booster. Nearby matches work on the lower layered traps in this yard.",
+                "Aim the starting rocket at one BLAST trap, then build a special to reach the other."
             ],
             "journal_pages": [
                 {},
@@ -306,7 +306,7 @@
                     "illustration": "res://assets/sprites/powerups/tiles/key_objective_icon.jpeg"
                 }
             ],
-            "intro": "Match beside electric traps to clear the way."
+            "intro": "Two traps are marked BLAST. Try the starting rocket on one and build a special for the other."
         },
         {
             "level": 24,

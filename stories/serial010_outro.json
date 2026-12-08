@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The old permission is revoked. The service gate is secured."
+          "text": "Morris tried the old permission at the service gate. The latch stayed shut. The new one still works."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,12 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Cleared. The pin takes us to Adrian's household, not his."
+          "text": "Morris can clear him. The green pin belongs to Adrian's household staff. We still need to find out who wore it that night."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Then I'll go to Adrian's family. If they won't speak to you, let them refuse me to my face."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_009_resolved",
     "unlocks_fact": "episode_010_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "The house is secured and the innocent worker cleared."
+    "evidence_summary": "The house is secured and the innocent worker cleared.",
+    "completes_mission": true
   }
 }

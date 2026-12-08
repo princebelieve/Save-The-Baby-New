@@ -1,0 +1,23 @@
+{
+  "story_id": "recording_route_review",
+  "title": "The Passage on Tape",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/factory_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": ["david", "amara"],
+  "scenes": [
+    {
+      "scene_id": "recording_route_review",
+      "dialogues": [
+        {"speaker": "Amara", "text": "The recording places Victor beside the internal passage. Was Ethan with him?"},
+        {"speaker": "David", "text": "The camera cuts away before the gate. This drawing shows where the passage leads."},
+        {"speaker": "Amara", "text": "The access desk. We can compare its clock with the night I was asleep."},
+        {"speaker": "David", "text": "Yes. The entry can tell us which permission was used. It cannot tell us who walked through the door."}
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "evidence_summary": "The camera places Victor beside an internal passage. A drawing connects that passage to the access desk, but the recording does not show who entered."
+  }
+}

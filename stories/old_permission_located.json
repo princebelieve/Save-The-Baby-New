@@ -1,0 +1,50 @@
+{
+  "story_id": "old_permission_located",
+  "title": "Two Entries",
+  "background_music": "case_investigation",
+  "default_background": "res://assets/sprites/backgrounds/river_map_section.jpeg",
+  "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+  "characters": [
+    "david",
+    "amara",
+    "victor",
+    "detective_morris"
+  ],
+  "scenes": [
+    {
+      "scene_id": "old_permission_located",
+      "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
+      "dialogues": [
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Morris found the old entry and the current one. He can take the old permission off the list."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "I want him to stand at that gate and try it himself. I need to know it won't open again for Victor."
+        },
+        {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "He will. While he does that, I'll compare the pin with the staff roster."
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "metadata": {
+    "version": 2,
+    "season": 1,
+    "season_title": "The Door That Never Opened",
+    "episode": 10,
+    "episode_id": 10,
+    "campaign_levels": "141-145",
+    "ethan_status": "missing",
+    "season_finale": false,
+    "known_before": "episode_009_resolved",
+    "unlocks_fact": "",
+    "authored_dialogue_revision": 1
+  }
+}

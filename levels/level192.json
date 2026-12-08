@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The complete photograph is recovered.",
+  "description": "Collect 20 clock tiles to find the matching frame number in the photographer's log.",
   "difficulty": "EASY",
   "level_id": 192,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 20 clock tiles to find the matching frame number in the photographer's log.",
     "seed": 2262351,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -41,31 +41,33 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "The Other Side of the Picture 02",
   "objectives": [
     {
-      "amount": 18,
-      "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "CLOCK",
+      "amount": 20
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "lock",
-        "x": 1,
-        "y": 5
+        "type": "tape",
+        "x": 2,
+        "y": 2,
+        "health": 2
       },
       {
-        "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 4,
-        "y": 1
+        "y": 5,
+        "health": 1,
+        "required_tile": "CLOCK"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +100,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the other side of the picture advances.",
+    "win_outcome": "The log dates the frame to before Adrian's death. The print and log share the same number.",
     "briefings": {}
   },
   "tile_pool": {

@@ -108,7 +108,12 @@ func _run() -> void:
 		var episode := (level_id-51)/10+1
 		var step := (level_id-51)%10
 		check(definition.story.before_level == ("serial%03d_intro" % episode if step == 0 else ""), "Episode intro hook %d" % level_id)
-		check(definition.story.after_level == ("serial%03d_outro" % episode if step == 9 else ""), "Episode discovery hook %d" % level_id)
+		var after_hooks: Array = definition.story.after_level if definition.story.after_level is Array else [definition.story.after_level]
+		for hook in after_hooks:
+			if not str(hook).is_empty():
+				check(FileAccess.file_exists("res://stories/%s.json" % str(hook)), "After-level story exists for %d: %s" % [level_id, str(hook)])
+		if step == 9:
+			check(after_hooks.has("serial%03d_outro" % episode), "Episode discovery hook %d" % level_id)
 		var generator := BoardGenerator.new()
 		generator._tile_database = database
 		generator._load_level_tile_pool(definition.tile_pool)

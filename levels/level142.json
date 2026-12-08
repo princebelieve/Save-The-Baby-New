@@ -9,23 +9,14 @@
     "parallax": false
   },
   "board": {
-    "blocked_cells": [
-      [
-        0,
-        6
-      ],
-      [
-        7,
-        6
-      ]
-    ],
-    "columns": 8,
+    "blocked_cells": [],
+    "columns": 7,
     "locked_cells": [],
-    "rows": 7,
+    "rows": 8,
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The team closes the compromised access.",
+  "description": "Collect 19 keys to compare the latch with the old permission list.",
   "difficulty": "EASY",
   "level_id": 142,
   "metadata": {
@@ -40,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 19 keys to compare the latch with the old permission list.",
     "seed": 1866401,
     "season": 1,
     "season_title": "The Door That Never Opened",
@@ -50,31 +41,33 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "The First Promise Kept 02",
   "objectives": [
     {
-      "amount": 18,
-      "target": "PHONE",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "KEY",
+      "amount": 19
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
-        "type": "chain",
-        "x": 1,
-        "y": 1
+        "type": "tape",
+        "x": 2,
+        "y": 3,
+        "health": 2
       },
       {
+        "type": "lock",
+        "x": 4,
+        "y": 5,
         "health": 1,
-        "type": "tape",
-        "x": 5,
-        "y": 4
+        "required_tile": "KEY"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -107,7 +100,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the first promise kept advances.",
+    "win_outcome": "One old permission still fits the gate despite the later change to the house locks.",
     "briefings": {}
   },
   "tile_pool": {

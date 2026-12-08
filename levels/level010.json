@@ -3,13 +3,15 @@
         "return_to_map": true,
         "after_level": "season02",
         "before_level": "",
-        "first_clear": ""
+        "first_clear": "",
+        "achieves_objective": "The bridge crossing is open.",
+        "win_outcome": "Across the bridge, David can go through the saved call with Amara. She knows exactly whose money Victor is demanding."
     },
     "metadata": {
         "chapter_end_level": 15,
         "map_landmark": "wooden_bridge_cutout.png",
         "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
+        "notes": "Take the marked route over the bridge. Aim the starting rocket at the chain on this side. Work through the center cover, then match keys beside the lock and clear the far chain.",
         "author": "Save The Baby",
         "chapter_title": "Village Road",
         "map_background": "level_map_landscape_cutout.png",
@@ -28,23 +30,86 @@
         "locked_cells": [],
         "blocked_cells": [
             [
-                0,
+                3,
                 0
             ],
             [
-                7,
+                3,
+                1
+            ],
+            [
+                3,
+                2
+            ],
+            [
+                3,
+                5
+            ],
+            [
+                3,
+                6
+            ],
+            [
+                4,
                 0
             ],
             [
-                0,
-                7
+                4,
+                1
             ],
             [
-                7,
-                7
+                4,
+                5
+            ],
+            [
+                4,
+                6
             ]
         ],
-        "rows": 8
+        "rows": 7,
+        "route_cells": [
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                3,
+                3
+            ],
+            [
+                4,
+                3
+            ],
+            [
+                5,
+                3
+            ],
+            [
+                5,
+                4
+            ],
+            [
+                6,
+                4
+            ],
+            [
+                6,
+                5
+            ]
+        ],
+        "starting_specials": [
+            {
+                "cell": [
+                    1,
+                    3
+                ],
+                "kind": "rocket"
+            }
+        ]
     },
     "powerups": {
         "enabled": true,
@@ -73,9 +138,10 @@
     "difficulty": "HARD",
     "objectives": [
         {
-            "type": "DESTROY_OBSTACLES",
+            "type": "OPEN_ROUTE",
             "target": "CHAIN",
-            "amount": 2
+            "amount": 0,
+            "instruction": "Open the bridge. Blast the first chain and match keys beside the far lock."
         }
     ],
     "audio": {
@@ -94,13 +160,13 @@
             "thunder"
         ]
     },
-    "description": "Follow David's trail through Village Road and gather the evidence that can lead to Ethan.",
+    "description": "Take the marked route over the bridge. Aim the starting rocket at the chain on this side. Work through the center cover, then match keys beside the lock and clear the far chain.",
     "tutorial": {
-        "enabled": true,
+        "enabled": false,
         "steps": [
             {
                 "mechanic": "damage_obstacle",
-                "message": "This case is won by breaking both chains, not by collecting clues. Each chain needs two hits. Match beside it; a chain-covered tile cannot be swapped. Plan carefully across 15 moves."
+                "message": "A rocket is already on the board above the bridge. Use it to hit the chain, then finish opening the marked lane."
             }
         ]
     },
@@ -108,24 +174,43 @@
         "items": [
             {
                 "x": 2,
-                "y": 5,
+                "y": 3,
                 "type": "chain",
+                "health": 1,
+                "requires_special": true
+            },
+            {
+                "x": 4,
+                "y": 3,
+                "type": "tape",
                 "health": 2
             },
             {
-                "x": 5,
-                "y": 2,
+                "x": 6,
+                "y": 4,
+                "type": "lock",
+                "health": 1,
+                "required_tile": "KEY",
+                "after_clear": [
+                    2,
+                    3
+                ]
+            },
+            {
+                "x": 6,
+                "y": 5,
                 "type": "chain",
                 "health": 2
             }
-        ]
+        ],
+        "required_clears": 0
     },
     "background": {
         "parallax": false,
         "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
     },
     "moves": {
-        "total": 20
+        "total": 21
     },
     "rewards": {
         "powerups": [],

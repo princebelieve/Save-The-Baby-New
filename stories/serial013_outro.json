@@ -23,12 +23,12 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Did he ever mention knowing anyone at Adrian's office?"
+          "text": "The clerk and the daybook both put Victor in Adrian's office. We still don't know who he went there to see."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "No. But someone there remembers him."
+          "text": "Then ask the clerk what he remembers about the people upstairs. Find out whether anyone was expecting Victor."
         }
       ],
       "choices": []
@@ -46,6 +46,7 @@
     "known_before": "episode_012_resolved",
     "unlocks_fact": "episode_013_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Amara recalls his aura boasts while she paid their rent."
+    "evidence_summary": "Amara recalls his aura boasts while she paid their rent.",
+    "completes_mission": true
   }
 }

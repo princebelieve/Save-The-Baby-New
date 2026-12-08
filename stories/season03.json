@@ -18,7 +18,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "The message mentions the cupboard beside the nursery."
+          "text": "The shop camera caught someone on the phone beside the vehicle. Listen. He says to check the cupboard beside the nursery."
         },
         {
           "speaker": "Amara",
@@ -28,7 +28,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "Then its sender knows something about the inside of the house."
+          "text": "Then someone on that call knew the inside of the house. The camera doesn't show enough of his face for me to name him."
         },
         {
           "speaker": "Amara",
@@ -38,13 +38,20 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "It gives us a claim we can test. I won't pretend it gives us a location yet."
+          "text": "The vehicle stopped at the repair shop, and the owner says the technician kept service records. I want to see whether those records connect the vehicle to anyone who could get into the house."
+        },
+        {
+          "speaker": "Amara",
+          "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
+          "text": "Ask when they last worked on it. If they saw Ethan, I need to know how long we've been behind him."
         }
       ],
       "choices": []
     }
   ],
   "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "The shop camera audio records a detail from inside the nursery. The vehicle was at the shop, giving David a reason to check the technician's records.",
     "version": 2,
     "chapter": 3,
     "season": 1,

@@ -16,19 +16,24 @@
       "stage_direction": "Amara and David compare records at the kitchen table. The empty feeding cup remains beside her hand.",
       "dialogues": [
         {
+          "speaker": "David",
+          "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
+          "text": "Here is the visitor list, Amara. Your name is written next to the day you came with Ethan. Someone was keeping track of who entered the house."
+        },
+        {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I thought she would change when she saw Ethan."
+          "text": "She asked me to bring him. If she wanted a record, why did she never tell me she was keeping one?"
         },
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "You don't have to tell me the rest now."
+          "text": "The list tells us who came. We still need to find out who was being told about the visits."
         },
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "I do need to know why someone wrote down the attendant's visitors. Including us."
+          "text": "Leave my name on the copy. I want the attendant to see exactly which visit I am asking about."
         }
       ],
       "choices": []
@@ -46,6 +51,7 @@
     "known_before": "episode_004_resolved",
     "unlocks_fact": "episode_005_resolved",
     "authored_dialogue_revision": 1,
-    "evidence_summary": "Amara reveals Adrian's proposal and his family's refusal."
+    "evidence_summary": "Amara reveals Adrian's proposal and his family's refusal.",
+    "completes_mission": true
   }
 }

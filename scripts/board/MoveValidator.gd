@@ -43,7 +43,7 @@ func _simulate_swap(board, first_position: Vector2i, second_position: Vector2i) 
 	if board.get_tile(first_position) == null or board.get_tile(second_position) == null:
 		return false
 	if int(board.get_tile(first_position).get_tile_type()) == Constants.TileType.VICTOR or int(board.get_tile(second_position).get_tile_type()) == Constants.TileType.VICTOR:
-		return true
+		return not board.uses_victor_sabotage()
 	# Check each possible ordinary type across a wildcard-containing line.
 	for origin in [first_position, second_position]:
 		for direction in [Vector2i.RIGHT, Vector2i.DOWN]:

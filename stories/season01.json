@@ -38,13 +38,15 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "We can establish where he was without blaming him for being nearby."
+          "text": "Then we need to trace his delivery route. If he came through a different entrance, it could explain how someone reached the house with the garden gate still closed."
         }
       ],
       "choices": []
     }
   ],
   "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "The gate shows no sign of forced entry. Amara identifies a delivery worker whose route David can verify.",
     "version": 2,
     "chapter": 1,
     "season": 1,

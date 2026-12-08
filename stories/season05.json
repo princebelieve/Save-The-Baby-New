@@ -18,7 +18,7 @@
         {
           "speaker": "Amara",
           "portrait": "res://assets/sprites/characters/amara_and_ethan_portrait_cutout.png",
-          "text": "Sometimes I think Victor killed Ethan's father too."
+          "text": "You kept the fingerprints and the service-road record together. Seeing them on the table makes me want to ask about something else. Sometimes I think Victor killed Ethan's father too."
         },
         {
           "speaker": "David",
@@ -33,7 +33,7 @@
         {
           "speaker": "David",
           "portrait": "res://assets/sprites/characters/david_portrait_v2.png",
-          "text": "We will not dismiss the question. We also cannot call it answered."
+          "text": "Let's keep what we can verify beside what you remember. These records tell us about the service road. For Ethan's father, we need to find out who saw him last and what they can confirm."
         },
         {
           "speaker": "Amara",
@@ -45,6 +45,8 @@
     }
   ],
   "metadata": {
+    "completes_mission": true,
+    "evidence_summary": "Morris preserves the service-road records and fingerprints. Amara raises a separate question about Ethan's father that the evidence has yet to answer.",
     "version": 2,
     "chapter": 5,
     "season": 1,

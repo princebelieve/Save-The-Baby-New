@@ -10549,6 +10549,8 @@
   "special_move": {
     "coins_per_creation": 0,
     "booster_every": 15,
-    "milestone_booster_amount": 1
+    "milestone_booster_amount": 1,
+    "milestone_stock_limit": 3,
+    "stocked_milestone_coins": 25
   }
 }

@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara explains why she left Victor.",
+  "description": "Collect 20 phone tiles to recover the later version Victor told.",
   "difficulty": "MEDIUM",
   "level_id": 207,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 20 phone tiles to recover the later version Victor told.",
     "seed": 2381136,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -52,43 +52,33 @@
     ]
   },
   "moves": {
-    "total": 30
+    "total": 23
   },
   "name": "The Proposal 07",
   "objectives": [
     {
-      "amount": 24,
-      "target": "FINGERPRINT",
-      "type": "COLLECT_ITEMS"
+      "type": "COLLECT_ITEMS",
+      "target": "PHONE",
+      "amount": 20
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "lock",
-        "x": 4,
-        "y": 5
-      },
-      {
-        "health": 2,
-        "type": "chain",
         "x": 1,
-        "y": 6
-      },
-      {
-        "health": 1,
+        "y": 3,
         "type": "tape",
-        "x": 2,
-        "y": 4
+        "health": 2
       },
       {
-        "health": 1,
+        "x": 6,
+        "y": 4,
         "type": "lock",
-        "x": 3,
-        "y": 4
+        "health": 1,
+        "required_tile": "PHONE"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -121,7 +111,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into the proposal advances.",
+    "win_outcome": "Victor kept telling the story as though Amara had agreed to his proposal.",
     "briefings": {}
   },
   "tile_pool": {

@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "The bequest is distinguished from the throne dispute.",
+  "description": "Collect 20 recorder tiles to recover the clerk's explanation of the filing system.",
   "difficulty": "EASY",
   "level_id": 212,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Collect 20 recorder tiles to recover the clerk's explanation of the filing system.",
     "seed": 2420731,
     "season": 2,
     "season_title": "The Fortune He Claimed",
@@ -41,31 +41,33 @@
     "balance_reinforced_cells": []
   },
   "moves": {
-    "total": 33
+    "total": 23
   },
   "name": "For His Son 02",
   "objectives": [
     {
-      "amount": 18,
+      "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "type": "COLLECT_ITEMS"
+      "amount": 20
     }
   ],
   "obstacles": {
     "items": [
       {
-        "health": 1,
         "type": "tape",
-        "x": 5,
-        "y": 4
+        "x": 1,
+        "y": 3,
+        "health": 2
       },
       {
-        "health": 1,
         "type": "lock",
-        "x": 1,
-        "y": 6
+        "x": 5,
+        "y": 4,
+        "health": 1,
+        "required_tile": "RECORDER"
       }
-    ]
+    ],
+    "required_clears": 0
   },
   "powerups": {
     "available": [
@@ -98,7 +100,7 @@
     "after_level": "",
     "first_clear": "",
     "return_to_map": true,
-    "win_outcome": "The investigation into for his son advances.",
+    "win_outcome": "The clerk points David toward a private provision recorded separately from the succession.",
     "briefings": {}
   },
   "tile_pool": {
