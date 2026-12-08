@@ -16,6 +16,12 @@ var _operation_notice := ""
 var _login_dialog_size := Vector2i(680, 900)
 var _covered_navigation: Array[Control] = []
 const OWNER_PATH := "user://progress_owner.cfg"
+const SOCIAL_QUEUE_PATH := "user://social_queue.cfg"
+const SOCIAL_CHALLENGE_PATH := "user://social_challenge.cfg"
+const SOCIAL_INCOMING_PATH := "user://social_incoming_challenge.cfg"
+var _social_link_timer: Timer
+var _opening_social_link := false
+var _last_opened_social_code := ""
 
 func initialize(current_game: Game) -> void:
 	game = current_game
@@ -27,6 +33,7 @@ func initialize(current_game: Game) -> void:
 	if owner.load(OWNER_PATH) == OK:
 		_owner = str(owner.get_value("profile","owner",""))
 	account.login_completed.connect(_on_login_completed)
+	account.changed.connect(_check_pending_social_link)
 	account.login_starting.connect(_on_login_starting)
 	account.login_browser_opened.connect(_on_login_browser_opened)
 	account.login_start_failed.connect(_on_login_start_failed)
@@ -36,6 +43,12 @@ func initialize(current_game: Game) -> void:
 	purchases.message.connect(_notice)
 	account.background_message.connect(_background_notice)
 	purchases.background_message.connect(_background_notice)
+	_social_link_timer = Timer.new()
+	_social_link_timer.wait_time = 1.0
+	_social_link_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_social_link_timer.timeout.connect(_check_pending_social_link)
+	add_child(_social_link_timer)
+	_social_link_timer.start()
 	if account.signed_in() and _owner == account.user_id:
 		account.resume_sync()
 	elif account.signed_in():
@@ -173,6 +186,7 @@ func show_account() -> void:
 			status.text += "\nAnother device has newer progress. Load the cloud save to resolve the conflict."
 		_button(content,"SIGN OUT",_sign_out)
 		_button(content,"DELETE ONLINE ACCOUNT",_confirm_delete)
+		_button(content,"FRIENDS & WEEKLY RALLY",_show_social,_owner != account.user_id or account.conflict or account.busy)
 	var review_label := Label.new()
 	review_label.text = "PLAY STORE"
 	_style_section_label(review_label)
@@ -250,6 +264,97 @@ func _sign_in() -> void:
 	var owner_mode := "guardian" if account.needs_parent_account() else "adult"
 	account.set_account_owner_mode(owner_mode)
 	account.sign_in("self" if owner_mode == "adult" else "guardian")
+
+func _show_social(initial_challenge_code := "") -> void:
+	if not account.signed_in() or _owner != account.user_id or account.conflict:
+		_notice("Load this Google account's cloud progress before opening Friends & Events.")
+		return
+	if initial_challenge_code.is_empty():
+		var pending := ConfigFile.new()
+		if CampaignProgressStore.read(pending,SOCIAL_INCOMING_PATH) == OK:
+			initial_challenge_code = str(pending.get_value("challenge","code",""))
+	if not initial_challenge_code.is_empty():
+		_last_opened_social_code = initial_challenge_code
+	var hub := preload("res://scripts/online/SocialHub.gd").new()
+	hub.configure(self)
+	hub.initial_challenge_code = initial_challenge_code
+	game.add_child(hub)
+	_opening_social_link = false
+
+func _check_pending_social_link() -> void:
+	if not is_instance_valid(game) or _opening_social_link:
+		return
+	var pending := ConfigFile.new()
+	if CampaignProgressStore.read(pending,SOCIAL_INCOMING_PATH) != OK:
+		if not Engine.has_singleton("SocialBridge"):
+			return
+		var code := str(Engine.get_singleton("SocialBridge").consumeChallengeLink())
+		if code.is_empty():
+			return
+		pending.set_value("challenge","code",code)
+		if CampaignProgressStore.write(pending,SOCIAL_INCOMING_PATH) != OK:
+			_notice("Challenge link received. Keep the invite page open and try again from Friends & Events.")
+			return
+	if not _safe_menu():
+		return
+	if account.signed_in() and _owner == account.user_id and not account.conflict:
+		var code := str(pending.get_value("challenge","code",""))
+		if code == _last_opened_social_code:
+			return
+		_last_opened_social_code = code
+		_opening_social_link = true
+		_show_social(code)
+	elif not account.signed_in():
+		show_account()
+
+func record_social_play_result(level_id: int, won: bool, stars: int, moves_remaining: int) -> void:
+	if preload("res://scripts/debug/DeveloperTools.gd").enabled():
+		return
+	var queue := ConfigFile.new()
+	if CampaignProgressStore.read(queue,SOCIAL_QUEUE_PATH) != OK:
+		queue.clear()
+	if won:
+		var levels: Array = queue.get_value("competition","levels",[])
+		var found := false
+		for entry in levels:
+			if int(entry.get("level_id",0)) == level_id:
+				found = true
+				break
+		if not found:
+			levels.append({"level_id":level_id,"queued_at":TimeHelper.current_unix_time()})
+		queue.set_value("competition","levels",levels)
+	var challenge := ConfigFile.new()
+	if CampaignProgressStore.read(challenge,SOCIAL_CHALLENGE_PATH) == OK and bool(challenge.get_value("challenge","playing",false)) and int(challenge.get_value("challenge","level_id",0)) == level_id and not bool(challenge.get_value("challenge","result_pending",false)):
+		challenge.set_value("challenge","result_pending",true)
+		challenge.set_value("challenge","won",won)
+		challenge.set_value("challenge","stars",stars)
+		challenge.set_value("challenge","moves_remaining",moves_remaining)
+		challenge.set_value("challenge","playing",false)
+		CampaignProgressStore.write(challenge,SOCIAL_CHALLENGE_PATH)
+	CampaignProgressStore.write(queue,SOCIAL_QUEUE_PATH)
+
+func store_social_challenge(code: String, level_id: int, role: String) -> void:
+	var challenge := ConfigFile.new()
+	challenge.set_value("challenge","code",code)
+	challenge.set_value("challenge","level_id",level_id)
+	challenge.set_value("challenge","role",role)
+	challenge.set_value("challenge","playing",false)
+	challenge.set_value("challenge","result_pending",false)
+	CampaignProgressStore.write(challenge,SOCIAL_CHALLENGE_PATH)
+
+func load_social_challenge() -> Dictionary:
+	var challenge := ConfigFile.new()
+	if CampaignProgressStore.read(challenge,SOCIAL_CHALLENGE_PATH) != OK:
+		return {}
+	return {"code":str(challenge.get_value("challenge","code","")),"level_id":int(challenge.get_value("challenge","level_id",0)),"role":str(challenge.get_value("challenge","role","")),"playing":bool(challenge.get_value("challenge","playing",false)),"result_pending":bool(challenge.get_value("challenge","result_pending",false)),"won":bool(challenge.get_value("challenge","won",false)),"stars":int(challenge.get_value("challenge","stars",0)),"moves_remaining":int(challenge.get_value("challenge","moves_remaining",0))}
+
+func set_social_challenge_playing() -> void:
+	var challenge := ConfigFile.new()
+	if CampaignProgressStore.read(challenge,SOCIAL_CHALLENGE_PATH) != OK:
+		return
+	challenge.set_value("challenge","playing",true)
+	challenge.set_value("challenge","result_pending",false)
+	CampaignProgressStore.write(challenge,SOCIAL_CHALLENGE_PATH)
 
 func _on_login_starting() -> void:
 	if not is_instance_valid(_login_dialog): return
@@ -365,10 +470,19 @@ func _archive_current() -> void:
 	CampaignProgressStore.write(game._campaign_progress,"user://profiles/%s.cfg" % name)
 
 func _set_owner(owner: String) -> void:
+	if _owner != owner and not _owner.is_empty():
+		_clear_social_account_state()
+	_last_opened_social_code = ""
 	_owner = owner
 	var saved := ConfigFile.new()
 	saved.set_value("profile","owner",owner)
 	CampaignProgressStore.write(saved,OWNER_PATH)
+
+func _clear_social_account_state() -> void:
+	for path in [SOCIAL_QUEUE_PATH,SOCIAL_CHALLENGE_PATH]:
+		for suffix in ["",".bak",".tmp"]:
+			if FileAccess.file_exists(path+suffix):
+				DirAccess.remove_absolute(path+suffix)
 
 func _on_login_completed(profile: Dictionary) -> void:
 	if is_instance_valid(_login_dialog):

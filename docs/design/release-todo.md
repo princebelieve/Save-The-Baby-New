@@ -32,18 +32,23 @@ Build on the current working changes. Use the November 21 release commit as a co
 
 ## Reasons to connect and share
 
-- [ ] Let players share a link to challenge a friend on a recognizable board. Verify the invite opens the right challenge.
-- [ ] Add friend life requests and gifts with server-side limits and duplicate-claim protection.
-- [ ] Add online competitions with rules, standings, and gold or coin prizes that buy campaign help. Verify scoring and prize claims on the server.
-- [ ] Verify the offline and reconnect experience for saved tools, offers, invites, gifts, and events.
+- [x] Let players share a one-opponent, 14-day link for an unlocked campaign case; route Android app links to the matching case and allow manual code entry.
+- [x] Add accepted friend requests, one life request per friend per UTC day, and server-transactional life gifts that remain pending while the recipient has 5 lives.
+- [x] Add a Monday-to-Monday UTC Rescue Rally: up to three distinct case entries a day, stars from a saved clear during the event, server-sorted standings, and one-time virtual coin prizes of 500/250/100.
+- [x] Queue rally entries and challenge results locally and retry after the cloud save reconnects; keep unclaimed gifts and rally rewards on the server.
+- [ ] Play the Android share sheet, web invite, app link, same-case challenge, friend requests and life gifting on physical devices.
+- [ ] Test event rollover, concurrent entry caps, two-device life claims, and prize claims against the live MongoDB service.
+- [ ] Add deterministic board replay validation before increasing rally prizes or marketing standings as cheat-proof; the current API checks cloud-save timestamps and stars but cannot replay a modified client.
 
 ## Release verification
 
-- [x] Run all 24 Godot suites with failure detection; validate campaign/story progression, difficulty, purchases, ads, UI, and API behavior.
-- [x] Run the server test suite (24/24) and source JSON validation.
+- [x] Run all 24 Godot suites with failure detection after the social UI and Android link changes.
+- [x] Run the server test suite (28/28) and source JSON validation after the social endpoints.
+- [x] Build version 13 signed APK and AAB with the existing Play upload key; verify both signatures, app manifest, native alignment, all 1,298 source JSON files, and matching Godot PCK payloads.
+- [x] Extract the release R8 mapping and verify its JNI/plugin keep rules, four native symbol libraries, and all 1,050 campaign levels.
 - [x] Verify GitHub `main` and the live Render `/health` endpoint (`200`, `{"ok":true}`) through the approved network path.
 - [ ] Verify the authenticated `/v1/catalog` with a Play tester account; it cannot be checked without a signed-in game account.
 - [ ] Restore Render account diagnostics through a supported MCP client; the current ChatGPT callback is rejected as unregistered before Render account authorization.
 - [ ] Play the chapter on Android with and without a connection; verify ads, purchases, and one online-gated loss recovery.
 - [ ] Verify that existing player progress, inventory, and purchases survive an upgrade.
-- [x] Review the exact files, verify `main`, and push the tested development checkpoint (`62d43b4`).
+- [x] Review and push the previous tested development checkpoint (`db1bea3`); review, test, and push the current social update only after local validation.

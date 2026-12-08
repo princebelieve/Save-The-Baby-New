@@ -9,6 +9,34 @@ import zipfile
 from pathlib import Path
 
 
+def read_sparse_pck(data: bytes):
+    magic, version = struct.unpack_from("<II", data, 0)
+    assert magic == 0x43504447, "Invalid Godot PCK magic"
+    assert version == 3, f"Unsupported Godot sparse PCK version: {version}"
+    engine = struct.unpack_from("<III", data, 8)
+    pack_flags = struct.unpack_from("<I", data, 20)[0]
+    directory_offset = struct.unpack_from("<Q", data, 32)[0]
+    assert directory_offset + 4 <= len(data), "Invalid Godot PCK directory offset"
+    count = struct.unpack_from("<I", data, directory_offset)[0]
+    position = directory_offset + 4
+    entries = {}
+    for _ in range(count):
+        path_length = struct.unpack_from("<I", data, position)[0]
+        position += 4
+        path = data[position:position + path_length].decode("utf-8").rstrip("\0")
+        position += path_length
+        _, size = struct.unpack_from("<QQ", data, position)
+        position += 16
+        digest = data[position:position + 16]
+        position += 16
+        flags = struct.unpack_from("<I", data, position)[0]
+        position += 4
+        assert path and path not in entries, f"Invalid or duplicate Godot PCK path: {path}"
+        entries[path] = (size, digest, flags)
+    assert position <= len(data), "Godot PCK directory exceeds the pack"
+    return engine, pack_flags, entries
+
+
 def check(bundle: Path, apk: Path, root: Path, aapt2: Path | None = None):
     report = {"artifacts": {}, "native_alignment": [], "json_files_verified": 0}
     with zipfile.ZipFile(bundle) as aab, zipfile.ZipFile(apk) as application:
@@ -44,10 +72,39 @@ def check(bundle: Path, apk: Path, root: Path, aapt2: Path | None = None):
         apk_assets = {name for name in application.namelist() if name.startswith("assets/")}
         # AGP packages APK runtime profiles separately from bundle metadata.
         apk_assets -= {"assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm"}
-        assert set(aab_assets) == apk_assets, "APK/AAB asset lists differ"
-        for name, bundle_name in aab_assets.items():
+        apk_only_assets = apk_assets - set(aab_assets)
+        assert not apk_only_assets, "APK contains assets missing from the AAB"
+        matching_assets = apk_assets & set(aab_assets)
+        for name in matching_assets:
+            bundle_name = aab_assets[name]
+            # The sparse pack directory changes with format-specific resources.
+            # Its logical entries and external payloads are compared below.
+            if name == "assets/assets.sparsepck":
+                continue
             assert aab.getinfo(bundle_name).CRC == application.getinfo(name).CRC, f"APK/AAB asset mismatch: {name}"
-        report["matching_asset_count"] = len(aab_assets)
+        pck_asset = "assets/assets.sparsepck"
+        assert pck_asset in aab_assets and pck_asset in apk_assets, "Sparse PCK missing from an Android artifact"
+        aab_pck = read_sparse_pck(aab.read(aab_assets[pck_asset]))
+        apk_pck = read_sparse_pck(application.read(pck_asset))
+        assert aab_pck[:2] == apk_pck[:2], "APK/AAB Godot sparse PCK headers differ"
+        aab_entries, apk_entries = aab_pck[2], apk_pck[2]
+        assert not (set(apk_entries) - set(aab_entries)), "APK PCK entries are missing from the AAB"
+        for path, entry in apk_entries.items():
+            assert aab_entries[path] == entry, f"APK/AAB Godot PCK entry mismatch: {path}"
+        for path, (size, digest, _) in aab_entries.items():
+            assert path in bundle_assets, f"AAB PCK payload is missing: {path}"
+            bundle_payload = aab.read(bundle_assets[path])
+            assert len(bundle_payload) == size and hashlib.md5(bundle_payload).digest() == digest, f"AAB PCK payload failed integrity check: {path}"
+            if path in apk_entries:
+                apk_path = "assets/" + path
+                assert apk_path in apk_assets, f"APK PCK payload is missing: {path}"
+                apk_payload = application.read(apk_path)
+                assert apk_payload == bundle_payload, f"APK/AAB PCK payload differs: {path}"
+        report["matching_asset_count"] = len(matching_assets) - 1
+        report["bundle_only_asset_count"] = len(set(aab_assets) - apk_assets)
+        report["matching_sparse_pck_entries"] = len(apk_entries)
+        report["bundle_only_sparse_pck_entries"] = len(set(aab_entries) - set(apk_entries))
+        report["bundle_sparse_pck_payloads_verified"] = len(aab_entries)
     if aapt2:
         badging = subprocess.run([str(aapt2), "dump", "badging", str(apk)], check=True, capture_output=True, text=True).stdout
         version = int(re.search(r"version/code=(\d+)", (root / "export_presets.cfg").read_text()).group(1))

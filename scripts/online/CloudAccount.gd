@@ -276,6 +276,7 @@ func _upload_pending() -> void:
 func upload(snapshot: Dictionary, user_initiated := true) -> Dictionary:
 	if busy or conflict:
 		return {"error":"Resolve the cloud save conflict before uploading.","status":409}
+	var pending_at_start := _pending_save.duplicate(true)
 	busy = true
 	var response := await api("/v1/save",HTTPClient.METHOD_PUT,{"revision":revision,"save":snapshot})
 	busy = false
@@ -290,6 +291,9 @@ func upload(snapshot: Dictionary, user_initiated := true) -> Dictionary:
 	else:
 		accept_profile(response)
 		_ready_to_sync = true
+		if _pending_save == pending_at_start:
+			_pending_save = {}
+			_sync_timer.stop()
 	return response
 
 func download() -> Dictionary:

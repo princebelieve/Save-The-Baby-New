@@ -3775,6 +3775,8 @@ func _show_level_result(won: bool) -> void:
 	var first_clear := false
 	if won:
 		first_clear = _record_level_completion()
+	if is_instance_valid(_account_panel):
+		_account_panel.record_social_play_result(_current_level_id, won, _result_stars_earned if won else 0, _moves_remaining)
 	_result_layer = CanvasLayer.new()
 	_wire_screen_audio(_result_layer)
 	_result_layer.name = "LevelResult"
@@ -4296,6 +4298,14 @@ func _record_level_completion() -> bool:
 	var stars_earned := _result_stars_earned
 	var old_stars := int(_completed_levels.get(str(_current_level_id), 0))
 	_completed_levels[str(_current_level_id)] = maxi(stars_earned, old_stars)
+	var completion_times: Variant = _campaign_progress.get_value("campaign", "level_completion_times", {})
+	var completion_records: Dictionary = completion_times if completion_times is Dictionary else {}
+	completion_records[str(_current_level_id)] = TimeHelper.current_unix_time()
+	_campaign_progress.set_value("campaign", "level_completion_times", completion_records)
+	var event_stars_value: Variant = _campaign_progress.get_value("campaign", "level_completion_stars", {})
+	var event_stars: Dictionary = event_stars_value if event_stars_value is Dictionary else {}
+	event_stars[str(_current_level_id)] = stars_earned
+	_campaign_progress.set_value("campaign", "level_completion_stars", event_stars)
 	var star_delta := maxi(0, stars_earned - old_stars)
 	_highest_unlocked_level = mini(int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50)), maxi(_highest_unlocked_level, _current_level_id + 1))
 	if not preload("res://scripts/debug/DeveloperTools.gd").enabled():

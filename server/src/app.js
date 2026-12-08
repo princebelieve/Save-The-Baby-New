@@ -1,6 +1,7 @@
 import express from 'express';
 import {fileURLToPath} from 'node:url';
 import {hash,random,HttpError,requireThat,PACKS,SUPPLIES,validateSave,verifyPurchase,addSupply,profile} from './domain.js';
+import {mountSocialRoutes} from './social.js';
 
 const accountPageStyles = `<style>
   :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #342719; background: #e8dfca; }
@@ -222,7 +223,13 @@ export function createApp({db, client, oauth, play, baseUrl, clientId, commerceE
  app.get('/v1/me',auth,(req,res)=>res.json(profile(req.user)));
  app.post('/v1/logout',auth,async(req,res)=>{await sessions.deleteOne({_id:req.sessionHash});res.json({ok:true});});
  app.delete('/v1/account',auth,async(req,res)=>{
-  await transaction(async session=>{await users.deleteOne({_id:req.user._id},{session}); await sessions.deleteMany({userId:req.user._id},{session});});
+  await transaction(async session=>{
+   await users.deleteOne({_id:req.user._id},{session});
+   await sessions.deleteMany({userId:req.user._id},{session});
+   for(const [collection,fields] of [['friends',['ownerId','friendId']],['lifeRequests',['requesterId','recipientId']],['lifeGifts',['senderId','recipientId']],['challenges',['creatorId','opponentId']],['competitionEntries',['userId']],['competitionEntryCounters',['userId']],['competitionPrizes',['userId']]]) {
+    for(const field of fields) await db.collection(collection).deleteMany({[field]:req.user._id},{session});
+   }
+  });
   // Token hashes and accounting records remain to prevent refunded/replayed purchases from being credited again.
   res.json({ok:true});
  });
@@ -277,6 +284,8 @@ export function createApp({db, client, oauth, play, baseUrl, clientId, commerceE
   });
   res.json(profile(await users.findOne({_id:req.user._id})));
  });
+ app.use('/v1/social',auth);
+ mountSocialRoutes(app,{db,client,users,transaction,baseUrl});
  app.use(async(error,req,res,_next)=>{
   const status=error.status||500;
   if(status>=500) console.error('Request failed:',error.name);

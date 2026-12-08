@@ -61,8 +61,10 @@ class AuthReturnExportPlugin extends EditorExportPlugin:
 		var error := DirAccess.make_dir_recursive_absolute(target)
 		if error == OK:
 			error = DirAccess.copy_absolute("res://addons/auth_return/android/AuthReturnActivity.java", target.path_join("AuthReturnActivity.java"))
+		if error == OK:
+			error = DirAccess.copy_absolute("res://addons/auth_return/android/SocialBridgePlugin.java", target.path_join("SocialBridgePlugin.java"))
 		if error != OK:
-			push_error("Account return: cannot install browser return handler.")
+			push_error("Account return: cannot install Android link and sharing handlers.")
 
 	func _get_android_manifest_application_element_contents(_platform: EditorExportPlatform, _debug: bool) -> String:
 		if str(get_option("package/unique_name")) == "com.savethebaby.developer":
@@ -77,5 +79,12 @@ class AuthReturnExportPlugin extends EditorExportPlugin:
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="savethebaby" android:host="auth" android:path="/complete" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="savethebaby" android:host="challenge" />
+            </intent-filter>
         </activity>
+        <meta-data android:name="org.godotengine.plugin.v2.SocialBridge" android:value="com.savethebaby.auth.SocialBridgePlugin" />
 '''
