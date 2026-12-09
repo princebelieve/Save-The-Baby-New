@@ -114,7 +114,7 @@ func _ready() -> void:
 		await click_named(game._briefing_layer, "PlayButton")
 	game._finish_tutorial()
 	game._current_level_points = 1200
-	var leftover_special := game._board.get_tile(Vector2i.ZERO) as Tile
+	var leftover_special: Tile = game._board.get_tile(Vector2i.ZERO)
 	if leftover_special != null:
 		leftover_special.set_powerup(Constants.PowerupType.ROCKET)
 	await game._show_level_result(true)

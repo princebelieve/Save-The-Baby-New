@@ -15,7 +15,7 @@ func _run() -> void:
 	var provider := PolicyProvider.new()
 	root.add_child(provider)
 	provider._show_age_screen()
-	var dialog := provider._age_dialog
+	var dialog: AcceptDialog = provider._age_dialog
 	var choices: OptionButton
 	for child in dialog.get_children():
 		if child is OptionButton:

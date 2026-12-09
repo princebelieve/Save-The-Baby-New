@@ -38,7 +38,9 @@
     "episode_id": 1,
     "balance_revision": 1,
     "balance_base_moves": 36,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "objective_balance_revision": 3,
+    "objective_balance_base_amount": 18
   },
   "moves": {
     "total": 29
@@ -46,7 +48,7 @@
   "name": "The Borrowed Credential 06",
   "objectives": [
     {
-      "amount": 18,
+      "amount": 24,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }

@@ -38,7 +38,9 @@
     "episode_id": 34,
     "balance_revision": 1,
     "balance_base_moves": 34,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "objective_balance_revision": 3,
+    "objective_balance_base_amount": 18
   },
   "moves": {
     "total": 33
@@ -46,7 +48,7 @@
   "name": "The Door She Wasn't Offered 01",
   "objectives": [
     {
-      "amount": 18,
+      "amount": 54,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }

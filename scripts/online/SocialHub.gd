@@ -257,10 +257,10 @@ func _build_competition() -> void:
 	var current: Dictionary = competition.get("current",{})
 	var starts := Time.get_datetime_string_from_unix_time(int(current.get("startsAt",0)),true)
 	var ends := Time.get_datetime_string_from_unix_time(int(current.get("endsAt",0)),true)
-	MobileGameUI.label(_body,"New cases cleared Monday–Sunday UTC count. Up to 3 entries each day; each case counts once and earns its saved stars.",24)
+	MobileGameUI.label(_body,"Clear cases Monday–Sunday UTC to enter. Each case counts once and adds its saved high score to your rally points. Up to 3 entries each day.",24)
 	MobileGameUI.label(_body,"This week: %d points · rank %s\n%s to %s UTC" % [int(current.get("points",0)),str(current.get("rank",0)) if int(current.get("rank",0))>0 else "—",starts,ends],25,MobileGameUI.PURPLE)
 	for entry in current.get("entries",[]):
-		MobileGameUI.label(_body,"%02d  %s   %d stars" % [int(entry.rank),str(entry.player),int(entry.points)],23)
+		MobileGameUI.label(_body,"%02d  %s   %d points" % [int(entry.rank),str(entry.player),int(entry.points)],23)
 	var past_events: Array = competition.get("pastEvents",[])
 	if past_events.is_empty():
 		MobileGameUI.label(_body,"No rally entries are saved for you yet. The top three can claim virtual coins after each event closes.",23)

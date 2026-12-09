@@ -332,8 +332,10 @@ export function mountSocialRoutes(app,{db,client,users,transaction,baseUrl}) {
   const user=await users.findOne({_id:req.user._id});
   const campaign=user?.save?.campaign||{};
   const stars=Number(campaign.level_completion_stars?.[String(levelId)]||0);
+  const points=Number(campaign.level_points?.[String(levelId)]||0);
   const completedAt=Number(campaign.level_completion_times?.[String(levelId)]||0);
   requireThat(stars>=1&&stars<=3&&Number.isSafeInteger(stars),409,'Clear this case in the current game and save your progress before entering the rally.');
+  requireThat(Number.isSafeInteger(points)&&points>0&&points<=1000000000,409,'Save a valid score for this case before entering the rally.');
   requireThat(completedAt*1000>=current.start&&completedAt*1000<current.end,409,'This rally counts cases cleared since Monday UTC. Replay and clear this case this week to enter it.');
   const friendCode=await ensureFriendCode(users,user);
   const id=hash(`${current.id}:${user._id}:${levelId}`);
@@ -345,11 +347,13 @@ export function mountSocialRoutes(app,{db,client,users,transaction,baseUrl}) {
     const existingEntry=await entries.findOne({_id:id},{session});
     if(existingEntry) {
      entry=existingEntry;
-     if(stars>existingEntry.stars) {
+     const bestStars=Math.max(stars,Number(existingEntry.stars)||0);
+     const bestPoints=Math.max(points,Number(existingEntry.points)||0);
+     if(bestStars!==existingEntry.stars||bestPoints!==existingEntry.points) {
       const firstScoreAt=Date.now();
-      const improved=await entries.updateOne({_id:id,stars:existingEntry.stars},{$set:{stars,points:stars,firstScoreAt}},{session});
+      const improved=await entries.updateOne({_id:id,points:existingEntry.points},{$set:{stars:bestStars,points:bestPoints,firstScoreAt}},{session});
       requireThat(improved.matchedCount===1,409,'Rally score changed. Please retry.');
-      entry={...existingEntry,stars,points:stars,firstScoreAt};
+      entry={...existingEntry,stars:bestStars,points:bestPoints,firstScoreAt};
      }
      return;
     }
@@ -362,9 +366,8 @@ export function mountSocialRoutes(app,{db,client,users,transaction,baseUrl}) {
      await entryCounters.insertOne({_id:counterId,eventId:current.id,userId:user._id,day:today,count:1,expires:new Date(current.end+30*DAY_MS)},{session});
     }
     const existing=await rows(entries,{eventId:current.id,userId:user._id},{session});
-    const points=existing.reduce((sum,row)=>sum+row.points,0)+stars;
-    requireThat(existing.length<21&&points<=63,429,'Your entries for this weekly rally are complete.');
-    entry={_id:id,eventId:current.id,userId:user._id,friendCode,levelId,stars,points:stars,day:today,firstScoreAt:Date.now(),expires:new Date(current.end+90*DAY_MS)};
+    requireThat(existing.length<21,429,'Your entries for this weekly rally are complete.');
+    entry={_id:id,eventId:current.id,userId:user._id,friendCode,levelId,stars,points,day:today,firstScoreAt:Date.now(),expires:new Date(current.end+90*DAY_MS)};
     await entries.insertOne(entry,{session});
    });
   } catch(error) {
