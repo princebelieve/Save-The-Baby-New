@@ -8,7 +8,7 @@ No replacement screenshots or video were generated in this review.
 
 ## Copy and naming correction
 
-The reviewed Candy Crush Saga, Royal Match and Homescapes listings use broad language about thousands of levels. That does not establish a reason to advertise this game's exact current count. Removed the exact count from the local listing draft. The earlier suggested Save The Baby: Match 3 Rescue rename is withdrawn. Its exact naming collision has not been independently verified, and no candidate should be advertised as unique based on an ordinary search alone.
+At this review date, the production listing was version 8 and the local source had 1,050 level files while the live listing described 50. The exact count was removed because the production artifact had not been shown to include the expanded campaign. The repository still does not establish whether a later production release now includes those levels; see `docs/Store_Metadata_Audit_2026-12-10.md`. The earlier suggested Save The Baby: Match 3 Rescue rename was withdrawn because its exact naming collision had not been independently verified. The new Match 3 Game title is a descriptive candidate, not a uniqueness or ranking claim.
 
 ## Video
 

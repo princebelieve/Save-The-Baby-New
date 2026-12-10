@@ -116,7 +116,7 @@
             "ethan"
         ]
     },
-    "description": "Disarm three traps to reach the access desk. The far-side trap only opens to a tray booster; save one for it. Online connection required to use tray boosters.",
+    "description": "Disarm three traps to reach the access desk. The far-side trap only opens to a tray booster; save one for it.",
     "tutorial": {
         "enabled": false,
         "steps": []

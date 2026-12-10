@@ -1,6 +1,6 @@
 # Save the Baby: Puzzle, Progression, and Economy Rules
 
-This is the product and implementation contract for campaign and future endless play. David is the player solving Victor's increasingly demanding puzzles. Amara is the in-world source of useful supplies and earned rewards. Victor designs the pressure and obstacles. Ethan is the rescue stake and a rare special tile.
+This is the product and implementation contract for the continuing, open-ended campaign. Save The Baby has no fixed final level: new authored cases extend the same campaign through content updates. The current source has 1,050 consecutive level files, and `configs/game.json` uses `max_levels: 0` so new cases do not need a higher cap. The game discovers the contiguous level files included in the installed build; it does not generate an infinite supply of files at runtime. David is the player solving Victor's increasingly demanding puzzles. Amara is the in-world source of useful supplies and earned rewards. Victor designs the pressure and obstacles. Ethan is the rescue stake and a rare special tile.
 
 The goal is a puzzle game where each move has a consequence. A board must not quietly complete itself after a few refills, and a player must always understand the goal, the remaining moves, and why a win or loss occurred.
 
@@ -34,13 +34,15 @@ Across multiple bands, rotate which cases are easy, hard, extremely easy, and ex
 
 Every case must be winnable from at least one legal move sequence within its move budget. The board generator must ensure a legal opening, avoid dead boards, and reject a generated objective that cannot be completed from the placed obstacles and tile pool. Difficulty comes from meaningful choices, blockers, limited moves, and objective combinations—not from a goal that is impossible or random refill luck alone.
 
-## Endless generation contract
+## Current expandable campaign
 
 The campaign contains 1,050 numbered JSON files in levels/: level001.json through level1050.json. The original 50 files remain intact. Cases 051 through 1050 were composed offline and written as complete, editable files using the existing Levels API schema. LevelManager and the map read these files directly; missing files are not generated at runtime, and saved generation snapshots do not override them. Reward entries for the additional cases live in configs/rewards.json. The map displays 50 cases per page.
 
-The optional content-building tool is tools/materialize_campaign.tscn, backed by tools/CampaignLevelBuilder.gd and configs/endless_progression.json. It skips existing files to preserve manual edits and is never called by gameplay. To add or tune a shipped case, edit its numbered JSON file and reward entry using the existing project system.
+The optional content-building tool is tools/materialize_campaign.tscn, backed by tools/CampaignLevelBuilder.gd and configs/endless_progression.json. It skips existing files to preserve manual edits and is never called by gameplay. To add or tune a shipped case, edit its next numbered JSON file and reward entry using the existing project system. This expands the live campaign without setting a terminal level.
 
-The following is a future endless-play proposal, separate from the current file-backed campaign:
+## Optional future procedural generation
+
+Procedural generation is a separate future option. It is not needed for the current open-ended, authored campaign, and it must not replace the continued release of new campaign cases.
 
 1. Add configs/endless_progression.json for chapter length, difficulty cadence, objective pools, board templates, allowed modifiers, reward bands, and caps.
 2. Add an EndlessLevelGenerator that accepts a level number and stable seed and returns the same full Level JSON schema used by authored files.
@@ -48,7 +50,7 @@ The following is a future endless-play proposal, separate from the current file-
 4. Validate the generated data against the Level API schema, then validate that its board has legal moves and a feasible objective before passing it to BoardManager.
 5. Make the map generate virtual chapter sections on demand, using the same chapter metadata and props as authored chapters. Keep the current and next sections loaded; do not create an unbounded number of controls.
 6. Store the seed, generated definition version, completion, and reward claim in save data. Retrying a case must recreate the same board. Updating generation rules must not change an already-started case.
-7. Keep story chapters finite and authored. Endless cases continue the search as optional play; they must not falsely claim that the main story has ended or been completed.
+7. Keep story chapters authored and continuous with the campaign. Any generated cases must support the ongoing search and must not falsely claim that the story has ended or been completed.
 
 The generator owns composition only. LevelManager loads and validates definitions, BoardManager creates boards, Board resolves matches and blockers, RewardManager grants configured rewards, and EconomyManager owns persistent resources. Constants.gd contains structural enums and paths only.
 
@@ -68,7 +70,7 @@ Current reward hooks:
 
 These values are tuning data, not permanent promises. Adjust them by testing progression pace and expected player spend. Reward amounts should make ordinary play useful while leaving a real choice about when to spend. No level may require a paid item: every case needs a fair free solution, and retrying must remain possible through earned lives or regeneration.
 
-Real-money purchases and rewarded ads are not connected in the current project. When added, implement them behind platform billing and ad-service adapters. An ad reward must be opt-in, granted only after the provider confirms completion, and unavailable offers must be hidden. Never display a purchase or ad as successful before the platform confirms it. Keep prices, reward amounts, offer frequency, and availability in configuration; do not put store logic in Board or tile code.
+Google Play billing and rewarded ads are integrated through their platform adapters. Purchases and ads are optional, online services; campaign play, earned coins, and locally owned supplies remain available offline. Keep an ad reward opt-in and grant it only after the provider confirms completion. Hide unavailable offers and never display a purchase or ad as successful before platform confirmation. Keep prices, reward amounts, offer frequency, and availability in configuration; do not put store logic in Board or tile code.
 
 ## Board and map variety
 
@@ -100,8 +102,8 @@ Each authored case should have a short design note naming the rule it teaches or
 The current runtime still has these known extension points:
 
 - _get_primary_objective() and the gameplay HUD primarily model one evidence objective; the added blocker requirement is a secondary counter. Full objectives[] support needs a generalized objective tracker rather than more conditionals in Game.gd.
-- The campaign is file-backed through level 1050, with paged map sections and seeded board generation. Automated checks cover every added JSON file and runtime board opening; full solution search and difficulty calibration remain open. Runtime endless generation is not enabled.
-- Store purchases and ads are not integrated with real platform services.
+- The campaign is file-backed and open-ended, with 1,050 contiguous authored levels currently in source, paged map sections and seeded board generation. `max_levels: 0` means there is no configured final level; runtime discovers available numbered files and stops at the current content frontier. Automated checks cover added JSON files and runtime board opening; full solution search and difficulty calibration remain open. Procedural endless generation is not enabled.
+- Platform billing and ads are implemented; production availability still depends on Play billing setup, consent, network access, ad inventory, and service configuration.
 - Difficulty definitions and progression cadence need a playable tuning pass across device sizes.
 
 Implement those gaps through the named APIs. Do not solve them by embedding level numbers, prices, reward amounts, or asset filename guesses in gameplay code.

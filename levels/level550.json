@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "A later movement lacks either man\u0027s valid authority. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
+  "description": "A later movement lacks either man\u0027s valid authority. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 550,
   "metadata": {

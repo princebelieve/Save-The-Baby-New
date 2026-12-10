@@ -1,6 +1,6 @@
 # Google login, cloud saves and coin purchases: setup handoff
 
-The implementation uses Google OAuth/OpenID Connect, a Node/Express API on Render, MongoDB Atlas, and Google Play Billing. It does not use Firebase or Gmail API. Nothing has been deployed to your accounts.
+The implementation uses Google OAuth/OpenID Connect, a Node/Express API on Render, MongoDB Atlas, and Google Play Billing. It does not use Firebase or Gmail API. `configs/online.json` points to the deployed Render API. This setup handoff records configuration and operational steps; it is not a live health check or proof of the current Play rollout.
 
 ## What is implemented
 
@@ -12,9 +12,11 @@ The implementation uses Google OAuth/OpenID Connect, a Node/Express API on Rende
 - Payment tokens are checked with Google for completed payment and the signed-in account identifier. A MongoDB transaction records the token and credits the wallet once. Consumption happens on the server after the credit is durable. Pending, canceled, consumed-without-record and wrong-account payments are rejected. Retries recover outstanding purchases; refunds are periodically reconciled while the service runs. Refunded credit can make a wallet negative, preventing additional spending until resolved.
 - Supply debits and inventory grants update the cloud save in a transaction, with a revision check and idempotency key. An ambiguous network failure pauses uploads until the player downloads cloud progress.
 - The official Godot Google Play Billing 3.3.0 plugin is included (its declared Billing dependency is 9.1.0). Android Gradle exports are configured. Server source and credentials are excluded from game exports.
-- `configs/online.json` deliberately has an empty API URL. Online features cannot operate until the deployment below is configured. Native checkout is also disabled until the backend reports purchase verification credentials are configured.
+- `configs/online.json` currently points to the deployed Render API. Online sign-in, cloud saves, social features and purchase verification depend on service health and configuration. Google Play Billing handles real-money coin packs; the earned-coin shop remains available offline.
 
-## Your part: account setup
+## Account setup reference
+
+The account and service setup below documents the existing integration and steps for reconfiguration or a new environment. Do not read it as a claim that the current project is unconfigured; the app already points to the deployed Render API.
 
 ### 1. Google Cloud: identity
 
@@ -133,7 +135,7 @@ Keep passwords, client secrets, database connection strings and service-account 
 
 ## Before public release
 
-Publish the updated privacy/terms pages, update Play's account/Data safety/ads/IAP declarations as applicable, and provide the account-deletion link `https://YOUR-SERVICE.onrender.com/account-deletion`. The in-game screen includes the Player ID for support requests. Google authentication and checkout are not live until the external configuration and licensing tests pass.
+For a new or changed production environment, confirm the published privacy/terms pages, Play account/Data safety/ads/IAP declarations, and account-deletion URL match that deployment before rollout. The in-game screen includes the Player ID for support requests. Google authentication and checkout are implemented in the current project; verify service health, Play licensing and live purchase behavior against the target environment before relying on them.
 
 Check login/guest migration, a second device download, offline progress, simultaneous-device conflicts, successful and pending purchases, purchase retry after process termination, refunds, sign-out, and account deletion on a real configured environment. Confirm transaction behavior against your Atlas deployment. Automated API tests use a deterministic in-memory store and do not verify the live MongoDB driver, Google OAuth, Google payment API, or account permissions.
 

@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Secure the original provision. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
+  "description": "Secure the original provision. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 250,
   "metadata": {

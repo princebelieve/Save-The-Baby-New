@@ -88,7 +88,7 @@
       }
     ]
   },
-  "description": "Collect 22 fingerprints and open the order strip. Use the starting Rocket on ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Make a direct fingerprint match at the last seal. Online connection required to use tray boosters.",
+  "description": "Collect 22 fingerprints and open the order strip. Use the starting Rocket on ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Make a direct fingerprint match at the last seal.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 200,
   "metadata": {
@@ -103,7 +103,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect 22 fingerprints and open the order strip. Use the starting Rocket on ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Make a direct fingerprint match at the last seal. Online connection required to use tray boosters.",
+    "notes": "Collect 22 fingerprints and open the order strip. Use the starting Rocket on ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Make a direct fingerprint match at the last seal.",
     "seed": 2325703,
     "recommended_booster": "thunder",
     "scout_supply": false,

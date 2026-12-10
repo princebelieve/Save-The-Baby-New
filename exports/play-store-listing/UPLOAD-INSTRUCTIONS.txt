@@ -1,10 +1,10 @@
 SAVE THE BABY - GOOGLE PLAY MAIN STORE LISTING
 
-1. App name: Save The Baby
+1. App name: Save The Baby: Match 3 Game (27 characters; verify this is the approved title before publishing).
 2. Copy short/full descriptions from listing-en.txt.
 3. App icon: app-icon-512.png (512 x 512 PNG, under 1 MB).
 4. Feature graphic: feature-graphic-1024x500.png (1024 x 500 PNG, under 15 MB).
-5. Video: leave blank until an actual gameplay trailer is available.
+5. Video: leave blank until the approved gameplay trailer is uploaded to YouTube; then add its YouTube URL. A local video file alone is not a store video link.
 6. Phone screenshots: upload all four PNGs from phone/ in this order: 08, 16, 31, 48.
 7. 7-inch tablet screenshots: corresponding four PNGs from tablet-7-inch/.
 8. 10-inch tablet screenshots: corresponding four PNGs from tablet-10-inch/.

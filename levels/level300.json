@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "David verifies the call without exposing medical records. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it. Online connection required to use tray boosters.",
+  "description": "David verifies the call without exposing medical records. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 300,
   "metadata": {

@@ -4,6 +4,8 @@
 
 The campaign already has briefings, board counters, difficulty labels and story scenes. The changes below concern what the board counts, what its objects do, and when the game records a story outcome.
 
+Levels 1–50 are the opening of the same 1,050-level source campaign, not a separate game or a frozen tutorial pack. Review difficulty, clarity and mechanics across the whole progression; improve opening levels when they need it and preserve their role as the first lessons for new players.
+
 Across the 1,050 level files, 945 start with a collection objective, 52 with obstacle destruction and 53 with opening a route. The boards include 18 7×7, 287 7×8, 333 8×7 and 412 8×8 grids. They contain 4,054 obstacles: 21 marked TRAY, and 4,033 others. Of those other blockers, 2,371 have one hit of health, 1,629 have two, 32 have three and one has four. The 20 Critical Cases each have one disclosed TRAY ONLY seal and 25–31 moves. These are authored counts, not measured difficulty; actual difficulty depends on how quickly play and cascades complete the objectives.
 
 | Live behavior | Required change | What proves it works |
@@ -21,10 +23,10 @@ Build a playable sequence that includes a teaching board, a board that asks the 
 
 ## Online assistance during play
 
-- Tray boosters require an internet connection to activate. Keep owned quantities visible. Check connectivity again when the player confirms or selects a target so a dropped connection does not consume a booster. Specials made by matching pieces remain playable offline.
-- When a player stalls or burns moves with little objective progress, animate a suitable available booster and point an arrow at a valid target where it would help. The player chooses whether to use it. If they tap it offline, ask them to connect and let them resume the same board. Suppress the prompt when there is no useful target.
-- A designated tray-only seal cannot be cleared by a board-created special. The briefing states that firing a tray booster requires an online connection; label the seal TRAY and let a player bring an owned booster, claim the matching rewarded offer, or buy it with coins.
-- When repeated actions against an obstacle make no progress, animate the Case File button. Opening the Case File requires internet. When it opens, take the player to the entry explaining what that obstacle requires. An offline tap explains how to connect and returns the player to the same board.
+- Campaign levels, board-created specials, and already-owned tray boosters remain playable offline. Level entry and ordinary board progress never require an online check.
+- Rewarded ads, real-money purchases, cloud synchronization, and Friends & Events use online services. Keep those services optional and do not make them the only way to enter or play a campaign level.
+- A designated tray-only seal cannot be cleared by a board-created special. Label the seal TRAY and explain that it needs an owned tray booster. A player can use a previously earned or purchased booster offline; optional ad and online purchase offers are additional ways to get supplies when connected.
+- Case journal entries bundled with the campaign are available offline. Any live event or cloud-backed information should identify its connection requirement without interrupting the current board.
 - At a close loss, show help suited to what remains. Extra moves are one option. A post-win interstitial is separate from assistance.
 
 ## What a level and a mission promise

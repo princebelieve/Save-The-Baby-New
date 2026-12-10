@@ -1,6 +1,6 @@
 # Save The Baby ? progressive scene ledger
 
-217 scene slots; 100 episodes across levels 51?1050; no rescue in the current campaign. This is a complete structural scene plan, not yet finished dialogue or integrated runtime content.
+217 scene slots; 100 episodes across levels 51-1050; no rescue in this authored story arc. This is a complete structural scene plan, not yet finished dialogue or integrated runtime content. Level 1050 is not the campaign limit; later authored packs continue the same open-ended game.
 
 ## Opening movement ? levels 1?50
 

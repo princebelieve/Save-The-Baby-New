@@ -7,7 +7,7 @@ The owner confirmed production availability. A public English/Nigeria request re
 ## Confirmed listing findings
 
 - Title: Save The Baby. The short description already identifies match-3, but the title does not. A more descriptive title may help players understand the game; it does not guarantee search ranking.
-- The full description says 50 puzzle levels. The current release contains 1,050 level files. Update this copy when version 9 goes live; do not advertise unreleased content as already available.
+- The full description says 50 puzzle levels. The repository source contains 1,050 level files; the production listing and version 8 snapshot predate that expanded campaign. Do not treat the source count as proof that the production app contains those levels. Recheck the currently rolled-out artifact and listing before publishing a level count.
 - Visible update date: 4 November 2026. Public download band: 0+. This is not an exact installation count and is not evidence that the game is hidden.
 - Nigeria content rating: 7+, Mild Violence. This can legitimately limit installation on accounts with stricter parental filters. Keep the rating truthful; do not lower it to bypass filters.
 - The listing exposes support/privacy links, Puzzle category, ads and purchases disclosures, and a Families policy commitment.

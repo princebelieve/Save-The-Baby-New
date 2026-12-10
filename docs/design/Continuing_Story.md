@@ -4,7 +4,7 @@ Ethan is Amara's child with his deceased wealthy father. Amara's long relationsh
 
 The opening choices are **Call the police**, **Trace Victor's signal**, and **Go after Victor alone**. David handles technical decoding. Amara supplies personal knowledge and makes decisions about her own affairs. Detective Morris appears in the active story only on the police approach. Later episode choices can change the approach.
 
-Levels 1–50 retain the prologue, with corrected parentage, dialogue and route ownership. Levels 51–1050 contain 100 episodes across ten seasons. Each episode spans ten puzzle levels, with an opening scene, evolving level descriptions and briefings, and a closing discovery and decision. These are 1,050 puzzle levels, not 1,050 separate story chapters.
+Levels 1-50 retain the prologue, with corrected parentage, dialogue and route ownership. The current authored story plan covers levels 51-1050 with 100 episodes across ten seasons. Each episode spans ten puzzle levels, with an opening scene, evolving level descriptions and briefings, and a closing discovery and decision. These are 1,050 puzzle levels, not 1,050 separate story chapters. This is the current story plan, not the game level ceiling; new packs can continue the campaign beyond level 1050.
 
 Wins verify evidence and uncover narrowly missed opportunities. Ethan remains missing in every continuing episode, including level 1050. Season finales preserve partial progress—protected witnesses, retained evidence, blocked financial access—without rescuing him. A rescue would end this story. Losses remain on the same puzzle and display `FailureScreen.tscn`, Victor's portrait and a rotating threat. Retry, supplies and available continuations remain in the existing result flow.
 

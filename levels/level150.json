@@ -92,7 +92,7 @@
       }
     ]
   },
-  "description": "Collect 22 keys and open the final test route. The TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray; match keys directly beside the next seal and clear the last three-layer clip. Online connection required to use tray boosters.",
+  "description": "Collect 22 keys and open the final test route. The TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray; match keys directly beside the next seal and clear the last three-layer clip.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 150,
   "metadata": {
@@ -107,7 +107,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect 22 keys and open the final test route. The TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray; match keys directly beside the next seal and clear the last three-layer clip. Online connection required to use tray boosters.",
+    "notes": "Collect 22 keys and open the final test route. The TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray; match keys directly beside the next seal and clear the last three-layer clip.",
     "seed": 1929753,
     "recommended_booster": "bomb",
     "scout_supply": false,

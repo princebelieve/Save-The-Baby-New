@@ -1,6 +1,6 @@
 # Save The Baby ? serialized campaign direction
 
-This direction supersedes the rescue ending in The Fortune He Claimed. Ethan is eventually rescued, but not during levels 1?1050. The ending must not announce a rescue, reunite him with Amara, or disguise another child/recording as a completed rescue.
+This direction supersedes the rescue ending in The Fortune He Claimed. Ethan is eventually rescued, but not during the current authored story arc (levels 1-1050). This is a story milestone, not a campaign limit: max_levels=0 lets later level packs continue the same game. The ending must not announce a rescue, reunite him with Amara, or disguise another child or recording as a completed rescue.
 
 ## Audience contract
 Players may reasonably believe a rescue is approaching because they gain verified, lasting advantages: proof of life, a named carer, lawful access, a trustworthy witness, a narrowed location and an understood escape route. Characters can hope; the interface must not promise ?rescue Ethan on the next level.? A near miss must have an established cause. Never erase a verified discovery merely to extend the campaign.
@@ -28,8 +28,8 @@ Record per scene: required facts, new facts, character knowledge, chosen approac
 ## Cliffhanger variety
 Alternate an imminent decision, a relationship rupture, a conflicting document, a live witness, a discovered lie, an ally in danger, a partial antagonist defeat and a new interpretation of a known clue. Reserve physical near-contact with Ethan for major arc endings. Do not end every episode with an empty room.
 
-## Level 1050 boundary
-End with a recent independently verified proof of life, the named receiving authority, and a specific way to challenge the transfer holding Ethan away from Amara. She hears a genuine live response from her child, but no physical reunion occurs. The player has obtained a concrete next operation, not another anonymous address. The rescue itself belongs to future content.
+## Current story-arc milestone at level 1050
+At this current story-arc milestone, end with a recent independently verified proof of life, the named receiving authority, and a specific way to challenge the transfer holding Ethan away from Amara. She hears a genuine live response from her child, but no physical reunion occurs. The player has obtained a concrete next operation, not another anonymous address. The rescue itself belongs to future story content. Level 1050 is not the last level of the game; later authored packs continue the campaign.
 
 ## Relationship to gameplay
 Defeating blockers opens a physical or informational route. Restoring a picture reveals a detail whose significance was established in conversation. Evidence tiles stand for the episode's investigation, not 30 identical physical documents. A lost board pauses progress; it does not kill a witness or make Ethan's condition worse. Seasons are dramatic arcs rather than a real-time timer; 1,050 puzzle boards are not 1,050 days of infant captivity.

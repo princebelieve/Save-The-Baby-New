@@ -63,7 +63,7 @@ The implemented recovery choices address different needs:
 
 These are initial settings for this game, not claimed competitor prices or proven optimal prices. Existing balances and inventories are preserved. Cash prices for coin packs are supplied by Google Play and have not been changed through local code.
 
-The added campaign keeps the existing ten-case Easy/Medium/Hard cadence. Normal move budgets are now 28/26/24, with two additional moves in levels 51–100. Level 105 has 26 moves after the first trial found no free win at 24. Level 783 has 28 moves and a 20-item objective, addressing repeated failures in its earlier definition. The final level, 1050, has 26 moves after its 24-move trial lost all three policies. Its follow-up won two of three. These exceptions are stored in the offline builder configuration as well as the level JSON files.
+The added campaign keeps the existing ten-case Easy/Medium/Hard cadence. Normal move budgets are now 28/26/24, with two additional moves in levels 51–100. Level 105 has 26 moves after the first trial found no free win at 24. Level 783 has 28 moves and a 20-item objective, addressing repeated failures in its earlier definition. Level 1050, the last authored case in this build, has 26 moves after its 24-move trial lost all three policies. Its follow-up won two of three. These exceptions are stored in the offline builder configuration as well as the level JSON files.
 
 ## Spending and payment correctness
 

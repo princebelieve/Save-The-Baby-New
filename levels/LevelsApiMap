@@ -12,7 +12,7 @@ levels/
     ...
     level1050.json
 
-The campaign currently contains 1,050 numbered level files. Cases 001 through 050 are preserved; cases 051 through 1050 use the same complete JSON schema. Missing files are not generated at runtime.
+The campaign currently contains 1,050 numbered level files. Cases 001 through 050 are the opening of the same campaign; cases 051 through 1050 use the same complete JSON schema. `max_levels: 0` means there is no fixed final level. Add the next numbered JSON file and reward entry to extend this campaign in a content update. Missing files are not generated at runtime.
 
 Future versions can simply add:
 

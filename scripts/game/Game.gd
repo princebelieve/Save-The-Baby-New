@@ -127,9 +127,8 @@ var _suppress_character_rewards_this_turn := false
 var _last_character_rewards := {"ethan": 0, "detective": 0, "victor": 0}
 var _waiting_for_collection := false
 var _special_moves_created := 0
-var _online_help_check_pending := false
 var _tray_recovery_used := false
-var _online_help_arrow: Line2D
+var _booster_hint_arrow: Line2D
 var _obstacle_resistance_counts := {}
 var _case_file_obstacle := {}
 var _restore_tutorial_after_pause := false
@@ -2184,11 +2183,16 @@ func _show_campaign_map_coach() -> void:
 
 func _load_campaign_level_records() -> Array[Dictionary]:
 	var records: Array[Dictionary] = []
-	var maximum := int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 1050))
-	for level_id in range(1, maximum + 1):
+	var maximum := int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 0))
+	var level_id := 1
+	while maximum <= 0 or level_id <= maximum:
+		var path := "res://levels/level%03d.json" % level_id
+		if not JsonLoader.file_exists(path):
+			break
 		var record := JsonLoader.load_file("res://levels/level%03d.json" % level_id)
 		if not record.is_empty():
 			records.append({"level_id": level_id, "name": record.get("name", ""), "metadata": record.get("metadata", {})})
+		level_id += 1
 	return records
 
 
@@ -2772,7 +2776,7 @@ func _on_board_created() -> void:
 	_board.turn_resolved.connect(_on_board_turn_resolved)
 	_board.special_created.connect(_on_special_created)
 	_board.character_arrived.connect(_on_character_arrived)
-	_board.tray_booster_requested.connect(_use_online_tray_booster)
+	_board.tray_booster_requested.connect(_use_tray_booster)
 	_board.obstacle_resisted.connect(_on_obstacle_resisted)
 	_board.victor_sabotage_resolved.connect(_on_victor_sabotage_resolved)
 	_board.ethan_earned.connect(_on_ethan_earned)
@@ -2804,9 +2808,9 @@ func _on_board_player_interacted() -> void:
 
 
 func _reset_idle_hint_timer() -> void:
-	if is_instance_valid(_online_help_arrow):
-		_online_help_arrow.queue_free()
-		_online_help_arrow = null
+	if is_instance_valid(_booster_hint_arrow):
+		_booster_hint_arrow.queue_free()
+		_booster_hint_arrow = null
 	if _idle_hint_timer == null:
 		return
 	_idle_hint_timer.stop()
@@ -2823,7 +2827,7 @@ func _show_idle_move_hint() -> void:
 	if _board == null or _board.is_locked() or _tutorial_active or _result_layer != null or _case_file_layer != null or _pause_layer != null or (_ads != null and _ads.busy):
 		return
 	var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
-	if _suggest_online_booster(target_type):
+	if _suggest_tray_booster(target_type):
 		return
 	var suggested := _board.find_valid_swap_for_type(target_type) if target_type >= 0 else _board.find_valid_swap_near_obstacle()
 	if suggested.is_empty():
@@ -2836,7 +2840,7 @@ func _show_idle_move_hint() -> void:
 	_idle_hint_timer.start()
 
 
-func _suggest_online_booster(target_type: int) -> bool:
+func _suggest_tray_booster(target_type: int) -> bool:
 	var route_closed := _board.route_barriers_remaining() > 0
 	var suggestion := _board.suggest_tray_booster(_booster_inventory, target_type, route_closed or _objective_type == "DESTROY_OBSTACLES" or _obstacles_cleared < _obstacles_goal, Vector2i.ZERO, route_closed)
 	if suggestion.is_empty():
@@ -2847,7 +2851,7 @@ func _suggest_online_booster(target_type: int) -> bool:
 	var direction := (target - start).normalized()
 	var wing := direction.orthogonal() * 12
 	var arrow := Line2D.new()
-	_online_help_arrow = arrow
+	_booster_hint_arrow = arrow
 	arrow.width = 7
 	arrow.default_color = Color("#ffda70")
 	arrow.points = PackedVector2Array([start, target, target - direction * 22 + wing, target, target - direction * 22 - wing])
@@ -3336,7 +3340,7 @@ func _on_board_turn_resolved() -> void:
 		if not _tutorial_active and _moves_remaining > 0 and _moves_remaining <= maxi(4, int(_board._level_data.get("moves", {}).get("total", 0)) / 3):
 			var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
 			_reset_idle_hint_timer()
-			if _guidance_enabled("hints") and _suggest_online_booster(target_type):
+			if _guidance_enabled("hints") and _suggest_tray_booster(target_type):
 				_idle_hint_timer.stop()
 			return
 		_reset_idle_hint_timer()
@@ -3515,7 +3519,7 @@ func _on_booster_pressed(kind: String) -> void:
 		_open_booster_shop(kind)
 		return
 	if kind == "ethan":
-		_use_online_tray_booster(kind, Vector2i(-1, -1))
+		_use_tray_booster(kind, Vector2i(-1, -1))
 		return
 	if _selected_booster == kind:
 		_cancel_booster_targeting()
@@ -3588,30 +3592,9 @@ func _cancel_booster_dialog() -> void:
 		_board.unlock()
 
 
-func _check_online_help(action: String) -> bool:
-	if _online_help_check_pending:
-		return false
-	_online_help_check_pending = true
-	var account := get_node("/root/CloudAccount")
-	var response: Dictionary = await account.api("/health", HTTPClient.METHOD_GET, {}, false, 5.0)
-	_online_help_check_pending = false
-	if bool(response.get("ok", false)) and int(response.get("status", 0)) == 200:
-		return true
-	var message := "Connect to mobile data or Wi-Fi to %s." % action
-	if is_instance_valid(_board) and _result_layer == null and not get_tree().paused:
-		_effects().notice(message, DISPLAY_FONT)
-	else:
-		_show_shop_notice(message, "CONNECTION REQUIRED")
-	return false
-
-
-func _use_online_tray_booster(kind: String, cell: Vector2i) -> void:
+func _use_tray_booster(kind: String, cell: Vector2i) -> void:
 	var board_at_request := _board
 	var moves_at_request := _moves_remaining
-	if not await _check_online_help("use a tray booster"):
-		if _board == board_at_request and _selected_booster == kind and not _tutorial_active:
-			_cancel_booster_targeting()
-		return
 	if not is_instance_valid(board_at_request) or _board != board_at_request or _result_layer != null or _moves_remaining != moves_at_request or int(_booster_inventory.get(kind, 0)) <= 0:
 		return
 	if kind == "ethan":
@@ -3825,7 +3808,7 @@ func _show_level_result(won: bool) -> void:
 		story_complete.add_theme_color_override("font_color", Color("#8b572b"))
 		content.add_child(story_complete)
 	var reward_info: Dictionary = result_data.get("rewards", {})
-	var has_next_level := _current_level_id < int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50))
+	var has_next_level := result_manager != null and result_manager.has_level(_current_level_id + 1)
 	var has_after_story := not _unseen_after_level_stories(result_data).is_empty()
 	if won:
 		var trophy := TextureRect.new()
@@ -3898,7 +3881,7 @@ func _show_level_result(won: bool) -> void:
 			MobileGameUI.display_label(content, "+%d victory bonus points" % _victory_bonus_points, 36, MobileGameUI.PURPLE)
 		if not _last_daily_stamp.is_empty():
 			MobileGameUI.reward_tile(content, "coins", int(_last_daily_stamp.coins), "Daily stamp reward")
-		MobileGameUI.display_label(content, "Case %03d unlocked" % mini(_highest_unlocked_level, _current_level_id + 1) if has_next_level else "Investigation complete", 40)
+		MobileGameUI.display_label(content, "Case %03d unlocked" % mini(_highest_unlocked_level, _current_level_id + 1) if has_next_level else "Campaign continues", 40)
 	else:
 		var lives_row := HBoxContainer.new()
 		lives_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -4131,9 +4114,7 @@ func _can_buy_continue() -> bool:
 func _open_tray_recovery_offer(rescue: Dictionary) -> void:
 	_record_tray_recovery("selected", rescue)
 	if int(_booster_inventory.get(rescue.kind, 0)) <= 0:
-		var result_at_request := _result_layer
-		if await _check_online_help("use a tray booster") and is_instance_valid(result_at_request) and _result_layer == result_at_request:
-			_open_booster_shop(rescue.kind)
+		_open_booster_shop(rescue.kind)
 		return
 	_recover_with_tray_booster(rescue)
 
@@ -4146,8 +4127,6 @@ func _grant_tray_recovery_reward(kind: String, rescue: Dictionary, result_at_off
 
 func _recover_with_tray_booster(rescue: Dictionary) -> void:
 	var result_at_request := _result_layer
-	if not await _check_online_help("use a tray booster"):
-		return
 	_apply_tray_recovery(rescue, result_at_request)
 
 
@@ -4286,7 +4265,7 @@ func _load_campaign_progress() -> void:
 	var completed: Variant = _campaign_progress.get_value("campaign", "completed_levels", {})
 	_completed_levels = completed if typeof(completed) == TYPE_DICTIONARY else {}
 	if not preload("res://scripts/debug/DeveloperTools.gd").enabled():
-		_highest_unlocked_level = CampaignProgressStore.unlocked_level(_completed_levels, int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50)))
+		_highest_unlocked_level = CampaignProgressStore.unlocked_level(_completed_levels, int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 0)))
 
 
 func _record_level_completion() -> bool:
@@ -4307,9 +4286,9 @@ func _record_level_completion() -> bool:
 	event_stars[str(_current_level_id)] = stars_earned
 	_campaign_progress.set_value("campaign", "level_completion_stars", event_stars)
 	var star_delta := maxi(0, stars_earned - old_stars)
-	_highest_unlocked_level = mini(int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50)), maxi(_highest_unlocked_level, _current_level_id + 1))
+	_highest_unlocked_level = maxi(_highest_unlocked_level, _current_level_id + 1)
 	if not preload("res://scripts/debug/DeveloperTools.gd").enabled():
-		_highest_unlocked_level = CampaignProgressStore.unlocked_level(_completed_levels, int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 50)))
+		_highest_unlocked_level = CampaignProgressStore.unlocked_level(_completed_levels, int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 0)))
 	var point_records_value: Variant = _campaign_progress.get_value("campaign", "level_points", {})
 	var point_records: Dictionary = point_records_value if typeof(point_records_value) == TYPE_DICTIONARY else {}
 	point_records[str(_current_level_id)] = maxi(_current_level_points, int(point_records.get(str(_current_level_id), 0)))

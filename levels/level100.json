@@ -92,7 +92,7 @@
       }
     ]
   },
-  "description": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape. Online connection required to use tray boosters.",
+  "description": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 100,
   "metadata": {
@@ -107,7 +107,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape. Online connection required to use tray boosters.",
+    "notes": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape.",
     "seed": 1533803,
     "recommended_booster": "rocket",
     "scout_supply": true,

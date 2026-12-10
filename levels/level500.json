@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray. Online connection required to use tray boosters.",
+  "description": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 500,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray. Online connection required to use tray boosters.",
+    "notes": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray.",
     "seed": 4701403,
     "recommended_booster": "thunder",
     "scout_supply": true,

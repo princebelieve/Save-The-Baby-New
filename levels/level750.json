@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
+  "description": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 750,
   "metadata": {
@@ -31,7 +31,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
+    "notes": "Verify the sponsor in Adrian\u0027s appointment book. Collect 30 phone tiles and clear all 6 blockers. Clear a phone beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
     "seed": 6681153,
     "recommended_booster": "bomb",
     "scout_supply": false,

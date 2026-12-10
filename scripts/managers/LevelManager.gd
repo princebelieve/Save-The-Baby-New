@@ -82,7 +82,7 @@ func fail_level() -> void:
 
 
 func next_level() -> bool:
-	if is_last_level():
+	if is_last_level() or not has_level(_current_level + 1):
 		return false
 
 	return load_level(_current_level + 1)

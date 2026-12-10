@@ -66,7 +66,13 @@ func initialize(current_game: Node) -> void:
 	content.add_child(_status)
 	_level = SpinBox.new()
 	_level.min_value = 1
-	_level.max_value = int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels",1050))
+	var configured_max := int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels",0))
+	var available_max := configured_max
+	if available_max <= 0:
+		available_max = 1
+		while JsonLoader.file_exists("res://levels/level%03d.json" % (available_max + 1)):
+			available_max += 1
+	_level.max_value = available_max
 	_level.value = game._current_level_id
 	_level.step = 1
 	_level.prefix = "Level "

@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
+  "description": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 1000,
   "metadata": {
@@ -40,7 +40,7 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2. Online connection required to use tray boosters.",
+    "notes": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
     "seed": 8660903,
     "recommended_booster": "rocket",
     "scout_supply": false,

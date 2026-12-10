@@ -2,7 +2,7 @@
 
 ## 1. Product vision
 
-Save The Baby is a story-led Match-3 adventure built around Davidâ€™s continuing effort to rescue Ethan from Victor. The first 50 levels are the opening stretch of the campaign, not the whole game or a fixed endpoint. The campaign is designed to keep growing through new chapters, locations, mechanics, events, and level packs, as in long-running puzzle adventures.
+Save The Baby is a free-to-play, story-led endless match-3 puzzle game built around David's continuing search for Ethan. Levels 1–50 are the opening stretch of the same campaign, not a separate game or a fixed endpoint. The current source contains 1,050 numbered levels and `max_levels` is 0, so future numbered content extends the campaign without changing a ceiling. Gameplay reviews and improvements apply across the campaign, including the opening levels. The campaign keeps expanding with new chapters, locations, mechanics, events, and level packs.
  
 The game should feel approachable in a single level and rewarding over a long progression: clear goals, satisfying matches and cascades, expressive powerups, steadily introduced hazards, story scenes with meaningful context, and rewards that make progress visible.
 
@@ -24,7 +24,7 @@ Level goals can include collecting evidence and mission items, clearing obstacle
 
 ## 3. Campaign and content scale
 
-### Opening campaign (Version 1.0)
+### Original opening-campaign target (Version 1.0 planning)
 
 Version 1.0 targets 50 carefully authored levels as the opening campaign pack, with the rescue story reaching Victorâ€™s factory and a boss-style confrontation at level 050. The map presents six locations: Amaraâ€™s Home (001â€“008), Village Road (009â€“015), Technicianâ€™s Office (016â€“022), Police Station (023â€“030), Forest Path (031â€“040), and Victorâ€™s Factory (041â€“050). Use a small number of guided tutorials at the moment each mechanic appears, then give players regular practice levels; a chapter is not itself a tutorial. Teach rockets at level 4, bombs at level 6, and thunder at level 8 before their first use. Fifty is a launch milestone, not a maximum level count; future chapters and level packs continue the quest.
 
@@ -32,7 +32,7 @@ The three opening approaches establish distinct story presentation and can chang
 
 ### Continuing campaign
 
-The initial 50 levels are a development and validation pack, never a hardcoded campaign or story ending. Clearing the latest available level returns to the campaign map with a continuation message. New level files extend the same progression, and completed progress remains valid as the campaign grows.
+The original 50 levels were the first development and validation pack, never a hardcoded campaign or story ending. The current source contains levels 1–1,050. Clearing the latest available level returns to the campaign map with a continuation message. New level files extend the same progression, and completed progress remains valid as the campaign grows.
 
 The long-term game is an ongoing quest. New chapters can add locations, characters, villains, mechanics, obstacles, objectives, level collections, and story decisions. Level identifiers and save data must support growth beyond 50 without renumbering or overwriting existing progress. Chapter and level content belongs in data/resources, not level-specific engine code.
 
@@ -79,7 +79,7 @@ Dialogue, portraits, backgrounds, choices, conditions, sound, and transitions sh
 
 ## 7. Online and live features
 
-Online features are part of the intended product direction and are staged after a reliable offline game and account/save model exist. Planned online capabilities include cloud save synchronization, leaderboards, and event/daily challenge support. Online events and seasonal content should be configurable and time-aware. The architecture should allow authenticated service integration and safe handling of offline, timeout, and conflict cases.
+Original online-service strategy, now implemented in the project: cloud save synchronization, friend case challenges, weekly score rallies, and daily/event support sit alongside the offline campaign. Keep those network services optional and handle offline, timeout, and account-conflict cases without blocking level play.
 
 These features are not all prerequisites for the initial playable build. They belong on the release roadmap after core gameplay, local persistence, and platform foundations. The plan is to deliver them deliberately, not to omit them from the product vision.
 
@@ -134,11 +134,11 @@ Deliver boot/menu/map/gameplay/pause/victory/failure/reward/settings/shop screen
 
 ### H. Content and polish
 
-Author and balance the opening 50 levels across all six campaign locations. Chapters 1â€“5 teach the core and newly introduced mechanics through tutorial levels and practice; Chapter 6 brings those mechanics together for a factory confrontation that leaves room for the continuing quest. Complete tutorials, audio, effects, animation, localization-ready text handling, performance, crash/regression, and device-size work. Expand art/audio coverage as defined by the asset backlog.
+Original first-release milestone: the opening 50 levels across six campaign locations. This is historical scope; the current source campaign contains 1,050 levels and has no fixed final level. This old paragraph is not a live work list. The full campaign continues to receive gameplay review, including the opening levels.
 
 ### I. Monetization and online services
 
-Integrate and validate ad placements/reward flows behind service interfaces. Then add cloud saves, leaderboards, daily/event services, and operational handling for offline/failure states. Follow platform policies and protect player progress. These are planned systems with staged delivery, not prerequisites to beginning the core engine.
+Historical roadmap item: integrate ad placements/reward flows, then cloud saves, leaderboards and daily/event services. These systems now have implementation in the project. Keep online services optional so they add rewards, social play and revenue without blocking offline campaign levels.
 
 ### J. Release and ongoing chapters
 
@@ -154,14 +154,14 @@ Audio currently uses the supplied music and UI/match sound effects, plus generat
 
 ## 12. Version boundaries
 
-Version 1.0 is the first complete public game: approximately 50 opening levels, the first campaign pack in a continuing rescue quest, core puzzle systems, progression/rewards, local save, polished UI/audio/animation, and Android/Windows release readiness. Ads and online/live services remain planned product capabilities and enter production in their staged roadmap phases; their exact inclusion and service scope for the first store release are release decisions made after implementation and platform review.
+The original Version 1.0 release plan targeted approximately 50 opening levels. That was a launch milestone, not a permanent limit. The current source contains 1,050 levels and has no configured final level; new authored levels extend the campaign in updates. Save The Baby is free to download and play, with ads and optional in-app purchases. Campaign levels are playable offline; cloud saves, friend challenges, weekly rallies, ads and purchases are optional connected features. The current Android APK/AAB export presets use version code 15.
 
 After Version 1.0, continue the campaign and service features as ongoing updates. The game has no hardcoded final level count. The architecture should make continued growth practical while allowing each release to have a clear, achievable content scope.
 
 
 ## Academy progression and story decisions (implemented November 2, 2026)
 
-The player represents David, Amara's lover and guide in the search for baby Ethan. Victor has taken Ethan; bringing him home alive drives the continuing story. The first 50 levels remain a validation pack, never a campaign ending.
+The player represents David, Amara's lover and guide in the search for baby Ethan. Victor has taken Ethan; bringing him home alive drives the continuing story. The original first 50 levels are the opening campaign, not a separate game or a current limit; the source campaign continues through level 1050.
 
 The opening must look approachable but reward deliberate decisions. Every mission requires evidence collection within a move budget; from level 9 onward it also requires every placed blocker to be cleared. Evidence spawn weights no longer favor the target. Teaching missions offer room to practice; later missions increase evidence amounts, blocker count and durability while tightening the move budget. These values need human playtesting as well as automated checks.
 
