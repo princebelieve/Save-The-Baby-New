@@ -8,9 +8,15 @@ var _output := "res://.test-data/random-release-report.json"
 var _focused := false
 var _baseline := false
 var _probe_continue := false
+var _probe_extra_moves := false
+var _probe_all_recovery := false
+var _requested_policy := ""
 var _inventory_start := false
 var _return_assist := false
 var _candidate := false
+var _target_scale := 1.0
+var _reinforce_blockers := false
+var _blocker_health := 0
 var _seed_offset := 0
 
 
@@ -52,6 +58,12 @@ func _run() -> void:
 			_baseline = true
 		if argument == "--probe-continue":
 			_probe_continue = true
+		if argument == "--probe-extra-moves":
+			_probe_extra_moves = true
+		if argument == "--probe-all-recovery":
+			_probe_all_recovery = true
+		if argument.begins_with("--policy="):
+			_requested_policy = argument.trim_prefix("--policy=")
 		if argument.begins_with("--levels="):
 			sample.clear()
 			for entry in argument.trim_prefix("--levels=").split(","):
@@ -61,15 +73,28 @@ func _run() -> void:
 			_output = argument.trim_prefix("--output=")
 		if argument.begins_with("--seed-offset="):
 			_seed_offset = int(argument.trim_prefix("--seed-offset="))
+		if argument.begins_with("--target-scale="):
+			_target_scale = maxf(1.0, float(argument.trim_prefix("--target-scale=")))
+		if argument.begins_with("--blocker-health="):
+			_blocker_health = maxi(1, int(argument.trim_prefix("--blocker-health=")))
+		if argument == "--reinforce-blockers":
+			_reinforce_blockers = true
+	if _probe_all_recovery:
+		_probe_continue = true
 	print("RANDOM_RELEASE_SAMPLE: ", sample)
+	var policies: Array[String] = ["evidence_first", "blockers_first", "varied_legal"]
+	if _requested_policy in policies:
+		policies = [_requested_policy]
 	for level_id in sample:
-		for policy in ["evidence_first", "blockers_first", "varied_legal"]:
+		for policy in policies:
 			await _play_level(level_id, policy)
 		var won := false
 		for run in runs:
 			if int(run.level) == level_id and bool(run.won):
 				won = true
-		print("LEVEL_SAMPLE %d: %s" % [level_id, ("at least one win using a tray booster" if _inventory_start else "at least one free win") if won else "no win under the three tested policies"])
+		var win_caption := "at least one win using a tray booster" if _inventory_start else "at least one free win"
+		var loss_caption := "no win under the three tested policies" if policies.size() > 1 else "no win under the tested policy (%s)" % policies[0]
+		print("LEVEL_SAMPLE %d: %s" % [level_id, win_caption if won else loss_caption])
 	var wins := 0
 	var by_difficulty: Dictionary = {}
 	for run in runs:
@@ -81,10 +106,11 @@ func _run() -> void:
 		by_difficulty[str(run.difficulty)] = group
 	var report := {
 		"complete":true, "baseline":_baseline, "continuation_probe":_probe_continue,
+		"all_recovery_probe":_probe_all_recovery,
 		"sample_seed": SAMPLE_SEED, "sample_levels": sample, "runs": runs,
 		"technical_failures": failures, "wins": wins, "attempts": runs.size(),
 		"by_difficulty": by_difficulty, "time_scale": 50.0,
-		"method": "Actual Board swaps, match collection, obstacle damage, refill, cascades and move budgets. Three deterministic policies per case; no purchased/tray boosters, extra moves or retries with altered level seeds. Bot losses do not prove impossibility and bot win rates are not human retention metrics."
+		"method": "Actual Board swaps, match collection, obstacle damage, refill, cascades and move budgets. Three deterministic policies per case. The all-recovery probe applies one suggested booster if available (it may make partial progress), then simulates up to two separate five-move continuations representing the rewarded and coin options. Bot outcomes are diagnostic only, not human pass-rate or revenue estimates."
 	}
 	var file := FileAccess.open(_output, FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  ") + "\n")
@@ -104,6 +130,19 @@ func _play_level(level_id: int, policy: String) -> void:
 	if _candidate:
 		data = data.duplicate(true)
 		data.moves.total = maxi(1, roundi(float(data.moves.total) * 0.9))
+	if _target_scale > 1.0 or _reinforce_blockers or _blocker_health > 0:
+		data = data.duplicate(true)
+		var primary_type := str(data.objectives[0].get("type", "")) if not data.objectives.is_empty() else ""
+		if _target_scale > 1.0 and primary_type == "COLLECT_ITEMS":
+			data.objectives[0].amount = maxi(1, roundi(float(data.objectives[0].amount) * _target_scale))
+		if _reinforce_blockers or _blocker_health > 0:
+			for obstacle in data.get("obstacles", {}).get("items", []):
+				if obstacle.get("inventory_only", false) or obstacle.get("requires_direct_match", false) or obstacle.get("requires_special", false):
+					continue
+				if _blocker_health > 0:
+					obstacle.health = maxi(int(obstacle.get("health", 1)), _blocker_health)
+				else:
+					obstacle.health = int(obstacle.get("health", 1)) + 1
 	if _return_assist:
 		var recovery = preload("res://scripts/game/LevelRecovery.gd")
 		var progress := ConfigFile.new()
@@ -186,6 +225,7 @@ func _play_level(level_id: int, policy: String) -> void:
 	var loss_reasons: Array[String] = []
 	var booster_rescue := {}
 	var booster_rescued := false
+	var recovery_objectives_complete := false
 	if not won:
 		for cell in board._obstacles:
 			var obstacle: Obstacle = board._obstacles[cell]
@@ -210,31 +250,43 @@ func _play_level(level_id: int, policy: String) -> void:
 			available_recovery[kind] = 1
 		if bool(data.settings.get("allow_boosters", true)):
 			booster_rescue = board.suggest_tray_booster(available_recovery, target if not destroy_goal else -1, needed.y > 0 or route_closed, needed, route_closed)
-		if _probe_continue and not booster_rescue.is_empty() and board.use_booster_at(booster_rescue.kind, booster_rescue.cell):
+		if _probe_continue and not _probe_extra_moves and not booster_rescue.is_empty() and board.use_booster_at(booster_rescue.kind, booster_rescue.cell):
 			var booster_deadline := Time.get_ticks_msec() + 10000
 			while board.is_locked() and Time.get_ticks_msec() < booster_deadline:
 				await get_tree().process_frame
 			check(not board.is_locked(), "Loss-screen booster settles")
 			var campaign_goal_complete: bool = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
+			recovery_objectives_complete = campaign_goal_complete
 			if bool(booster_rescue.get("gate_only", false)):
 				booster_rescued = not board._obstacles.values().any(func(obstacle): return bool(obstacle.get_meta("inventory_only", false)))
 				check(booster_rescued, "A booster offered for a tray-only gate opens that gate")
 			else:
 				booster_rescued = campaign_goal_complete
-				check(booster_rescued, "A booster offered as sufficient actually finishes the board")
+				if bool(booster_rescue.get("partial", false)):
+					check(int(booster_rescue.get("blockers_hit", 0)) > 0 or int(booster_rescue.get("objective_hits", 0)) > 0, "A partial recovery booster makes visible objective progress")
+				else:
+					check(booster_rescued, "A booster offered as sufficient actually finishes the board")
 	var continued_win := false
-	if not won and _probe_continue and booster_rescue.is_empty():
-		board.add_reward_moves(5)
-		for _extra in 5:
-			var extra_move := _choose_move(board,target,policy,move_rng,collected[0] >= goal)
-			if extra_move.size() != 2 or not _play_move(board, extra_move):
-				check(false,"Continuation accepts a legal move: %d" % level_id)
-				break
-			var deadline := Time.get_ticks_msec() + 10000
-			while board.is_locked() and Time.get_ticks_msec() < deadline:
-				await get_tree().process_frame
-			check(not board.is_locked(),"Continuation settles: %d" % level_id)
-			continued_win = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
+	var five_move_continues_used := 0
+	var can_probe_moves := (not recovery_objectives_complete) and (_probe_all_recovery or (_probe_continue and (_probe_extra_moves or booster_rescue.is_empty())))
+	if not won and can_probe_moves:
+		var continue_count := 2 if _probe_all_recovery else 1
+		for _continue_index in continue_count:
+			board.add_reward_moves(5)
+			five_move_continues_used += 1
+			for _extra in 5:
+				var extra_move := _choose_move(board,target,policy,move_rng,collected[0] >= goal)
+				if extra_move.size() != 2 or not _play_move(board, extra_move):
+					check(false,"Continuation accepts a legal move: %d" % level_id)
+					break
+				var deadline := Time.get_ticks_msec() + 10000
+				while board.is_locked() and Time.get_ticks_msec() < deadline:
+					await get_tree().process_frame
+				check(not board.is_locked(),"Continuation settles: %d" % level_id)
+				continued_win = (clears[0] >= goal if destroy_goal else collected[0] >= goal) and clears[0] >= required_blockers and board.route_barriers_remaining() == 0
+				recovery_objectives_complete = continued_win
+				if continued_win:
+					break
 			if continued_win:
 				break
 	check(not won or turns > 1, "Non-tutorial case does not win itself immediately: %d" % level_id)
@@ -243,12 +295,16 @@ func _play_level(level_id: int, policy: String) -> void:
 		"won": won, "turns": turns, "budget": int(data.moves.total),
 		"collected": initial_collected, "goal": goal,
 		"blockers_left": initial_blockers, "blockers_cleared": clears[0],
-		"won_with_five_extra_moves":continued_win,
+		"won_with_five_extra_moves":continued_win and five_move_continues_used == 1,
+		"won_with_two_five_move_continues":continued_win and five_move_continues_used == 2,
+		"five_move_continues_used":five_move_continues_used,
+		"won_after_recovery":won or recovery_objectives_complete,
 		"tray_boosters_used":boosters_used, "return_assistance":bool(data.settings.get("return_assistance",false)),
 		"rejected_move": rejection, "maximum_turn_wall_ms": maximum_turn_ms,
 		"seed_offset": _seed_offset, "turn_trace": turn_trace,
 		"remaining_obstacle_rules": loss_reasons, "victor_moves_lost": initial_sabotage,
 		"booster_offered": booster_rescue.get("kind", ""), "won_with_offered_booster": booster_rescued and not bool(booster_rescue.get("gate_only", false)),
+		"partial_booster_offered": bool(booster_rescue.get("partial", false)),
 		"offered_tray_gate_opened": booster_rescued and bool(booster_rescue.get("gate_only", false))
 	})
 	# Keep completed attempts if an external timeout interrupts a long batch.

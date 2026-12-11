@@ -15,7 +15,7 @@ function weeklyIds(now=Date.now()) {
 async function fixture(t) {
  const db=new MemoryDb();
  const aliceToken='a'.repeat(48),bobToken='b'.repeat(48);
- const completed={'1':3,'2':2,'3':1,'4':2};
+ const completed={'1':3,'2':2,'3':1,'4':2,'1050':3,'1051':1};
  const levelTimes=Object.fromEntries(Object.keys(completed).map(id=>[id,Math.floor(Date.now()/1000)]));
  for(const [id,name,friendCode,token] of [['alice','Alice','B7K3M2Q9',aliceToken],['bob','Bob','C8D4N6R3',bobToken]]) {
   await db.collection('users').insertOne({_id:id,name,friendCode,wallet:0,revision:0,save:{campaign:{coins:0,lives:3,boosters:{},completed_levels:completed,level_completion_times:levelTimes,level_completion_stars:completed}}});
@@ -79,6 +79,12 @@ test('challenge links open the same unlocked case and store one result per playe
  const challengeId=hash(created.body.code);
  await f.db.collection('challenges').updateOne({_id:challengeId},{$set:{expires:new Date(Date.now()-1000)}});
  assert.equal((await f.request(`/v1/social/challenges/${created.body.code}/result`,'POST',{levelId:2,won:true,stars:3,movesRemaining:8})).status,404);
+ const endless=await f.request('/v1/social/challenges','POST',{levelId:1051});
+ assert.equal(endless.status,200);assert.equal(endless.body.levelId,1051);
+ const endlessJoin=await f.request('/v1/social/challenges/join','POST',{code:endless.body.code},f.bobToken);
+ assert.equal(endlessJoin.status,200);assert.equal(endlessJoin.body.levelId,1051);
+ const endlessResult=await f.request(`/v1/social/challenges/${endless.body.code}/result`,'POST',{levelId:1051,won:true,stars:2,movesRemaining:3});
+ assert.equal(endlessResult.status,200);assert.equal(endlessResult.body.results.creator.score,203);
 });
 
 test('weekly rally uses server-saved clears, caps entries, and pays one virtual prize',async t=>{
@@ -89,30 +95,30 @@ test('weekly rally uses server-saved clears, caps entries, and pays one virtual 
  let alice=await f.db.collection('users').findOne({_id:'alice'});
  alice.save.campaign.level_completion_stars['1']=1;
  await f.db.collection('users').updateOne({_id:'alice'},{$set:{save:alice.save}});
- const first=await f.request('/v1/social/competition/results','POST',{levelId:1});
- assert.equal(first.status,200);assert.equal(first.body.points,1);
+ const first=await f.request('/v1/social/competition/results','POST',{levelId:1051});
+ assert.equal(first.status,200);assert.equal(first.body.levelId,1051);assert.equal(first.body.points,1);
  const concurrent=await Promise.all([2,3,4].map(levelId=>f.request('/v1/social/competition/results','POST',{levelId})));
  assert.deepEqual(concurrent.map(result=>result.status).sort(),[200,200,429]);
  const blockedLevel=[2,3,4][concurrent.findIndex(result=>result.status===429)];
  const otherPoints=concurrent.filter(result=>result.status===200).reduce((sum,result)=>sum+result.body.points,0);
- const replay=await f.request('/v1/social/competition/results','POST',{levelId:1});
+ const replay=await f.request('/v1/social/competition/results','POST',{levelId:1051});
  assert.equal(replay.body.totalPoints,1+otherPoints);
  assert.equal((await f.request('/v1/social/competition/results','POST',{levelId:blockedLevel})).status,429);
  assert.equal((await f.request('/v1/social/competition/results','POST',{levelId:20})).status,409);
- const entryId=hash(`${current.body.current.id}:alice:1`);
+ const entryId=hash(`${current.body.current.id}:alice:1051`);
  await f.db.collection('competitionEntries').updateOne({_id:entryId},{$set:{firstScoreAt:Date.now()-60000}});
  alice=await f.db.collection('users').findOne({_id:'alice'});
- alice.save.campaign.level_completion_stars['1']=3;
- alice.save.campaign.level_completion_times['1']=Math.floor(Date.now()/1000);
+ alice.save.campaign.level_completion_stars['1051']=3;
+ alice.save.campaign.level_completion_times['1051']=Math.floor(Date.now()/1000);
  await f.db.collection('users').updateOne({_id:'alice'},{$set:{save:alice.save}});
- const improved=await f.request('/v1/social/competition/results','POST',{levelId:1});
+ const improved=await f.request('/v1/social/competition/results','POST',{levelId:1051});
  assert.equal(improved.body.points,3);assert.equal(improved.body.totalPoints,3+otherPoints);
  assert.ok((await f.db.collection('competitionEntries').findOne({_id:entryId})).firstScoreAt>Date.now()-60000);
  alice=await f.db.collection('users').findOne({_id:'alice'});
- alice.save.campaign.level_completion_stars['1']=2;
- alice.save.campaign.level_completion_times['1']=Math.floor(Date.now()/1000);
+ alice.save.campaign.level_completion_stars['1051']=2;
+ alice.save.campaign.level_completion_times['1051']=Math.floor(Date.now()/1000);
  await f.db.collection('users').updateOne({_id:'alice'},{$set:{save:alice.save}});
- const lowerReplay=await f.request('/v1/social/competition/results','POST',{levelId:1});
+ const lowerReplay=await f.request('/v1/social/competition/results','POST',{levelId:1051});
  assert.equal(lowerReplay.body.points,3);assert.equal(lowerReplay.body.totalPoints,3+otherPoints);
  const event=weeklyIds().previous;
  await f.db.collection('competitionEntries').insertOne({_id:'previous-alice',eventId:event,userId:'alice',friendCode:'B7K3M2Q9',points:9,firstScoreAt:1});

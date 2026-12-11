@@ -9,9 +9,14 @@ static func last_level() -> int:
 	return int(settings().get("last_level", 50))
 
 
+static func can_generate(level_id: int) -> bool:
+	var config := settings()
+	return level_id >= int(config.get("first_level", 51))
+
+
 static func generate(level_id: int) -> Dictionary:
 	var config := settings()
-	if level_id < int(config.first_level) or level_id > int(config.last_level):
+	if level_id < int(config.first_level):
 		return {}
 	var rng := RandomNumberGenerator.new()
 	var stable_seed := int(config.seed) + level_id * 7919
@@ -45,7 +50,9 @@ static func generate(level_id: int) -> Dictionary:
 	data.moves.total = int(band.moves)
 	if level_id <= int(config.get("onboarding_last_level", 0)):
 		data.moves.total += int(config.get("onboarding_extra_moves", 0))
-	data.objectives = [{"type": "COLLECT_ITEMS", "target": target, "amount": int(band.amount)}]
+	var target_factor: float = {"EASY": 1.10, "MEDIUM": 1.15, "HARD": 1.25}.get(difficulty, 1.10)
+	var collection_goal := maxi(1, roundi(float(band.amount) * target_factor))
+	data.objectives = [{"type": "COLLECT_ITEMS", "target": target, "amount": collection_goal}]
 	var override: Dictionary = config.get("case_overrides", {}).get(str(level_id), {})
 	if override.has("moves"):
 		data.moves.total = int(override.moves)
@@ -60,11 +67,12 @@ static func generate(level_id: int) -> Dictionary:
 		var chosen := rng.randi_range(0, cells.size() - 1)
 		var cell := cells[chosen]
 		cells.remove_at(chosen)
-		obstacles.append({"x": cell.x, "y": cell.y, "type": config.obstacles[(index + offset) % config.obstacles.size()], "health": 1})
+		obstacles.append({"x": cell.x, "y": cell.y, "type": config.obstacles[(index + offset) % config.obstacles.size()], "health": 2})
 	data.obstacles.items = obstacles
 	var challenge: Dictionary = JsonLoader.load_file("res://configs/difficulty_policy.json").get("booster_challenges",{})
-	if level_id >= int(challenge.get("first_level",100)) and (level_id-int(challenge.get("first_level",100))) % int(challenge.get("interval",50)) == 0 and not obstacles.is_empty():
+	if level_id >= int(challenge.get("first_level",60)) and (level_id-int(challenge.get("first_level",60))) % int(challenge.get("interval",10)) == 0 and not obstacles.is_empty():
 		# One visible seal requires a Rocket, Bomb, or Thunder from the tray.
+		data.obstacles.required_clears = obstacles.size()
 		obstacles[0]["inventory_only"] = true
 		obstacles[0]["type"] = "lock"
 		obstacles[0]["health"] = 1
@@ -76,14 +84,15 @@ static func generate(level_id: int) -> Dictionary:
 	data.metadata = {
 		"chapter_id": chapter, "chapter_title": theme.title,
 		"chapter_start_level": level_id - offset % length,
-		"chapter_end_level": mini(int(config.last_level), level_id - offset % length + length - 1),
+		"chapter_end_level": level_id - offset % length + length - 1,
 		"map_background": theme.background, "map_landmark": theme.landmark,
 		"map_props": ["wooden_bridge_cutout.png", "police_car_topdown_cutout.png"],
 		"generator_version": int(config.version), "seed": stable_seed,
-		"notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges."
+		"balance_revision": 2,
+		"notes": "Collect the evidence target while planning adjacent matches to damage reinforced blockers. Recovery and milestone cases alternate with harder boards."
 	}
 	if data.difficulty == "CRITICAL_CASE":
-		var case_index := (level_id-int(challenge.get("first_level",100)))/int(challenge.get("interval",50))
+		var case_index := (level_id-int(challenge.get("first_level",60)))/int(challenge.get("interval",10))
 		data.metadata["recommended_booster"] = ["rocket","bomb","thunder"][case_index % 3]
-		data.metadata["scout_supply"] = case_index % 4 == 0
+		data.metadata["scout_supply"] = (level_id - 100) % 200 == 0
 	return preload("res://scripts/story/StoryCampaign.gd").apply_to_level(data)

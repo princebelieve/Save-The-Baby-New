@@ -11,6 +11,7 @@
 ## Friend case challenges
 
 - The inviter challenges the next unlocked campaign case. The recipient must have that same case unlocked before joining.
+- Challenges can use any positive, safely represented level number that is unlocked in the player's cloud save, including deterministic puzzle cases generated after authored level 1050. The backend must not treat 1050 as the end of the campaign.
 - Invite links expire after 14 days and can be joined by one opponent. The link page offers an Android app link and shows the code for manual entry if the app does not open.
 - Android's native share sheet sends the link. Incoming `savethebaby://challenge/<code>` links are stored on-device until the account is ready; a failed network join remains available to retry.
 - Both players can submit one result. A win scores `100 × stars + moves remaining`; a loss scores zero. There is no purchase, cash prize, or wagering in a friend challenge.
@@ -25,12 +26,13 @@
 - The top three receive 500, 250, and 100 virtual coins after the event closes. The server calculates rank and awards once per player and event. A prize remains claimable for 90 days. Those coins can buy the existing campaign tools and lives; they have no cash value and cannot be transferred.
 - The scoreboard shows friend codes instead of Google profile names. Missed submissions are saved locally while offline and retried after the cloud save syncs. Daily entry limits and prize claims are enforced by the server.
 - Rally eligibility checks the timestamps and stars in the authenticated cloud save. Because the Godot board simulation is not run on the service, a modified client can falsify a save; the event uses small virtual prizes and should not be marketed as audited competition until replay validation exists.
+- Rally entries include completed generated cases beyond level 1050 when their result and completion time have been saved to the cloud profile during the event.
 
 ## Purchases, ads, and the campaign
 
 - Google Play remains the only payment processor for coin packs. The game does not collect or store card or bank details.
 - Coins from the rally, earned campaign coins, and purchased coins stay separate in the cloud wallet and campaign save, and server-side supply purchases debit the correct balances once.
-- A rewarded ad is offered only where the game identifies a useful recovery. It remains optional; connectivity alone does not block ordinary matching, story scenes, or Case File access.
+- Campaign levels and tray boosters require an internet connection. Ads, cloud saves, friend challenges, life sharing, rallies, and real-money purchases also use network services. A rewarded ad is offered when the game identifies a useful recovery; it is optional and ad fill is not guaranteed.
 - A loss may be deliberate by a designer, but any TRAY ONLY gate must be disclosed before play and have a verified route through an owned tool, a rewarded offer, or a coin purchase. Do not promise that every hard level requires payment or an ad.
 
 ## Release checks still needed

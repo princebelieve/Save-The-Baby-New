@@ -31,24 +31,40 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 1185367,
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 1,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 36,
     "balance_reinforced_cells": [],
     "objective_balance_revision": 3,
-    "objective_balance_base_amount": 18
+    "objective_balance_base_amount": 18,
+    "balance_base_objective_amount": 24,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 4,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
-    "total": 29
+    "total": 19
   },
   "name": "The Borrowed Credential 06",
   "objectives": [
     {
-      "amount": 24,
+      "amount": 26,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -56,13 +72,13 @@
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 4,
         "y": 2
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 1,
         "y": 6

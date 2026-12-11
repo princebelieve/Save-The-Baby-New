@@ -87,7 +87,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 16,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -100,7 +100,16 @@
         "y": 4,
         "health": 1
       }
-    ]
+    ],
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 2,
+        "old_health": 3,
+        "new_health": 4
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 24
@@ -119,7 +128,7 @@
         "x": 2,
         "y": 2,
         "type": "tape",
-        "health": 3
+        "health": 4
       },
       {
         "x": 5,

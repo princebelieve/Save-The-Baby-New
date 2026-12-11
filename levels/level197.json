@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Collect 20 fingerprints to compare the photographer's copy with the estate's retained print.",
+  "description": "Collect 23 fingerprints to compare the photographer's copy with the estate's retained print.",
   "difficulty": "MEDIUM",
   "level_id": 197,
   "metadata": {
@@ -36,7 +36,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 15,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -49,7 +49,23 @@
         "y": 5,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 20,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 1,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 23
@@ -59,7 +75,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 20
+      "amount": 23
     }
   ],
   "obstacles": {
@@ -68,13 +84,13 @@
         "type": "tape",
         "x": 1,
         "y": 4,
-        "health": 2
+        "health": 3
       },
       {
         "type": "lock",
         "x": 6,
         "y": 3,
-        "health": 1,
+        "health": 2,
         "required_tile": "FINGERPRINT"
       }
     ],

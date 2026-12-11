@@ -1,6 +1,6 @@
 # Save the Baby: Puzzle, Progression, and Economy Rules
 
-This is the product and implementation contract for the continuing, open-ended campaign. Save The Baby has no fixed final level: new authored cases extend the same campaign through content updates. The current source has 1,050 consecutive level files, and `configs/game.json` uses `max_levels: 0` so new cases do not need a higher cap. The game discovers the contiguous level files included in the installed build; it does not generate an infinite supply of files at runtime. David is the player solving Victor's increasingly demanding puzzles. Amara is the in-world source of useful supplies and earned rewards. Victor designs the pressure and obstacles. Ethan is the rescue stake and a rare special tile.
+This is the product and implementation contract for the continuing, open-ended campaign. Save The Baby has no fixed final level. The repository contains 1,050 authored level files; after level 1050, `LevelManager` creates deterministic cases through `CampaignLevelBuilder` and the map exposes the next 49 cases around the unlocked frontier. `configs/game.json` uses `max_levels: 0`, so consecutive wins can keep advancing. The authored story currently ends at level 1050; generated cases continue puzzle progression but do not yet contain new story scenes. David solves Victor's increasingly demanding puzzles. Amara is the in-world source of useful supplies and earned rewards. Victor designs the pressure and obstacles. Ethan is the rescue stake and a rare special tile.
 
 The goal is a puzzle game where each move has a consequence. A board must not quietly complete itself after a few refills, and a player must always understand the goal, the remaining moves, and why a win or loss occurred.
 
@@ -34,23 +34,21 @@ Across multiple bands, rotate which cases are easy, hard, extremely easy, and ex
 
 Every case must be winnable from at least one legal move sequence within its move budget. The board generator must ensure a legal opening, avoid dead boards, and reject a generated objective that cannot be completed from the placed obstacles and tile pool. Difficulty comes from meaningful choices, blockers, limited moves, and objective combinations—not from a goal that is impossible or random refill luck alone.
 
-## Current expandable campaign
+## Authored campaign and generated continuation
 
-The campaign contains 1,050 numbered JSON files in levels/: level001.json through level1050.json. The original 50 files remain intact. Cases 051 through 1050 were composed offline and written as complete, editable files using the existing Levels API schema. LevelManager and the map read these files directly; missing files are not generated at runtime, and saved generation snapshots do not override them. Reward entries for the additional cases live in configs/rewards.json. The map displays 50 cases per page.
+The campaign contains 1,050 numbered JSON files in `levels/`: `level001.json` through `level1050.json`. Cases 051 through 1050 are complete, editable files and remain authoritative. `LevelManager` reads these first; for a missing level above the authored frontier it generates the definition deterministically from the level number. The map keeps the authored trail and appends 49 upcoming generated cases after the unlocked frontier. Rewards for authored cases live in `configs/rewards.json`; generated rewards follow the configured difficulty band.
 
-The optional content-building tool is tools/materialize_campaign.tscn, backed by tools/CampaignLevelBuilder.gd and configs/endless_progression.json. It skips existing files to preserve manual edits and is never called by gameplay. To add or tune a shipped case, edit its next numbered JSON file and reward entry using the existing project system. This expands the live campaign without setting a terminal level.
+`tools/materialize_campaign.tscn` and `tools/CampaignLevelBuilder.gd` can still materialize editable cases for content review. Runtime generation does not overwrite authored files. Add authored story content as separate episode updates; the generated puzzle continuation must not be described as containing new story scenes until those scenes exist.
 
-## Optional future procedural generation
+## Generated-case validation still required
 
-Procedural generation is a separate future option. It is not needed for the current open-ended, authored campaign, and it must not replace the continued release of new campaign cases.
+Runtime generation is implemented for levels beyond 1050. It uses the same level schema and a stable level-derived seed, with difficulty cadence, board shape, evidence target, blocker placement, chapter theme and a required one-hit tray-only gate every ten levels starting at 60. It must not replace authored story episodes or be treated as proof that every generated case is well balanced. Gate use requires an online connection; boosters can be earned or bought with coins, and any rewarded ad offer remains optional.
 
-1. Add configs/endless_progression.json for chapter length, difficulty cadence, objective pools, board templates, allowed modifiers, reward bands, and caps.
-2. Add an EndlessLevelGenerator that accepts a level number and stable seed and returns the same full Level JSON schema used by authored files.
-3. Build each generated case from validated templates drawn from the existing tile, powerup, obstacle, background, and prop configs. Change board silhouette, blocked cells, obstacle placement, tile weighting, objective, and visual theme as separate choices.
-4. Validate the generated data against the Level API schema, then validate that its board has legal moves and a feasible objective before passing it to BoardManager.
-5. Make the map generate virtual chapter sections on demand, using the same chapter metadata and props as authored chapters. Keep the current and next sections loaded; do not create an unbounded number of controls.
-6. Store the seed, generated definition version, completion, and reward claim in save data. Retrying a case must recreate the same board. Updating generation rules must not change an already-started case.
-7. Keep story chapters authored and continuous with the campaign. Any generated cases must support the ongoing search and must not falsely claim that the story has ended or been completed.
+1. Add board initialization, legal-opening and objective-feasibility checks for representative generated levels beyond 1050 and after generator revisions.
+2. Measure generated boards at multiple seeds and difficulty bands; the current move simulator does not prove human solvability or balance.
+3. Continue authored story episodes beyond level 1050 if the narrative is to progress with the generated puzzle frontier.
+4. Keep stable seeds and generator-version metadata so retrying a case does not silently change its board after an update.
+5. Keep map rendering bounded to nearby visible chapters even as the numbered campaign grows.
 
 The generator owns composition only. LevelManager loads and validates definitions, BoardManager creates boards, Board resolves matches and blockers, RewardManager grants configured rewards, and EconomyManager owns persistent resources. Constants.gd contains structural enums and paths only.
 
@@ -70,7 +68,7 @@ Current reward hooks:
 
 These values are tuning data, not permanent promises. Adjust them by testing progression pace and expected player spend. Reward amounts should make ordinary play useful while leaving a real choice about when to spend. No level may require a paid item: every case needs a fair free solution, and retrying must remain possible through earned lives or regeneration.
 
-Google Play billing and rewarded ads are integrated through their platform adapters. Purchases and ads are optional, online services; campaign play, earned coins, and locally owned supplies remain available offline. Keep an ad reward opt-in and grant it only after the provider confirms completion. Hide unavailable offers and never display a purchase or ad as successful before platform confirmation. Keep prices, reward amounts, offer frequency, and availability in configuration; do not put store logic in Board or tile code.
+Google Play billing and rewarded ads are integrated through their platform adapters. Starting a campaign level and using a tray booster require an internet connection; ad and purchase services can still be unavailable even when connected. Keep an ad reward opt-in and grant it only after the provider confirms completion. Hide unavailable offers and never display a purchase or ad as successful before platform confirmation. Keep prices, reward amounts, offer frequency, and availability in configuration; do not put store logic in Board or tile code.
 
 ## Board and map variety
 
@@ -102,7 +100,7 @@ Each authored case should have a short design note naming the rule it teaches or
 The current runtime still has these known extension points:
 
 - _get_primary_objective() and the gameplay HUD primarily model one evidence objective; the added blocker requirement is a secondary counter. Full objectives[] support needs a generalized objective tracker rather than more conditionals in Game.gd.
-- The campaign is file-backed and open-ended, with 1,050 contiguous authored levels currently in source, paged map sections and seeded board generation. `max_levels: 0` means there is no configured final level; runtime discovers available numbered files and stops at the current content frontier. Automated checks cover added JSON files and runtime board opening; full solution search and difficulty calibration remain open. Procedural endless generation is not enabled.
+- The campaign is file-backed and open-ended, with 1,050 contiguous authored levels currently in source, paged map sections and seeded board generation. `max_levels: 0` means there is no configured final level; runtime generates numbered puzzle cases beyond the current content frontier. Automated checks cover authored JSON files and generated board opening; full solution search, human difficulty calibration, and new story episodes beyond 1050 remain open.
 - Platform billing and ads are implemented; production availability still depends on Play billing setup, consent, network access, ad inventory, and service configuration.
 - Difficulty definitions and progression cadence need a playable tuning pass across device sizes.
 

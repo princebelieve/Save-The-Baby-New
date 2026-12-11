@@ -1,5 +1,7 @@
 extends Node
 
+const CampaignLevelBuilder = preload("res://tools/CampaignLevelBuilder.gd")
+
 signal level_loading(level)
 signal level_loaded(level)
 signal level_started(level)
@@ -19,16 +21,22 @@ func initialize() -> void:
 
 
 func load_level(level_id: int, attempt_variant: Dictionary = {}) -> bool:
+	if level_id <= 0 or not _within_configured_limit(level_id):
+		DebugLogger.error("LevelManager: Level is outside the configured campaign -> %d" % level_id)
+		return false
 	level_loading.emit(level_id)
 	SignalBus.level_loading.emit(level_id)
 
 	var path := _build_level_path(level_id)
 
-	if not JsonLoader.file_exists(path):
-		DebugLogger.error("LevelManager: Level file not found -> %s" % path)
-		return false
-
-	var data := JsonLoader.load_file(path)
+	var data: Dictionary
+	if JsonLoader.file_exists(path):
+		data = JsonLoader.load_file(path)
+	else:
+		data = CampaignLevelBuilder.generate(level_id)
+		if data.is_empty():
+			DebugLogger.error("LevelManager: Level file not found and no generated case is available -> %s" % path)
+			return false
 	if not attempt_variant.is_empty() and int(attempt_variant.get("level_id",0)) == level_id:
 		data = attempt_variant.duplicate(true)
 
@@ -118,7 +126,12 @@ func is_last_level() -> bool:
 
 
 func has_level(level_id: int) -> bool:
-	return level_id > 0 and JsonLoader.file_exists(_build_level_path(level_id))
+	return level_id > 0 and _within_configured_limit(level_id) and (JsonLoader.file_exists(_build_level_path(level_id)) or CampaignLevelBuilder.can_generate(level_id))
+
+
+func _within_configured_limit(level_id: int) -> bool:
+	var maximum := int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 0))
+	return maximum <= 0 or level_id <= maximum
 
 
 func _build_level_path(level_id: int) -> String:

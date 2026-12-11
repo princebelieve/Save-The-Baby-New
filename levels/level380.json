@@ -16,8 +16,8 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara remembers Adrian's visits to her stall.",
-  "difficulty": "HARD",
+  "description": "Critical Case: Amara remembers Adrian's visits to her stall. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
+  "difficulty": "CRITICAL_CASE",
   "level_id": 380,
   "metadata": {
     "chapter_end_level": 380,
@@ -31,12 +31,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 3751123,
     "season": 4,
     "season_title": "The Heart He Couldn't Claim",
     "episode_id": 33,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -54,7 +54,43 @@
         "y": 3,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 4,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "recommended_booster": "thunder",
+    "scout_supply": false,
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 27
@@ -62,7 +98,7 @@
   "name": "A Man Who Returned 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "RECORDER",
       "type": "COLLECT_ITEMS"
     }
@@ -70,42 +106,44 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "tape",
+        "health": 1,
+        "type": "lock",
         "x": 1,
-        "y": 4
+        "y": 4,
+        "inventory_only": true
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 4,
         "y": 3
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "chain",
         "x": 1,
         "y": 3
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 5,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 3,
         "y": 2
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 1,
         "y": 2
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [
@@ -116,7 +154,7 @@
     "enabled": true
   },
   "rewards": {
-    "coins": 60,
+    "coins": 80,
     "first_try_bonus": 10,
     "perfect_bonus": 20,
     "powerups": [],

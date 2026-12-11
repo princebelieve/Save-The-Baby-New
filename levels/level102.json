@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Recover 18 phone tiles to compare the outgoing message records.",
+  "description": "Recover 20 phone tiles to compare the outgoing message records.",
   "difficulty": "EASY",
   "level_id": 102,
   "metadata": {
@@ -36,9 +36,25 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 6,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "balance_base_objective_amount": 18,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 23
@@ -48,7 +64,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "PHONE",
-      "amount": 18
+      "amount": 20
     }
   ],
   "obstacles": {
@@ -57,14 +73,14 @@
         "type": "lock",
         "x": 2,
         "y": 5,
-        "health": 1,
+        "health": 2,
         "required_tile": "PHONE"
       },
       {
         "type": "tape",
         "x": 4,
         "y": 2,
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

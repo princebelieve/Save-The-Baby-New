@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "booster_challenges": {"first_level": 100, "interval": 50},
+  "booster_challenges": {"first_level": 60, "interval": 10},
   "return_assistance": {
     "first_level": 51,
     "minimum_failures": 3,

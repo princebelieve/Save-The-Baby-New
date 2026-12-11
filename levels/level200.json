@@ -88,7 +88,7 @@
       }
     ]
   },
-  "description": "Collect 22 fingerprints and open the order strip. Use the starting Rocket on ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Make a direct fingerprint match at the last seal.",
+  "description": "Critical Case: Collect 28 fingerprints and open the order strip. Make a direct fingerprint match at the last seal. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 200,
   "metadata": {
@@ -110,7 +110,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 15,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -123,7 +123,17 @@
         "y": 4,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 22,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 3,
+        "new_health": 4
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -133,7 +143,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 22
+      "amount": 28
     },
     {
       "type": "OPEN_ROUTE",
@@ -144,11 +154,10 @@
   "obstacles": {
     "items": [
       {
-        "type": "chain",
+        "type": "lock",
         "x": 2,
         "y": 4,
         "health": 1,
-        "requires_special": true,
         "inventory_only": true
       },
       {
@@ -167,10 +176,10 @@
         "type": "tape",
         "x": 6,
         "y": 5,
-        "health": 3
+        "health": 4
       }
     ],
-    "required_clears": 0
+    "required_clears": 3
   },
   "powerups": {
     "available": [

@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Collect 18 fingerprints to prepare the comparison.",
+  "description": "Collect 20 fingerprints to prepare the comparison.",
   "difficulty": "EASY",
   "level_id": 112,
   "metadata": {
@@ -36,9 +36,25 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 7,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "balance_base_objective_amount": 18,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 1,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 23
@@ -48,7 +64,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 18
+      "amount": 20
     }
   ],
   "obstacles": {
@@ -57,13 +73,13 @@
         "type": "tape",
         "x": 1,
         "y": 4,
-        "health": 2
+        "health": 3
       },
       {
         "type": "tape",
         "x": 6,
         "y": 4,
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

@@ -1007,6 +1007,8 @@ func _special_targets(kind: String, origin: Vector2i, target_type: int) -> Array
 func suggest_tray_booster(inventory: Dictionary, objective_type: int, target_obstacles: bool, finish_requirements := Vector2i.ZERO, finish_route := false) -> Dictionary:
 	var best := {}
 	var best_score := 0
+	var partial_best := {}
+	var partial_score := 0
 	var gate_candidate := {}
 	var gate_score := 0
 	for kind in ["rocket", "bomb", "thunder"]:
@@ -1019,6 +1021,7 @@ func suggest_tray_booster(inventory: Dictionary, objective_type: int, target_obs
 			var blockers := {}
 			var cleared := {}
 			var tray_seals := {}
+			var route_blockers := {}
 			for hit in targets:
 				if int(hit.get_tile_type()) == objective_type:
 					score += 1
@@ -1034,6 +1037,8 @@ func suggest_tray_booster(inventory: Dictionary, objective_type: int, target_obs
 							var required := str(obstacle.get_meta("required_tile", ""))
 							if required.is_empty() or int(hit.get_tile_type()) == int(Constants.TileType.get(required, -1)):
 								blockers[cell] = true
+								if _level_data.get("board", {}).get("route_cells", []).any(func(entry): return _read_board_cell(entry) == cell):
+									route_blockers[cell] = true
 								if bool(obstacle.get_meta("inventory_only", false)):
 									tray_seals[cell] = true
 								if obstacle.get_obstacle_state().get_health() == 1:
@@ -1043,17 +1048,31 @@ func suggest_tray_booster(inventory: Dictionary, objective_type: int, target_obs
 				if candidate_score > gate_score:
 					gate_score = candidate_score
 					gate_candidate = {"kind": kind, "cell": origin, "gate_only": true}
-			if score < finish_requirements.x or cleared.size() < finish_requirements.y:
-				continue
-			if finish_route and _level_data.get("board", {}).get("route_cells", []).any(func(entry):
+			var route_hits := route_blockers.size()
+			var route_opened: bool = not finish_route or not _level_data.get("board", {}).get("route_cells", []).any(func(entry):
 				var cell := _read_board_cell(entry)
-				return not is_playable_cell(cell) or (_obstacles.has(cell) and not cleared.has(cell))):
-				continue
-			score += blockers.size() * 3
-			if score > best_score:
-				best_score = score
-				best = {"kind": kind, "cell": origin}
-	return best if not best.is_empty() else gate_candidate
+				return not is_playable_cell(cell) or (_obstacles.has(cell) and not cleared.has(cell)))
+			var completes_case: bool = score >= finish_requirements.x and cleared.size() >= finish_requirements.y and route_opened
+			var candidate := {
+				"kind": kind, "cell": origin, "objective_hits": score,
+				"blockers_hit": blockers.size(), "blockers_cleared": cleared.size(),
+				"route_hits": route_hits, "partial": not completes_case
+			}
+			if completes_case:
+				var completion_score := score + blockers.size() * 3 + route_hits * 2
+				if completion_score > best_score:
+					best_score = completion_score
+					best = candidate
+			elif score > 0 or blockers.size() > 0 or route_hits > 0:
+				# Offer a tool that makes visible progress even when one activation
+				# cannot finish every remaining goal. The result screen names its impact.
+				var progress_score := mini(score, finish_requirements.x) * 2
+				progress_score += mini(blockers.size(), finish_requirements.y) * 3
+				progress_score += route_hits * 5
+				if progress_score > partial_score:
+					partial_score = progress_score
+					partial_best = candidate
+	return best if not best.is_empty() else (gate_candidate if not gate_candidate.is_empty() else partial_best)
 
 
 func expand_special_targets(tiles: Array, excluded: Tile = null) -> Array:

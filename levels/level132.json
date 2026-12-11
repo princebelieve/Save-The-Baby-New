@@ -33,7 +33,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Collect 21 recorder tiles to recover the first part of the witness statement.",
+  "description": "Collect 23 recorder tiles to recover the first part of the witness statement.",
   "difficulty": "EASY",
   "level_id": 132,
   "metadata": {
@@ -53,9 +53,25 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 9,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "balance_base_objective_amount": 21,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 24
@@ -65,7 +81,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "amount": 21
+      "amount": 23
     }
   ],
   "obstacles": {
@@ -74,13 +90,13 @@
         "type": "tape",
         "x": 2,
         "y": 3,
-        "health": 2
+        "health": 3
       },
       {
         "type": "tape",
         "x": 5,
         "y": 3,
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

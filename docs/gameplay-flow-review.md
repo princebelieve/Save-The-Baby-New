@@ -1,4 +1,6 @@
-# Gameplay flow review ? 18 November 2026
+# Gameplay flow review - historical snapshot, 18 November 2026
+
+> The difficulty status below predates the 10 December 2026 campaign rebalance. See `docs/design/Business_Balance_2026-12-10.md` for the current rule changes and measured sample. The flow and audio notes remain the 18 November findings.
 
 Implemented source changes (no Android build):
 - Chains and locks anchor captive tiles; tape is a flowing coating; other hazards occupy cells without a hidden tile.
@@ -14,7 +16,7 @@ Validation:
 - Twelve sampled levels, three move policies: zero technical failures. Level 16 initially appeared to fail because the bot counted a destruction objective as collection; correcting the bot yielded 3/3 wins. Other sampled levels yielded 33/33 wins.
 
 Outstanding:
-- Difficulty is still too forgiving in this sample. No blanket health/move-budget retuning has been applied.
+- Difficulty and blocker-health tuning were later applied in balance revision 2; the 18 November sample is retained as historical evidence only.
 - Full phone visual/audio verification and wider difficulty calibration remain.
 - The difficulty_checks campaign fixture failed at scout-supply selection and must be repaired before claiming that suite passes.
 

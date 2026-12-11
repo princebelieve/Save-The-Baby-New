@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Recover 21 fingerprints from the service door and its handle.",
+  "description": "Recover 24 fingerprints from the service door and its handle.",
   "difficulty": "MEDIUM",
   "level_id": 127,
   "metadata": {
@@ -36,7 +36,7 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 8,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -49,7 +49,23 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 21,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 24
@@ -59,7 +75,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 21
+      "amount": 24
     }
   ],
   "obstacles": {
@@ -68,13 +84,13 @@
         "type": "tape",
         "x": 2,
         "y": 2,
-        "health": 2
+        "health": 3
       },
       {
         "type": "lock",
         "x": 5,
         "y": 4,
-        "health": 1,
+        "health": 2,
         "required_tile": "FINGERPRINT"
       }
     ],

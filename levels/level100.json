@@ -92,7 +92,7 @@
       }
     ]
   },
-  "description": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape.",
+  "description": "Critical Case: Recover 26 key tiles and open the marked ledger route. Match keys beside the seal and clear the last tape. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 100,
   "metadata": {
@@ -109,12 +109,12 @@
     ],
     "notes": "Recover 21 key tiles and open the marked ledger route. The starting Rocket can clear ordinary blockers; the TRAY ONLY chain needs a Rocket, Bomb, or Thunder fired from the booster tray. Match keys beside the seal and clear the last tape.",
     "seed": 1533803,
-    "recommended_booster": "rocket",
+    "recommended_booster": "bomb",
     "scout_supply": true,
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 5,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -122,7 +122,17 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 21,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -132,7 +142,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "KEY",
-      "amount": 21
+      "amount": 26
     },
     {
       "type": "OPEN_ROUTE",
@@ -145,9 +155,8 @@
       {
         "x": 2,
         "y": 3,
-        "type": "chain",
+        "type": "lock",
         "health": 1,
-        "requires_special": true,
         "inventory_only": true
       },
       {
@@ -166,10 +175,10 @@
         "x": 6,
         "y": 5,
         "type": "tape",
-        "health": 2
+        "health": 3
       }
     ],
-    "required_clears": 0
+    "required_clears": 3
   },
   "powerups": {
     "available": [

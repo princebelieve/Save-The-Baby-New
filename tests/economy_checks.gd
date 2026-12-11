@@ -126,6 +126,8 @@ func _run() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 func _check_loss_offer_prices(game: Game, economy: EconomyManager) -> void:
+	await get_tree().process_frame
+	var shop = game._coin_shop
 	var manager := game.get_node("Managers/LevelManager")
 	check(manager.load_level(49), "Factory booster-gate level loads for the loss offer")
 	game._current_level_id = 49
@@ -142,6 +144,8 @@ func _check_loss_offer_prices(game: Game, economy: EconomyManager) -> void:
 	game._attempt_failure_recorded = true
 	game._ad_revived = false
 	game._tray_recovery_used = false
+	economy.set_coins(200)
+	economy.set_lives(0)
 	var expected_rescue := game._board.suggest_tray_booster({"rocket": 1, "bomb": 1, "thunder": 1}, -1, true, Vector2i(0, 3), false)
 	await game._show_level_result(false)
 	var captions: Array[String] = []
@@ -153,6 +157,15 @@ func _check_loss_offer_prices(game: Game, economy: EconomyManager) -> void:
 	check(not kind.is_empty() and captions.has("GET %s | %d COINS" % [kind, price]), "Loss offer shows the exact helpful booster and coin cost")
 	check(captions.has("Watch ad: +1 %s to open the tray seal" % kind.capitalize()), "Loss offer names the rewarded booster and the gate it opens")
 	check(captions.has("CONTINUE +5 MOVES | 500 COINS"), "Loss offer shows the exact price for extra moves")
+	var life_button := game._result_layer.find_child("RetryOrLifeButton", true, false) as Button
+	check(life_button != null and life_button.text == "GET 1 LIFE | 200 COINS", "Zero-life failure offers a priced life to retry the same case")
+	if life_button != null:
+		life_button.pressed.emit()
+		check(shop._layer != null and shop._focus == "lives", "Life recovery action opens the life and refill choices")
+		await shop._complete_buy("life", 200)
+		check(economy.get_lives() == 1 and life_button.text == "RETRY CASE", "Buying one life makes retrying this failed case available immediately")
+		shop._close()
+		await get_tree().process_frame
 
 
 func _check_help_preferences(game: Game) -> void:

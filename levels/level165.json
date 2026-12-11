@@ -92,7 +92,7 @@
       }
     ]
   },
-  "description": "Collect 21 recorder tiles and open the duplicate. Blast the chain, then match recorder tiles directly beside the seal.",
+  "description": "Collect 26 recorder tiles and open the duplicate. Blast the chain, then match recorder tiles directly beside the seal.",
   "difficulty": "HARD",
   "level_id": 165,
   "metadata": {
@@ -112,7 +112,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 12,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -125,7 +125,17 @@
         "y": 6,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 21,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -135,7 +145,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "amount": 21
+      "amount": 26
     },
     {
       "type": "OPEN_ROUTE",
@@ -168,7 +178,7 @@
         "type": "tape",
         "x": 6,
         "y": 5,
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

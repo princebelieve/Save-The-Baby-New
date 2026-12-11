@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Separate checks distinguish the sites. TRAY ONLY seal: use a Rocket, Bomb, or Thunder from the booster tray; board-created specials and cascades do not open it.",
+  "description": "Critical Case: Separate checks distinguish the sites. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 900,
   "metadata": {
@@ -31,14 +31,14 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 7869003,
-    "recommended_booster": "bomb",
+    "recommended_booster": "rocket",
     "scout_supply": true,
     "season": 9,
     "season_title": "The House That Must Answer",
     "episode_id": 85,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -56,7 +56,41 @@
         "y": 6,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 5,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 27
@@ -64,7 +98,7 @@
   "name": "Two Houses 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "PHONE",
       "type": "COLLECT_ITEMS"
     }
@@ -72,44 +106,45 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 5,
         "y": 2,
         "inventory_only": false
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "chain",
         "x": 4,
         "y": 1
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "tape",
         "x": 6,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 5,
         "y": 5
       },
       {
         "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 5,
         "y": 6,
         "inventory_only": true
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 1,
         "y": 5
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [

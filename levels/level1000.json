@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
+  "description": "Critical Case: Authenticate the receipt and its time. Collect 38 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Break chain 1 before opening seal 2. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 1000,
   "metadata": {
@@ -42,12 +42,12 @@
     ],
     "notes": "Authenticate the receipt and its time. Collect 30 key tiles and clear all 6 blockers. Clear a key beside each marked seal. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain. Break chain 1 before opening seal 2.",
     "seed": 8660903,
-    "recommended_booster": "rocket",
+    "recommended_booster": "bomb",
     "scout_supply": false,
     "season": 10,
     "season_title": "The Distance Between Two Voices",
     "episode_id": 95,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -65,7 +65,41 @@
         "y": 5,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 1,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 30
@@ -73,7 +107,7 @@
   "name": "The Time We Can Prove 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "KEY",
       "type": "COLLECT_ITEMS"
     }
@@ -81,7 +115,7 @@
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 1,
         "y": 4,
@@ -93,13 +127,13 @@
         ]
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "tape",
         "x": 4,
         "y": 3
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 5,
         "y": 5,
@@ -107,25 +141,25 @@
       },
       {
         "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 5,
         "y": 6,
-        "requires_special": true,
         "inventory_only": true
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 3,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 4,
         "y": 5
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [

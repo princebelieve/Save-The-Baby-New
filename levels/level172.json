@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Collect 20 clock tiles to date the shoe receipt against Amara's pay record.",
+  "description": "Collect 22 clock tiles to date the shoe receipt against Amara's pay record.",
   "difficulty": "EASY",
   "level_id": 172,
   "metadata": {
@@ -36,9 +36,25 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 13,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
-    "balance_reinforced_cells": []
+    "balance_reinforced_cells": [],
+    "balance_base_objective_amount": 20,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 23
@@ -48,7 +64,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "CLOCK",
-      "amount": 20
+      "amount": 22
     }
   ],
   "obstacles": {
@@ -57,13 +73,13 @@
         "type": "tape",
         "x": 2,
         "y": 3,
-        "health": 2
+        "health": 3
       },
       {
         "type": "lock",
         "x": 5,
         "y": 4,
-        "health": 1,
+        "health": 2,
         "required_tile": "CLOCK"
       }
     ],

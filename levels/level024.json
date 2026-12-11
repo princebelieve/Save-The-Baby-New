@@ -1,207 +1,228 @@
 {
-    "story": {
-        "return_to_map": true,
-        "after_level": "",
-        "before_level": "",
-        "first_clear": "",
-        "win_outcome": "Morris opens the passage. In the evidence room, he can show Amara which parts of her account can be checked."
-    },
-    "metadata": {
-        "chapter_end_level": 30,
-        "map_landmark": "police_car_topdown_cutout.png",
-        "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
-        "author": "Save The Baby",
-        "chapter_title": "Police Station",
-        "map_background": "riverbank_map_section_cutout.png",
-        "chapter_start_level": 23,
-        "chapter_id": 4,
-        "map_props": [
-            "police_car_topdown_cutout.png",
-            "wooden_fence_cutout.png"
-        ],
-        "balance_version": 2,
-        "balance_revision": 1,
-        "balance_base_moves": 32,
-        "balance_reinforced_cells": [
-            {
-                "x": 5,
-                "y": 5,
-                "health": 1
-            }
-        ]
-    },
-    "board": {
-        "columns": 8,
-        "spawn_points": [],
-        "tile_size": 64,
-        "locked_cells": [],
-        "blocked_cells": [
-            [
-                3,
-                0
-            ],
-            [
-                4,
-                0
-            ],
-            [
-                0,
-                3
-            ],
-            [
-                7,
-                4
-            ],
-            [
-                3,
-                7
-            ],
-            [
-                4,
-                7
-            ]
-        ],
-        "rows": 8,
-        "detective_start": [
-            2,
-            1
-        ],
-        "route_cells": [
-            [
-                1,
-                2
-            ],
-            [
-                2,
-                2
-            ],
-            [
-                3,
-                2
-            ],
-            [
-                4,
-                2
-            ],
-            [
-                5,
-                2
-            ],
-            [
-                6,
-                2
-            ]
-        ]
-    },
-    "powerups": {
-        "enabled": true,
-        "available": [
-            "ROCKET",
-            "BOMB",
-            "THUNDER"
-        ]
-    },
-    "tile_pool": {
-        "tiles": [
-            "key",
-            "phone",
-            "fingerprint",
-            "recorder",
-            "clock",
-            "ethan",
-            "detective",
-            "victor"
-        ],
-        "weights": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            1,
-            1,
-            1
-        ]
-    },
-    "difficulty": "INTRODUCTION",
-    "objectives": [
-        {
-            "type": "OPEN_ROUTE",
-            "target": "CHAIN",
-            "amount": 0
-        }
+  "story": {
+    "return_to_map": true,
+    "after_level": "",
+    "before_level": "",
+    "first_clear": "",
+    "win_outcome": "Morris opens the passage. In the evidence room, he can show Amara which parts of her account can be checked."
+  },
+  "metadata": {
+    "chapter_end_level": 30,
+    "map_landmark": "police_car_topdown_cutout.png",
+    "version": 1,
+    "notes": "Academy progression: teach before availability, then practice and mastery.",
+    "author": "Save The Baby",
+    "chapter_title": "Police Station",
+    "map_background": "riverbank_map_section_cutout.png",
+    "chapter_start_level": 23,
+    "chapter_id": 4,
+    "map_props": [
+      "police_car_topdown_cutout.png",
+      "wooden_fence_cutout.png"
     ],
-    "audio": {
-        "music": "",
-        "victory": "",
-        "game_over": ""
-    },
-    "level_id": 24,
-    "settings": {
-        "allow_shuffle": true,
-        "allow_boosters": true,
-        "time_limit": 0,
-        "available_boosters": [
-            "rocket",
-            "bomb",
-            "thunder",
-            "ethan"
-        ]
-    },
-    "description": "Open the marked passage to the evidence room. Swipe Morris over the chain to clear it, then aim a special at the BLAST trap.",
-    "tutorial": {
-        "enabled": true,
-        "steps": [
-            {
-                "mechanic": "character_tiles",
-                "message": "A three-wave cascade earns an Ethan wildcard: Ethan plus two matching pieces clears automatically. Victor arrives once after 75% of your moves are used. Swap him to replace all tiles without collecting clues or clearing blockers. Detective matches can grant Ethan gifts. Tap a tray gift to place that same wildcard near useful objective clues automatically. Matching Ethan grants five extra moves."
-            }
-        ]
-    },
-    "obstacles": {
-        "items": [
-            {
-                "x": 2,
-                "y": 2,
-                "type": "chain",
-                "health": 2
-            },
-            {
-                "x": 5,
-                "y": 5,
-                "type": "lock",
-                "health": 2
-            },
-            {
-                "x": 2,
-                "y": 5,
-                "type": "missile",
-                "health": 1
-            },
-            {
-                "x": 5,
-                "y": 2,
-                "type": "electric_trap",
-                "health": 1,
-                "requires_special": true
-            }
-        ],
-        "required_clears": 0
-    },
-    "background": {
-        "parallax": false,
-        "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
-    },
-    "moves": {
-        "total": 22
-    },
-    "rewards": {
-        "powerups": [],
-        "perfect_bonus": 20,
-        "coins": 35,
-        "stars": 3,
-        "first_try_bonus": 10
-    },
-    "name": "Detective Morris"
+    "balance_version": 2,
+    "balance_revision": 4,
+    "balance_base_moves": 32,
+    "balance_reinforced_cells": [
+      {
+        "x": 5,
+        "y": 5,
+        "health": 1
+      }
+    ],
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
+  },
+  "board": {
+    "columns": 8,
+    "spawn_points": [],
+    "tile_size": 64,
+    "locked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "rows": 8,
+    "detective_start": [
+      2,
+      1
+    ],
+    "route_cells": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ]
+    ]
+  },
+  "powerups": {
+    "enabled": true,
+    "available": [
+      "ROCKET",
+      "BOMB",
+      "THUNDER"
+    ]
+  },
+  "tile_pool": {
+    "tiles": [
+      "key",
+      "phone",
+      "fingerprint",
+      "recorder",
+      "clock",
+      "ethan",
+      "detective",
+      "victor"
+    ],
+    "weights": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      1,
+      1,
+      1
+    ]
+  },
+  "difficulty": "INTRODUCTION",
+  "objectives": [
+    {
+      "type": "OPEN_ROUTE",
+      "target": "CHAIN",
+      "amount": 0
+    }
+  ],
+  "audio": {
+    "music": "",
+    "victory": "",
+    "game_over": ""
+  },
+  "level_id": 24,
+  "settings": {
+    "allow_shuffle": true,
+    "allow_boosters": true,
+    "time_limit": 0,
+    "available_boosters": [
+      "rocket",
+      "bomb",
+      "thunder",
+      "ethan"
+    ]
+  },
+  "description": "Open the marked passage to the evidence room. Swipe Morris over the chain to clear it, then aim a special at the BLAST trap.",
+  "tutorial": {
+    "enabled": true,
+    "steps": [
+      {
+        "mechanic": "character_tiles",
+        "message": "A three-wave cascade earns an Ethan wildcard: Ethan plus two matching pieces clears automatically. Victor arrives once after 75% of your moves are used. Swap him to replace all tiles without collecting clues or clearing blockers. Detective matches can grant Ethan gifts. Tap a tray gift to place that same wildcard near useful objective clues automatically. Matching Ethan grants five extra moves."
+      }
+    ]
+  },
+  "obstacles": {
+    "items": [
+      {
+        "x": 2,
+        "y": 2,
+        "type": "chain",
+        "health": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "type": "lock",
+        "health": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "type": "missile",
+        "health": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "electric_trap",
+        "health": 1,
+        "requires_special": true
+      }
+    ],
+    "required_clears": 0
+  },
+  "background": {
+    "parallax": false,
+    "image": "res://assets/sprites/backgrounds/grass_board_background.jpeg"
+  },
+  "moves": {
+    "total": 22
+  },
+  "rewards": {
+    "powerups": [],
+    "perfect_bonus": 20,
+    "coins": 35,
+    "stars": 3,
+    "first_try_bonus": 10
+  },
+  "name": "Detective Morris"
 }

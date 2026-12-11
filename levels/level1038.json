@@ -31,12 +31,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 8961825,
     "season": 10,
     "season_title": "The Distance Between Two Voices",
     "episode_id": 99,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -54,7 +54,47 @@
         "y": 4,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 1,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 27
@@ -62,7 +102,7 @@
   "name": "A Statement for Tomorrow 08",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -70,37 +110,37 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 6,
         "y": 1
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "chain",
         "x": 2,
         "y": 3
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "tape",
         "x": 6,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 4,
         "y": 1
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 5,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 1,
         "y": 3

@@ -31,12 +31,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 2547435,
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 18,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -49,7 +49,47 @@
         "y": 6,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 1,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 27
@@ -57,7 +97,7 @@
   "name": "The Missing Page 08",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -65,37 +105,37 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 2,
         "y": 1
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "chain",
         "x": 5,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 5,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 5,
         "y": 1
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 1,
         "y": 2
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 1,
         "y": 4

@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Recover 20 fingerprints to check who handled the loose entry.",
+  "description": "Recover 23 fingerprints to check who handled the loose entry.",
   "difficulty": "MEDIUM",
   "level_id": 97,
   "metadata": {
@@ -36,7 +36,7 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 5,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
     "balance_reinforced_cells": [
       {
@@ -44,7 +44,23 @@
         "y": 3,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 20,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -54,7 +70,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 20
+      "amount": 23
     }
   ],
   "obstacles": {
@@ -63,13 +79,13 @@
         "x": 2,
         "y": 5,
         "type": "tape",
-        "health": 2
+        "health": 3
       },
       {
         "x": 4,
         "y": 5,
         "type": "tape",
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

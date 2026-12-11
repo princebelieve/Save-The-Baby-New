@@ -210,10 +210,10 @@ func configure_board_overlay(cell_size: float, rule_badge := "") -> void:
 	add_child(badge)
 	_health_label = Label.new()
 	_health_label.name = "BlockerHealth"
-	_health_label.position = Vector2(cell_size * 0.14, -cell_size * 0.47)
-	_health_label.size = Vector2(cell_size * 0.30, cell_size * 0.26)
+	_health_label.position = Vector2(cell_size * 0.10, -cell_size * 0.48)
+	_health_label.size = Vector2(cell_size * 0.40, cell_size * 0.34)
 	_health_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_health_label.add_theme_font_size_override("font_size", maxi(12, roundi(cell_size * 0.22)))
+	_health_label.add_theme_font_size_override("font_size", maxi(16, roundi(cell_size * 0.30)))
 	_health_label.add_theme_color_override("font_color", Color("#fff4ad"))
 	_health_label.add_theme_color_override("font_outline_color", Color("#281b30"))
 	_health_label.add_theme_constant_override("outline_size", 3)

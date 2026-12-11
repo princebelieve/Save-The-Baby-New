@@ -1,12 +1,12 @@
 # Release and source status snapshot — 1 November 2026
 
-> This is a historical validation report, not a statement of today's production rollout. The source contains 1,050 numbered levels and `configs/game.json` sets `max_levels` to `0`, so the campaign has no fixed final level. Android APK/AAB export presets are now version code 15; the November version 8/50-level listing is historical. See `docs/Store_Metadata_Audit_2026-12-10.md` for the current campaign and metadata notes.
+> This file preserves a historical validation report, not today's production state. At the time it was written it documented 1,050 authored levels and `max_levels: 0`; the current source also generates puzzle cases beyond that authored frontier. The authored story still ends at level 1050. Android APK/AAB export presets use version code 16; the November version 8/50-level listing is historical. See `docs/Store_Metadata_Audit_2026-12-10.md` and `docs/design/Business_Balance_2026-12-10.md` for current notes.
 
 This is a polished development build, not a certified Play Store release or a claim of parity with Candy Crush or Gossip Harbor.
 
 ## Campaign contract
 
-The original 50 authored levels are the campaign opening, not a separate game or campaign limit. The source currently contains levels 1–1,050. The campaign has no fixed final level; later numbered content continues the same progression and story. Completing the latest available case returns to the map until the next content expansion is installed. Progression and story checks for the expanded campaign are documented under `docs/design/` and `docs/testing/`.
+The original 50 authored levels are the campaign opening, not a separate game or campaign limit. The source contains levels 1-1,050 as authored JSON and generates puzzle cases beyond them at runtime. The authored story currently covers levels 1-1,050; generated cases continue puzzle progression without adding new story scenes. Progression and balance evidence are documented under `docs/design/`.
 
 ## Implemented in this pass
 

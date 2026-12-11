@@ -21,6 +21,7 @@ var _ads: AdManager
 var _ad_attempt := 0
 var _ad_revived := false
 var _result_ad_shown := false
+var _network_gate_busy := false
 
 var _coin_shop: Node
 var _paid_revived := false
@@ -2184,12 +2185,15 @@ func _show_campaign_map_coach() -> void:
 func _load_campaign_level_records() -> Array[Dictionary]:
 	var records: Array[Dictionary] = []
 	var maximum := int(ConfigLoader.load_config(Constants.ConfigPaths.GAME).get("max_levels", 0))
+	var builder = preload("res://tools/CampaignLevelBuilder.gd")
+	var authored_last := int(builder.last_level())
+	var visible_last := maximum if maximum > 0 else maxi(authored_last, _highest_unlocked_level + 49)
 	var level_id := 1
-	while maximum <= 0 or level_id <= maximum:
+	while level_id <= visible_last:
 		var path := "res://levels/level%03d.json" % level_id
-		if not JsonLoader.file_exists(path):
+		var record: Dictionary = JsonLoader.load_file(path) if JsonLoader.file_exists(path) else builder.generate(level_id)
+		if record.is_empty():
 			break
-		var record := JsonLoader.load_file("res://levels/level%03d.json" % level_id)
 		if not record.is_empty():
 			records.append({"level_id": level_id, "name": record.get("name", ""), "metadata": record.get("metadata", {})})
 		level_id += 1
@@ -2485,6 +2489,14 @@ func _show_level_briefing(route_id: String) -> void:
 	objective_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	objective_copy.add_child(objective_text)
 	objective_row.add_child(objective_copy)
+	var obstacle_briefing := _format_obstacle_briefing(level_data)
+	if not obstacle_briefing.is_empty():
+		var blocker_card := PanelContainer.new()
+		blocker_card.add_theme_stylebox_override("panel", MobileGameUI.style(Color("#e9d4aa")))
+		content.add_child(blocker_card)
+		var blocker_copy := _make_label(obstacle_briefing, 24)
+		blocker_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		blocker_card.add_child(blocker_copy)
 
 	var moves_total := int(level_data.get("moves", {}).get("total", 0))
 	var difficulty := str(level_data.get("difficulty", "NORMAL")).replace("_", " ")
@@ -2529,7 +2541,7 @@ func _show_level_briefing(route_id: String) -> void:
 	play.custom_minimum_size = Vector2(350, 96)
 	play.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	play.pressed.connect(_play_ui_confirm)
-	play.pressed.connect(_begin_level.bind(route_id), CONNECT_ONE_SHOT)
+	play.pressed.connect(_begin_level.bind(route_id))
 	layout.add_child(play)
 	if sealed:
 		var back_to_map := _make_menu_button("INVESTIGATION MAP")
@@ -2567,6 +2579,39 @@ func _get_primary_objective(level_data: Dictionary) -> Dictionary:
 	if typeof(objectives) == TYPE_ARRAY and not objectives.is_empty() and typeof(objectives[0]) == TYPE_DICTIONARY:
 		return objectives[0]
 	return {}
+
+
+func _format_obstacle_briefing(level_data: Dictionary) -> String:
+	var obstacles: Array = level_data.get("obstacles", {}).get("items", [])
+	if obstacles.is_empty():
+		return ""
+	var total_hits := 0
+	var rules: Array[String] = []
+	for obstacle in obstacles:
+		if not obstacle is Dictionary:
+			continue
+		total_hits += maxi(1, int(obstacle.get("health", 1)))
+		var obstacle_rules: Array[String] = []
+		if bool(obstacle.get("inventory_only", false)):
+			obstacle_rules.append("TRAY seal: connect to the internet and use an eligible tray booster; a board-made special will not open it.")
+		if bool(obstacle.get("requires_special", false)):
+			obstacle_rules.append("BLAST seal: create a board special with a four-piece, five-piece or intersecting match, then trigger it beside the seal.")
+		if bool(obstacle.get("requires_direct_match", false)):
+			obstacle_rules.append("MATCH seal: make the named evidence match in your swap beside the seal; a falling cascade will not count.")
+		elif obstacle.has("required_tile"):
+			obstacle_rules.append("%s lock: match that evidence beside the lock." % str(obstacle.get("required_tile", "clue")).to_upper())
+		if obstacle.has("after_clear"):
+			obstacle_rules.append("Linked seal: clear the first blocker before this one can take a hit.")
+		for rule in obstacle_rules:
+			if not rules.has(rule):
+				rules.append(rule)
+	var lines := PackedStringArray([
+		"BLOCKERS | %d pieces, %d hits total" % [obstacles.size(), total_hits],
+		"Match next to a blocker to damage it. Its number shows how many eligible hits remain; each adjacent match removes one hit."
+	])
+	for rule in rules:
+		lines.append(rule)
+	return "\n".join(lines)
 
 
 func _format_objective(objective: Dictionary) -> String:
@@ -2653,6 +2698,14 @@ func _objective_icon_path(target: String) -> String:
 
 
 func _begin_level(_route_id: String) -> void:
+	if _network_gate_busy:
+		return
+	_network_gate_busy = true
+	var internet_available := await _check_internet_connection()
+	_network_gate_busy = false
+	if not internet_available:
+		_show_shop_notice("An internet connection is required to start a level. Connect to Wi-Fi or mobile data, then try again.", "CONNECTION REQUIRED")
+		return
 	# Ending a leftover story must not re-enter the briefing during this transition.
 	_pending_level_id = 0
 	_pending_story_id = ""
@@ -2951,6 +3004,24 @@ func _on_lives_changed(lives: int) -> void:
 		_lives_label.text = "%d/%d" % [lives, maximum_lives]
 	_campaign_progress.set_value("campaign", "lives", lives)
 	_persist_campaign_progress()
+	if is_instance_valid(_result_layer):
+		var recovery_button := _result_layer.find_child("RetryOrLifeButton", true, false) as Button
+		if recovery_button != null:
+			recovery_button.text = _retry_life_caption(lives)
+
+
+func _retry_life_caption(lives: int) -> String:
+	if lives > 0:
+		return "RETRY CASE"
+	var life_price := int(_coin_shop.price_for("life", self)) if is_instance_valid(_coin_shop) else 0
+	return "GET 1 LIFE | %d COINS" % life_price if life_price > 0 else "GET 1 LIFE TO RETRY"
+
+
+func _retry_or_open_life_shop() -> void:
+	if _economy_manager != null and _economy_manager.get_lives() <= 0:
+		_show_life_shop()
+		return
+	_retry_current_level()
 
 
 func _on_ethan_changed(count: int) -> void:
@@ -3597,11 +3668,39 @@ func _use_tray_booster(kind: String, cell: Vector2i) -> void:
 	var moves_at_request := _moves_remaining
 	if not is_instance_valid(board_at_request) or _board != board_at_request or _result_layer != null or _moves_remaining != moves_at_request or int(_booster_inventory.get(kind, 0)) <= 0:
 		return
+	board_at_request.lock()
+	var internet_available := await _check_internet_connection()
+	if not is_instance_valid(board_at_request):
+		return
+	board_at_request.unlock()
+	if _board != board_at_request or _result_layer != null or _moves_remaining != moves_at_request or int(_booster_inventory.get(kind, 0)) <= 0:
+		return
+	if not internet_available:
+		_cancel_booster_targeting()
+		_show_shop_notice("Connect to the internet to use a tray booster. No booster was used.", "CONNECTION REQUIRED")
+		return
 	if kind == "ethan":
 		if not _board.use_ethan_gift():
 			_effects().notice("Ethan cannot be placed right now. Your gift is saved.", DISPLAY_FONT)
 	elif _selected_booster == kind:
 		_board.use_booster_at(kind, cell)
+
+
+func _check_internet_connection() -> bool:
+	# Local editor and developer runs must remain usable for authoring and QA.
+	if Engine.is_editor_hint() or OS.has_feature("editor") or preload("res://scripts/debug/DeveloperTools.gd").enabled():
+		return true
+	var request := HTTPRequest.new()
+	request.process_mode = Node.PROCESS_MODE_ALWAYS
+	request.timeout = 5.0
+	add_child(request)
+	var error := request.request("https://connectivitycheck.gstatic.com/generate_204")
+	if error != OK:
+		request.queue_free()
+		return false
+	var response: Array = await request.request_completed
+	request.queue_free()
+	return int(response[0]) == HTTPRequest.RESULT_SUCCESS and int(response[1]) == 204
 
 
 func _cancel_booster_targeting() -> void:
@@ -3803,12 +3902,12 @@ func _show_level_result(won: bool) -> void:
 	var result_manager := get_node_or_null("Managers/LevelManager")
 	var result_data: Dictionary = result_manager.get_level_data() if result_manager != null else {}
 	if won and _is_story_final_level(result_data):
-		var story_complete := _make_label("CHAPTER COMPLETE", 36)
+		var story_complete := _make_label("CHAPTER COMPLETE" if int(result_data.get("metadata", {}).get("episode_id", 0)) > 0 else "PUZZLE CHAPTER COMPLETE", 36)
 		story_complete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		story_complete.add_theme_color_override("font_color", Color("#8b572b"))
 		content.add_child(story_complete)
 	var reward_info: Dictionary = result_data.get("rewards", {})
-	var has_next_level := result_manager != null and result_manager.has_level(_current_level_id + 1)
+	var has_next_level: bool = result_manager != null and result_manager.has_level(_current_level_id + 1)
 	var has_after_story := not _unseen_after_level_stories(result_data).is_empty()
 	if won:
 		var trophy := TextureRect.new()
@@ -3912,10 +4011,11 @@ func _show_level_result(won: bool) -> void:
 		next.pressed.connect(_next_level_after_win)
 		actions.add_child(next)
 	else:
-		if _economy_manager == null or _economy_manager.get_lives() > 0:
-			var retry := MobileGameUI.button(null, "RETRY CASE", Callable(), MobileGameUI.PINK)
-			retry.pressed.connect(_retry_current_level)
-			actions.add_child(retry)
+		var available_lives := _economy_manager.get_lives() if _economy_manager != null else 1
+		var retry := MobileGameUI.button(null, _retry_life_caption(available_lives), Callable(), MobileGameUI.PINK)
+		retry.name = "RetryOrLifeButton"
+		retry.pressed.connect(_retry_or_open_life_shop)
+		actions.add_child(retry)
 		if not _tray_recovery_used:
 			var target_type := int(Constants.TileType.get(_objective_target, -1)) if _objective_type == "COLLECT_ITEMS" else -1
 			var required_hits := Vector2i(maxi(0, _evidence_goal - _evidence_count), maxi(0, _obstacles_goal - _obstacles_cleared))
@@ -3945,6 +4045,25 @@ func _show_level_result(won: bool) -> void:
 				var use_tray := _make_menu_button(shop_caption)
 				use_tray.pressed.connect(_open_tray_recovery_offer.bind(rescue))
 				actions.add_child(use_tray)
+				if bool(rescue.get("partial", false)):
+					var impact_parts: Array[String] = []
+					var blockers_hit := int(rescue.get("blockers_hit", 0))
+					var objective_hits := int(rescue.get("objective_hits", 0))
+					var route_hits := int(rescue.get("route_hits", 0))
+					if blockers_hit > 0:
+						var blocker_impact := "hit %d blocker%s" % [blockers_hit, "s" if blockers_hit != 1 else ""]
+						if route_hits > 0:
+							blocker_impact += ", including %d on the route" % route_hits
+						impact_parts.append(blocker_impact)
+					if objective_hits > 0:
+						impact_parts.append("match %d goal tile%s" % [objective_hits, "s" if objective_hits != 1 else ""])
+					if route_hits > 0 and blockers_hit == 0:
+						impact_parts.append("hit %d route blocker%s" % [route_hits, "s" if route_hits != 1 else ""])
+					if not impact_parts.is_empty():
+						var impact_note := _make_label("This booster can " + " and ".join(impact_parts) + ".", 22)
+						impact_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+						impact_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+						actions.add_child(impact_note)
 				if not has_tool and not _ad_revived:
 					var reward_reason := " to open the tray seal" if bool(rescue.get("gate_only", false)) else ""
 					_add_reward_offer(
@@ -3961,10 +4080,6 @@ func _show_level_result(won: bool) -> void:
 			var play_on := _make_menu_button(continue_caption)
 			play_on.pressed.connect(_show_continue_shop)
 			actions.add_child(play_on)
-		if _economy_manager != null and _economy_manager.get_lives() == 0:
-			var life_shop := _make_menu_button("LIFE SHOP")
-			life_shop.pressed.connect(_show_life_shop)
-			actions.add_child(life_shop)
 	if won and first_clear and int(reward_info.get("coins", 0)) > 0:
 		_add_reward_offer(actions, "Watch an ad: +%d bonus coins" % int(reward_info.get("coins", 0)), "completion", func():
 			_economy_manager.add_coins(int(reward_info.get("coins", 0)))

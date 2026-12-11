@@ -36,11 +36,27 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 5,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 36,
     "balance_reinforced_cells": [],
     "objective_balance_revision": 3,
-    "objective_balance_base_amount": 18
+    "objective_balance_base_amount": 18,
+    "balance_base_objective_amount": 24,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -50,7 +66,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "RECORDER",
-      "amount": 24
+      "amount": 26
     }
   ],
   "obstacles": {
@@ -59,13 +75,13 @@
         "x": 2,
         "y": 4,
         "type": "tape",
-        "health": 2
+        "health": 3
       },
       {
         "x": 4,
         "y": 4,
         "type": "tape",
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

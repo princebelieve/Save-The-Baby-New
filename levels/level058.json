@@ -25,7 +25,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Clear the sealed inventory and compare the signatures. Collect 30 fingerprint tiles and clear 6 barriers. Hit the BLAST chain with a special. Two barriers are reinforced. Read their hit counts and plan where to use specials.",
+  "description": "Clear the sealed inventory and compare the signatures. Collect 38 fingerprint tiles and clear 6 barriers. Hit the BLAST chain with a special. Two barriers are reinforced. Read their hit counts and plan where to use specials.",
   "difficulty": "HARD",
   "level_id": 58,
   "metadata": {
@@ -40,12 +40,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 1201205,
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 1,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -53,15 +53,49 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 3,
+        "y": 4,
+        "old_health": 3,
+        "new_health": 4
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "old_health": 4,
+        "new_health": 5
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
-    "total": 23
+    "total": 26
   },
   "name": "The Borrowed Credential 08",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -76,31 +110,31 @@
         "requires_special": true
       },
       {
-        "health": 3,
+        "health": 4,
         "type": "tape",
         "x": 3,
         "y": 4
       },
       {
-        "health": 4,
+        "health": 5,
         "type": "lock",
         "x": 3,
         "y": 5
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 5,
         "y": 4
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 3,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 1,
         "y": 5

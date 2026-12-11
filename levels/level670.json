@@ -25,8 +25,8 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Amara requests current proof.",
-  "difficulty": "HARD",
+  "description": "Critical Case: Amara requests current proof. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
+  "difficulty": "CRITICAL_CASE",
   "level_id": 670,
   "metadata": {
     "chapter_end_level": 670,
@@ -40,12 +40,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 6047633,
     "season": 7,
     "season_title": "The Man Outside the Gate",
     "episode_id": 62,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -63,7 +63,43 @@
         "y": 6,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 4,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "recommended_booster": "bomb",
+    "scout_supply": false,
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 27
@@ -71,7 +107,7 @@
   "name": "A Demand Without a Picture 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "RECORDER",
       "type": "COLLECT_ITEMS"
     }
@@ -79,42 +115,44 @@
   "obstacles": {
     "items": [
       {
-        "health": 2,
-        "type": "chain",
+        "health": 1,
+        "type": "lock",
         "x": 6,
-        "y": 2
+        "y": 2,
+        "inventory_only": true
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "tape",
         "x": 4,
         "y": 3
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 5,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 2,
         "y": 3
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 1,
         "y": 5
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 6,
         "y": 1
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [
@@ -125,7 +163,7 @@
     "enabled": true
   },
   "rewards": {
-    "coins": 60,
+    "coins": 80,
     "first_try_bonus": 10,
     "perfect_bonus": 20,
     "powerups": [],

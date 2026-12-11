@@ -87,12 +87,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 1335828,
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 3,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -100,7 +100,17 @@
         "y": 5,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 26,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 18
@@ -108,7 +118,7 @@
   "name": "Rain Inside 05",
   "objectives": [
     {
-      "amount": 26,
+      "amount": 33,
       "target": "KEY",
       "type": "COLLECT_ITEMS"
     },
@@ -143,7 +153,7 @@
         "type": "tape",
         "x": 6,
         "y": 4,
-        "health": 2
+        "health": 3
       }
     ],
     "required_clears": 0

@@ -1,194 +1,228 @@
 {
-    "story": {
-        "return_to_map": true,
-        "after_level": "",
-        "before_level": "",
-        "first_clear": "",
-        "win_outcome": "The broken trail reconnects to the river crossing. David can check how the crew reached the far bank."
-    },
-    "metadata": {
-        "chapter_end_level": 40,
-        "map_landmark": "bush_topdown_variant_cutout.png",
-        "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
-        "author": "Save The Baby",
-        "chapter_title": "Forest Path",
-        "map_background": "river_waterfall_map_tile_cutout.png",
-        "chapter_start_level": 31,
-        "chapter_id": 5,
-        "map_props": [
-            "bush_topdown_variant_cutout.png",
-            "tree_bush_topdown_cutout.png"
-        ],
-        "balance_version": 2,
-        "balance_revision": 1,
-        "balance_base_moves": 33,
-        "balance_reinforced_cells": [
-            {
-                "x": 5,
-                "y": 5,
-                "health": 1
-            }
-        ]
-    },
-    "board": {
-        "columns": 8,
-        "spawn_points": [],
-        "tile_size": 64,
-        "locked_cells": [],
-        "blocked_cells": [],
-        "rows": 8,
-        "route_cells": [
-            [
-                1,
-                3
-            ],
-            [
-                2,
-                3
-            ],
-            [
-                3,
-                3
-            ],
-            [
-                4,
-                3
-            ],
-            [
-                4,
-                4
-            ],
-            [
-                4,
-                5
-            ],
-            [
-                5,
-                5
-            ]
-        ]
-    },
-    "powerups": {
-        "enabled": true,
-        "available": [
-            "ROCKET",
-            "BOMB",
-            "THUNDER"
-        ]
-    },
-    "tile_pool": {
-        "tiles": [
-            "key",
-            "phone",
-            "fingerprint",
-            "recorder",
-            "clock",
-            "ethan",
-            "detective",
-            "victor"
-        ],
-        "weights": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            1,
-            1,
-            1
-        ]
-    },
-    "difficulty": "STANDARD",
-    "objectives": [
-        {
-            "type": "COLLECT_ITEMS",
-            "target": "CLOCK",
-            "amount": 30
-        },
-        {
-            "type": "OPEN_ROUTE",
-            "target": "CHAIN",
-            "amount": 0
-        }
+  "story": {
+    "return_to_map": true,
+    "after_level": "",
+    "before_level": "",
+    "first_clear": "",
+    "win_outcome": "The broken trail reconnects to the river crossing. David can check how the crew reached the far bank."
+  },
+  "metadata": {
+    "chapter_end_level": 40,
+    "map_landmark": "bush_topdown_variant_cutout.png",
+    "version": 1,
+    "notes": "Academy progression: teach before availability, then practice and mastery.",
+    "author": "Save The Baby",
+    "chapter_title": "Forest Path",
+    "map_background": "river_waterfall_map_tile_cutout.png",
+    "chapter_start_level": 31,
+    "chapter_id": 5,
+    "map_props": [
+      "bush_topdown_variant_cutout.png",
+      "tree_bush_topdown_cutout.png"
     ],
-    "audio": {
-        "music": "",
-        "victory": "",
-        "game_over": ""
+    "balance_version": 2,
+    "balance_revision": 4,
+    "balance_base_moves": 33,
+    "balance_reinforced_cells": [
+      {
+        "x": 5,
+        "y": 5,
+        "health": 1
+      }
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 5,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
+  },
+  "board": {
+    "columns": 8,
+    "spawn_points": [],
+    "tile_size": 64,
+    "locked_cells": [],
+    "blocked_cells": [],
+    "rows": 8,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  "powerups": {
+    "enabled": true,
+    "available": [
+      "ROCKET",
+      "BOMB",
+      "THUNDER"
+    ]
+  },
+  "tile_pool": {
+    "tiles": [
+      "key",
+      "phone",
+      "fingerprint",
+      "recorder",
+      "clock",
+      "ethan",
+      "detective",
+      "victor"
+    ],
+    "weights": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      1,
+      1,
+      1
+    ]
+  },
+  "difficulty": "STANDARD",
+  "objectives": [
+    {
+      "type": "COLLECT_ITEMS",
+      "target": "CLOCK",
+      "amount": 33
     },
-    "level_id": 33,
-    "settings": {
-        "allow_shuffle": true,
-        "allow_boosters": true,
-        "time_limit": 0,
-        "available_boosters": [
-            "rocket",
-            "bomb",
-            "thunder",
-            "ethan"
-        ]
-    },
-    "description": "Open the broken trail and establish when the vehicle passed. Build a special for the chain in the bend.",
-    "tutorial": {
-        "enabled": false,
-        "steps": []
-    },
-    "obstacles": {
-        "items": [
-            {
-                "x": 5,
-                "y": 5,
-                "type": "lock",
-                "health": 2
-            },
-            {
-                "x": 2,
-                "y": 5,
-                "type": "missile",
-                "health": 1
-            },
-            {
-                "x": 5,
-                "y": 2,
-                "type": "electric_trap",
-                "health": 1
-            },
-            {
-                "x": 3,
-                "y": 3,
-                "type": "chain",
-                "health": 1,
-                "requires_special": true
-            },
-            {
-                "x": 4,
-                "y": 4,
-                "type": "lock",
-                "health": 1
-            },
-            {
-                "x": 1,
-                "y": 4,
-                "type": "missile",
-                "health": 1
-            }
-        ],
-        "required_clears": 0
-    },
-    "background": {
-        "parallax": false,
-        "image": "res://assets/sprites/backgrounds/dirt_board_background.jpeg"
-    },
-    "moves": {
-        "total": 29
-    },
-    "rewards": {
-        "powerups": [],
-        "perfect_bonus": 20,
-        "coins": 40,
-        "stars": 3,
-        "first_try_bonus": 10
-    },
-    "name": "A Broken Trail"
+    {
+      "type": "OPEN_ROUTE",
+      "target": "CHAIN",
+      "amount": 0
+    }
+  ],
+  "audio": {
+    "music": "",
+    "victory": "",
+    "game_over": ""
+  },
+  "level_id": 33,
+  "settings": {
+    "allow_shuffle": true,
+    "allow_boosters": true,
+    "time_limit": 0,
+    "available_boosters": [
+      "rocket",
+      "bomb",
+      "thunder",
+      "ethan"
+    ]
+  },
+  "description": "Open the broken trail and establish when the vehicle passed. Build a special for the chain in the bend.",
+  "tutorial": {
+    "enabled": false,
+    "steps": []
+  },
+  "obstacles": {
+    "items": [
+      {
+        "x": 5,
+        "y": 5,
+        "type": "lock",
+        "health": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "type": "missile",
+        "health": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "electric_trap",
+        "health": 2
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "type": "chain",
+        "health": 1,
+        "requires_special": true
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "type": "lock",
+        "health": 2
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "type": "missile",
+        "health": 2
+      }
+    ],
+    "required_clears": 0
+  },
+  "background": {
+    "parallax": false,
+    "image": "res://assets/sprites/backgrounds/dirt_board_background.jpeg"
+  },
+  "moves": {
+    "total": 29
+  },
+  "rewards": {
+    "powerups": [],
+    "perfect_bonus": 20,
+    "coins": 40,
+    "stars": 3,
+    "first_try_bonus": 10
+  },
+  "name": "A Broken Trail"
 }

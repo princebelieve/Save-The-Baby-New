@@ -33,7 +33,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Break the three barriers covering the access panel. Use a special on the BLAST chain.",
+  "description": "Break all three chains covering the access panel. Each reinforced chain needs five hits; use a special on the BLAST-marked chain.",
   "difficulty": "HARD",
   "level_id": 78,
   "metadata": {
@@ -48,12 +48,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Three chain targets: two reinforced five-hit seals and one special-only seal. Check counters and badges while planning the board.",
     "seed": 1359585,
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 3,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -61,10 +61,27 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 5,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 3,
+        "new_health": 4
+      }
+    ],
+    "special_blocker_health_policy_revision": 4,
+    "puzzle_depth_revision": 1,
+    "puzzle_depth_base_moves": 25
   },
   "moves": {
-    "total": 25
+    "total": 23
   },
   "name": "Rain Inside 08",
   "objectives": [
@@ -87,13 +104,13 @@
         "type": "chain",
         "x": 5,
         "y": 3,
-        "health": 2
+        "health": 5
       },
       {
         "type": "chain",
         "x": 6,
         "y": 5,
-        "health": 3
+        "health": 5
       }
     ],
     "required_clears": 0

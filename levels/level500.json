@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray.",
+  "description": "Critical Case: Recover Orena's controlled record. Collect 38 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 500,
   "metadata": {
@@ -31,14 +31,14 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Recover Orena\u0027s controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray.",
+    "notes": "Recover Orena's controlled record. Collect 30 clock tiles and clear all 6 blockers. Clear a clock beside each marked seal. The TRAY ONLY chain survives board blasts; hit it with a Rocket, Bomb, or Thunder from the booster tray.",
     "seed": 4701403,
     "recommended_booster": "thunder",
     "scout_supply": true,
     "season": 5,
     "season_title": "The Royal Household",
     "episode_id": 45,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -56,7 +56,41 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 3,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 28
@@ -64,7 +98,7 @@
   "name": "A Key Surrendered 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "CLOCK",
       "type": "COLLECT_ITEMS"
     }
@@ -72,7 +106,7 @@
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 3,
         "y": 2,
@@ -80,38 +114,38 @@
         "required_tile": "CLOCK"
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "lock",
         "x": 5,
         "y": 2
       },
       {
         "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 5,
         "y": 1,
-        "requires_special": true,
         "inventory_only": true
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 1,
         "y": 3
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 1,
         "y": 5
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 6,
         "y": 4
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [

@@ -153,10 +153,12 @@ func _run() -> void:
 				retry.queue_free()
 			board.queue_free()
 			await get_tree().process_frame
-	check(not manager.has_level(1051), "Campaign upper bound has no file")
-	check(manager.load_level(1050) and manager.is_last_level(), "Final case loads and is final")
-	check(manager.has_level(51) and not manager.has_level(1051), "Navigation crosses authored boundary")
+	check(manager.has_level(1051), "Endless generator exposes a case beyond authored files")
+	check(manager.load_level(1050) and not manager.is_last_level(), "Last authored case loads while generated progression remains open")
+	check(manager.has_level(51) and manager.has_level(1051), "Navigation crosses authored boundary")
 	check(manager.load_level(51) and manager.get_level_data() == JsonLoader.load_file("res://levels/level051.json"), "Loader reads the numbered JSON file")
+	check(manager.load_level(1050) and manager.next_level() and manager.current_level() == 1051, "Navigation advances from the authored frontier into generated content")
+	check(manager.load_level(1052) and int(manager.get_level_data().get("metadata", {}).get("chapter_start_level", 0)) == 1051 and int(manager.get_level_data().get("metadata", {}).get("chapter_end_level", 0)) == 1060, "Generated cases continue chapter numbering after authored content")
 	manager.queue_free()
 	database.free()
 	shuffler.free()
@@ -173,6 +175,9 @@ func _check_game_integration() -> void:
 	check(CampaignProgressStore.unlocked_level({"1": 2}, 1050) == 2, "Winning level 1 unlocks only level 2")
 	check(CampaignProgressStore.unlocked_level({"1": 2, "3": 3, "21": 3}, 1050) == 2, "Out-of-order wins cannot unlock unreached levels")
 	check(CampaignProgressStore.unlocked_level({"1": 0}, 1050) == 1, "Failed levels do not unlock the next node")
+	var endless_wins: Dictionary = {}
+	for level_id in range(1, 1051): endless_wins[str(level_id)] = 1
+	check(CampaignProgressStore.unlocked_level(endless_wins, 0) == 1051, "Unbounded progression unlocks the case after 1050 consecutive wins")
 	var real_completed: Dictionary = game._completed_levels.duplicate(true)
 	var saved_progress: String = game._campaign_progress.encode_to_text()
 	game._campaign_progress.set_value("campaign", "completed_levels", {})
@@ -209,7 +214,7 @@ func _check_game_integration() -> void:
 	game._completed_levels = real_completed
 	game._highest_unlocked_level = 1050
 	var records := game._load_campaign_level_records()
-	check(records.size() == 1050 and int(records[0].level_id) == 1 and int(records.back().level_id) == 1050, "Map exposes the complete trail")
+	check(records.size() == 1099 and int(records[0].level_id) == 1 and int(records.back().level_id) == 1099, "Map exposes the authored trail and the next 49 generated cases")
 	game._campaign_coach_shown = true
 	game._show_campaign_map("alone")
 	await get_tree().process_frame

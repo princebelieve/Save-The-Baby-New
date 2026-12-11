@@ -1,226 +1,239 @@
 {
-    "story": {
-        "return_to_map": true,
-        "after_level": ["season10", "access_log_verified"],
-        "before_level": "",
-        "first_clear": "",
-        "achieves_objective": "Original factory access entry recovered.",
-        "win_outcome": "The entry bears Amara's name. David needs to show it to her before drawing conclusions."
-    },
-    "metadata": {
-        "chapter_end_level": 50,
-        "map_landmark": "wooden_bridge_cutout.png",
-        "version": 1,
-        "notes": "Academy progression: teach before availability, then practice and mastery.",
-        "author": "Save The Baby",
-        "chapter_title": "Victor's Factory",
-        "map_background": "factory_map_section_cutout.png",
-        "chapter_start_level": 41,
-        "chapter_id": 6,
-        "map_props": [
-            "police_car_topdown_cutout.png",
-            "wooden_bridge_cutout.png"
-        ],
-        "balance_version": 2,
-        "balance_revision": 1,
-        "balance_base_moves": 32,
-        "balance_reinforced_cells": [
-            {
-                "x": 2,
-                "y": 5,
-                "health": 1
-            }
-        ]
-    },
-    "board": {
-        "columns": 8,
-        "spawn_points": [],
-        "tile_size": 64,
-        "locked_cells": [],
-        "blocked_cells": [
-            [
-                3,
-                0
-            ],
-            [
-                3,
-                1
-            ],
-            [
-                3,
-                6
-            ],
-            [
-                3,
-                7
-            ],
-            [
-                4,
-                0
-            ],
-            [
-                4,
-                1
-            ],
-            [
-                4,
-                6
-            ],
-            [
-                4,
-                7
-            ]
-        ],
-        "rows": 8,
-        "route_cells": [
-            [
-                1,
-                3
-            ],
-            [
-                2,
-                3
-            ],
-            [
-                3,
-                3
-            ],
-            [
-                3,
-                4
-            ],
-            [
-                4,
-                4
-            ],
-            [
-                5,
-                4
-            ],
-            [
-                6,
-                4
-            ]
-        ],
-        "starting_specials": [
-            {
-                "cell": [
-                    2,
-                    3
-                ],
-                "kind": "rocket"
-            }
-        ]
-    },
-    "powerups": {
-        "enabled": true,
-        "available": [
-            "ROCKET",
-            "BOMB",
-            "THUNDER"
-        ]
-    },
-    "tile_pool": {
-        "tiles": [
-            "key",
-            "phone",
-            "fingerprint",
-            "recorder",
-            "clock",
-            "ethan",
-            "detective",
-            "victor"
-        ],
-        "weights": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            1,
-            1,
-            1
-        ]
-    },
-    "difficulty": "HARD",
-    "objectives": [
-        {
-            "type": "COLLECT_ITEMS",
-            "target": "KEY",
-            "amount": 28
-        },
-        {
-            "type": "OPEN_ROUTE",
-            "target": "LOCK",
-            "amount": 0
-        }
+  "story": {
+    "return_to_map": true,
+    "after_level": [
+      "season10",
+      "access_log_verified"
     ],
-    "audio": {
-        "music": "",
-        "victory": "",
-        "game_over": ""
-    },
-    "level_id": 50,
-    "settings": {
-        "allow_shuffle": true,
-        "allow_boosters": true,
-        "time_limit": 0,
-        "available_boosters": [
-            "rocket",
-            "bomb",
-            "thunder",
-            "ethan"
+    "before_level": "",
+    "first_clear": "",
+    "achieves_objective": "Original factory access entry recovered.",
+    "win_outcome": "The entry bears Amara's name. David needs to show it to her before drawing conclusions."
+  },
+  "metadata": {
+    "chapter_end_level": 50,
+    "map_landmark": "wooden_bridge_cutout.png",
+    "version": 1,
+    "notes": "Academy progression: teach before availability, then practice and mastery.",
+    "author": "Save The Baby",
+    "chapter_title": "Victor's Factory",
+    "map_background": "factory_map_section_cutout.png",
+    "chapter_start_level": 41,
+    "chapter_id": 6,
+    "map_props": [
+      "police_car_topdown_cutout.png",
+      "wooden_bridge_cutout.png"
+    ],
+    "balance_version": 2,
+    "balance_revision": 4,
+    "balance_base_moves": 32,
+    "balance_reinforced_cells": [
+      {
+        "x": 2,
+        "y": 5,
+        "health": 1
+      }
+    ],
+    "balance_base_objective_amount": 28,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
+  },
+  "board": {
+    "columns": 8,
+    "spawn_points": [],
+    "tile_size": 64,
+    "locked_cells": [],
+    "blocked_cells": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "rows": 8,
+    "route_cells": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "starting_specials": [
+      {
+        "cell": [
+          2,
+          3
         ],
-        "victor_sabotage": true
+        "kind": "rocket"
+      }
+    ]
+  },
+  "powerups": {
+    "enabled": true,
+    "available": [
+      "ROCKET",
+      "BOMB",
+      "THUNDER"
+    ]
+  },
+  "tile_pool": {
+    "tiles": [
+      "key",
+      "phone",
+      "fingerprint",
+      "recorder",
+      "clock",
+      "ethan",
+      "detective",
+      "victor"
+    ],
+    "weights": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      1,
+      1,
+      1
+    ]
+  },
+  "difficulty": "HARD",
+  "objectives": [
+    {
+      "type": "COLLECT_ITEMS",
+      "target": "KEY",
+      "amount": 35
     },
-    "description": "Recover the original entry. Blast chain 1, clear the taped turn, and make a direct key match at seal 2.",
-    "tutorial": {
-        "enabled": false,
-        "steps": []
-    },
-    "obstacles": {
-        "items": [
-            {
-                "type": "chain",
-                "x": 3,
-                "y": 3,
-                "health": 1,
-                "requires_special": true
-            },
-            {
-                "type": "lock",
-                "x": 4,
-                "y": 4,
-                "health": 1,
-                "required_tile": "KEY",
-                "requires_direct_match": true,
-                "after_clear": [
-                    3,
-                    3
-                ]
-            },
-            {
-                "type": "tape",
-                "x": 5,
-                "y": 4,
-                "health": 2
-            }
-        ],
-        "required_clears": 0
-    },
-    "background": {
-        "parallax": false,
-        "image": "res://assets/sprites/backgrounds/topdown_board_scene.jpeg"
-    },
-    "moves": {
-        "total": 28
-    },
-    "rewards": {
-        "powerups": [],
-        "perfect_bonus": 20,
-        "coins": 60,
-        "stars": 3,
-        "first_try_bonus": 10
-    },
-    "name": "The Entry in Amara's Name"
+    {
+      "type": "OPEN_ROUTE",
+      "target": "LOCK",
+      "amount": 0
+    }
+  ],
+  "audio": {
+    "music": "",
+    "victory": "",
+    "game_over": ""
+  },
+  "level_id": 50,
+  "settings": {
+    "allow_shuffle": true,
+    "allow_boosters": true,
+    "time_limit": 0,
+    "available_boosters": [
+      "rocket",
+      "bomb",
+      "thunder",
+      "ethan"
+    ],
+    "victor_sabotage": true
+  },
+  "description": "Recover the original entry. Blast chain 1, clear the taped turn, and make a direct key match at seal 2.",
+  "tutorial": {
+    "enabled": false,
+    "steps": []
+  },
+  "obstacles": {
+    "items": [
+      {
+        "type": "chain",
+        "x": 3,
+        "y": 3,
+        "health": 1,
+        "requires_special": true
+      },
+      {
+        "type": "lock",
+        "x": 4,
+        "y": 4,
+        "health": 1,
+        "required_tile": "KEY",
+        "requires_direct_match": true,
+        "after_clear": [
+          3,
+          3
+        ]
+      },
+      {
+        "type": "tape",
+        "x": 5,
+        "y": 4,
+        "health": 3
+      }
+    ],
+    "required_clears": 0
+  },
+  "background": {
+    "parallax": false,
+    "image": "res://assets/sprites/backgrounds/topdown_board_scene.jpeg"
+  },
+  "moves": {
+    "total": 28
+  },
+  "rewards": {
+    "powerups": [],
+    "perfect_bonus": 20,
+    "coins": 60,
+    "stars": 3,
+    "first_try_bonus": 10
+  },
+  "name": "The Entry in Amara's Name"
 }

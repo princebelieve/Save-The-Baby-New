@@ -91,8 +91,8 @@
       ]
     ]
   },
-  "description": "Recover 21 fingerprint tiles and open the photo sleeve. Clear its near edge, then make a direct fingerprint match at the far seal.",
-  "difficulty": "HARD",
+  "description": "Critical Case: Recover 26 fingerprint tiles and open the photo sleeve. Clear its near edge, then make a direct fingerprint match at the far seal. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
+  "difficulty": "CRITICAL_CASE",
   "level_id": 190,
   "metadata": {
     "chapter_end_level": 190,
@@ -111,7 +111,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 14,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -124,7 +124,19 @@
         "y": 3,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 21,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "recommended_booster": "bomb",
+    "scout_supply": false,
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -134,7 +146,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "FINGERPRINT",
-      "amount": 21
+      "amount": 26
     },
     {
       "type": "OPEN_ROUTE",
@@ -145,10 +157,11 @@
   "obstacles": {
     "items": [
       {
-        "type": "tape",
+        "type": "lock",
         "x": 2,
         "y": 2,
-        "health": 3
+        "health": 1,
+        "inventory_only": true
       },
       {
         "type": "lock",
@@ -162,10 +175,10 @@
         "type": "tape",
         "x": 6,
         "y": 5,
-        "health": 2
+        "health": 3
       }
     ],
-    "required_clears": 0
+    "required_clears": 3
   },
   "powerups": {
     "available": [
@@ -176,7 +189,7 @@
     "enabled": true
   },
   "rewards": {
-    "coins": 60,
+    "coins": 80,
     "first_try_bonus": 10,
     "perfect_bonus": 20,
     "powerups": [],

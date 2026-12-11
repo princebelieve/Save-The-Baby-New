@@ -16,7 +16,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Collect 30 phones and clear all six barriers. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain; board-created specials cannot open it. Clear the remaining BLAST chain with a board special, then make your direct phone and key matches beside their seals.",
+  "description": "Critical Case: Collect 38 phones and clear all six barriers. Clear the remaining BLAST chain with a board special, then make your direct phone and key matches beside their seals. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
   "difficulty": "CRITICAL_CASE",
   "level_id": 1050,
   "metadata": {
@@ -33,12 +33,12 @@
     ],
     "notes": "Collect 30 phones and clear all six barriers. Use a booster-tray Rocket, Bomb, or Thunder on the TRAY ONLY chain; board-created specials cannot open it. Clear the remaining BLAST chain with a board special, then make your direct phone and key matches beside their seals.",
     "seed": 9056853,
-    "recommended_booster": "bomb",
+    "recommended_booster": "rocket",
     "scout_supply": false,
     "season": 10,
     "season_title": "The Distance Between Two Voices",
     "episode_id": 100,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -56,7 +56,23 @@
         "y": 1,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 30,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 1,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 31
@@ -64,7 +80,7 @@
   "name": "The Other Side of the Line 10",
   "objectives": [
     {
-      "amount": 30,
+      "amount": 38,
       "target": "PHONE",
       "type": "COLLECT_ITEMS"
     }
@@ -86,14 +102,13 @@
       },
       {
         "health": 1,
-        "type": "chain",
+        "type": "lock",
         "x": 4,
         "y": 5,
-        "requires_special": true,
         "inventory_only": true
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "tape",
         "x": 2,
         "y": 1
@@ -114,12 +129,13 @@
         "requires_special": true
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 5,
         "y": 1
       }
-    ]
+    ],
+    "required_clears": 6
   },
   "powerups": {
     "available": [

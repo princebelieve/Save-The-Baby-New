@@ -6,7 +6,7 @@ The campaign already has briefings, board counters, difficulty labels and story 
 
 Levels 1–50 are the opening of the same 1,050-level source campaign, not a separate game or a frozen tutorial pack. Review difficulty, clarity and mechanics across the whole progression; improve opening levels when they need it and preserve their role as the first lessons for new players.
 
-Across the 1,050 level files, 945 start with a collection objective, 52 with obstacle destruction and 53 with opening a route. The boards include 18 7×7, 287 7×8, 333 8×7 and 412 8×8 grids. They contain 4,054 obstacles: 21 marked TRAY, and 4,033 others. Of those other blockers, 2,371 have one hit of health, 1,629 have two, 32 have three and one has four. The 20 Critical Cases each have one disclosed TRAY ONLY seal and 25–31 moves. These are authored counts, not measured difficulty; actual difficulty depends on how quickly play and cascades complete the objectives.
+The counts in this historical inventory predate balance revision 3 and the recurring gate rollout. It recorded 1,050 levels, including 945 with a collection objective, 52 with obstacle destruction and 53 with opening a route. The old totals of 4,054 obstacles and 20 Critical Cases are no longer current. Current levels 60, 70, 80 and every 10 levels through 1050 have a disclosed required TRAY ONLY seal. Counts describe level data, not measured difficulty; actual difficulty depends on how quickly play and cascades complete objectives and blockers.
 
 | Live behavior | Required change | What proves it works |
 | --- | --- | --- |
@@ -23,10 +23,10 @@ Build a playable sequence that includes a teaching board, a board that asks the 
 
 ## Online assistance during play
 
-- Campaign levels, board-created specials, and already-owned tray boosters remain playable offline. Level entry and ordinary board progress never require an online check.
+- Starting a campaign level and using a tray booster require an active internet connection. The game checks connectivity before each action; a failed check does not spend a life or consume a booster.
 - Rewarded ads, real-money purchases, cloud synchronization, and Friends & Events use online services. Keep those services optional and do not make them the only way to enter or play a campaign level.
-- A designated tray-only seal cannot be cleared by a board-created special. Label the seal TRAY and explain that it needs an owned tray booster. A player can use a previously earned or purchased booster offline; optional ad and online purchase offers are additional ways to get supplies when connected.
-- Case journal entries bundled with the campaign are available offline. Any live event or cloud-backed information should identify its connection requirement without interrupting the current board.
+- A designated tray-only seal cannot be cleared by a board-created special. Label the seal TRAY and explain that it needs an owned tray booster. The player needs an internet connection to use a tray booster; ad inventory and online purchase services can still be unavailable even when connected.
+- Case journal entries bundled with the campaign are stored locally. Live events and cloud-backed information need an internet connection and should identify that requirement without interrupting the current board.
 - At a close loss, show help suited to what remains. Extra moves are one option. A post-win interstitial is separate from assistance.
 
 ## What a level and a mission promise
@@ -66,6 +66,8 @@ When David nearly reaches Ethan, show who intervened, what they did, and what Da
 | Character | Whether the character helps, threatens, or serves as a case target. Show what happens if the player acts or waits. |
 
 For every obstacle, define which actions damage or bypass it, whether it affects swaps, matches or falling pieces, and what changes when it clears. Health counts eligible hits. A key-operated lock or a countdown hazard must show its own condition. Use separate visual cues for a hazard and a similarly named booster. Each booster keeps a predictable effect across levels, with any interactions taught on the board.
+
+Before a level begins, summarize the number of blockers and their combined hit count. Explain every special rule in the briefing. Keep each blocker’s remaining-hit number visible and readable while playing, and update it after each hit.
 
 Victor takes credit and makes things worse. His appearance should telegraph a specific threat and give players a readable chance to respond. If the detective crosses and destroys an obstacle, preview the target and landing square before the player commits. Show Ethan's wildcard rule when the player can use it. When a case uses a character portrait as a target, the objective explains what clearing it achieves in the story.
 

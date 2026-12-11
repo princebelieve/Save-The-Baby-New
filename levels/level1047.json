@@ -9,7 +9,10 @@
     "parallax": false
   },
   "board": {
-    "detective_start": [5, 1],
+    "detective_start": [
+      5,
+      1
+    ],
     "blocked_cells": [],
     "columns": 8,
     "locked_cells": [],
@@ -17,7 +20,7 @@
     "spawn_points": [],
     "tile_size": 64
   },
-  "description": "Verify the attendance record. Collect 24 fingerprints and clear four barriers. Swipe Morris across the chain to break it, or clear it by matching. The marked seal needs a fingerprint.",
+  "description": "Verify the attendance record. Collect 28 fingerprints and clear four barriers. Swipe Morris across the chain to break it, or clear it by matching. The marked seal needs a fingerprint.",
   "difficulty": "MEDIUM",
   "level_id": 1047,
   "metadata": {
@@ -32,12 +35,12 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 9033096,
     "season": 10,
     "season_title": "The Distance Between Two Voices",
     "episode_id": 100,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -50,7 +53,35 @@
         "y": 2,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 24,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 3,
+        "y": 1,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 28
@@ -58,7 +89,7 @@
   "name": "The Other Side of the Line 07",
   "objectives": [
     {
-      "amount": 24,
+      "amount": 28,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -66,26 +97,26 @@
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 3,
         "y": 1,
         "required_tile": "FINGERPRINT"
       },
       {
-        "health": 2,
+        "health": 3,
         "type": "chain",
         "x": 5,
         "y": 2
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "tape",
         "x": 3,
         "y": 2
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 6,
         "y": 4

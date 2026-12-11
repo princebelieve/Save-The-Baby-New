@@ -31,16 +31,32 @@
       "wooden_bridge_cutout.png",
       "police_car_topdown_cutout.png"
     ],
-    "notes": "Collect a common evidence tile while clearing dispersed single-hit blockers. Recovery cases alternate with combined challenges.",
+    "notes": "Obstacle health and special-hit rules vary by case. Read each blocker badge and health counter.",
     "seed": 3759042,
     "season": 4,
     "season_title": "The Heart He Couldn't Claim",
     "episode_id": 34,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 34,
     "balance_reinforced_cells": [],
     "objective_balance_revision": 3,
-    "objective_balance_base_amount": 18
+    "objective_balance_base_amount": 18,
+    "balance_base_objective_amount": 54,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 1,
+        "y": 6,
+        "old_health": 1,
+        "new_health": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 33
@@ -48,7 +64,7 @@
   "name": "The Door She Wasn't Offered 01",
   "objectives": [
     {
-      "amount": 54,
+      "amount": 59,
       "target": "FINGERPRINT",
       "type": "COLLECT_ITEMS"
     }
@@ -56,13 +72,13 @@
   "obstacles": {
     "items": [
       {
-        "health": 1,
+        "health": 2,
         "type": "lock",
         "x": 1,
         "y": 6
       },
       {
-        "health": 1,
+        "health": 2,
         "type": "chain",
         "x": 4,
         "y": 3

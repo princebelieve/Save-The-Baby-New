@@ -42,7 +42,8 @@ func _run() -> void:
 		check(not game._board.is_locked(),"direct jump leaves a playable board")
 		check(game._completed_levels.is_empty(),"jump does not fabricate victories")
 		await get_tree().process_frame
-	check(not tools.jump_to(1051),"nonexistent level rejected")
+	check(tools.jump_to(1051),"generated endless level can be opened")
+	check(game._current_level_id == 1051,"generated case is active after developer jump")
 	check(not tools.jump_to(0),"zero level rejected")
 	check(not tools.jump_to(435,"invalid"),"invalid route rejected")
 	tools.refill_supplies()

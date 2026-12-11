@@ -83,7 +83,7 @@
     "season": 1,
     "season_title": "The Door That Never Opened",
     "episode_id": 7,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 32,
     "balance_reinforced_cells": [
       {
@@ -96,7 +96,22 @@
         "y": 3,
         "health": 1
       }
-    ]
+    ],
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 2,
+        "y": 3,
+        "old_health": 2,
+        "new_health": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "old_health": 1,
+        "new_health": 2
+      }
+    ],
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 24
@@ -115,13 +130,13 @@
         "type": "chain",
         "x": 2,
         "y": 3,
-        "health": 2
+        "health": 3
       },
       {
         "type": "lock",
         "x": 5,
         "y": 4,
-        "health": 1,
+        "health": 2,
         "required_tile": "RECORDER"
       }
     ],

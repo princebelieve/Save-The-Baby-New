@@ -262,7 +262,7 @@ export function mountSocialRoutes(app,{db,client,users,transaction,baseUrl}) {
 
  app.post('/v1/social/challenges',async(req,res)=>{
   const levelId=req.body.levelId;
-  requireThat(Number.isSafeInteger(levelId)&&levelId>=1&&levelId<=1050,400,'Choose a valid campaign case.');
+  requireThat(Number.isSafeInteger(levelId)&&levelId>=1,400,'Choose a valid campaign case.');
   requireThat(req.user.save&&unlockedFromSave(req.user.save,levelId),403,'Save your progress and choose a case you have unlocked.');
   const recent=await rows(challenges,{creatorId:req.user._id,created:{$gt:new Date(Date.now()-DAY_MS)}});
   requireThat(recent.length<5,429,'You can create five case invites per day. Share one of your open challenges first.');
@@ -327,12 +327,12 @@ export function mountSocialRoutes(app,{db,client,users,transaction,baseUrl}) {
 
  app.post('/v1/social/competition/results',async(req,res)=>{
   const levelId=req.body.levelId;
-  requireThat(Number.isSafeInteger(levelId)&&levelId>=1&&levelId<=1050,400,'Choose a valid campaign case.');
+  requireThat(Number.isSafeInteger(levelId)&&levelId>=1,400,'Choose a valid campaign case.');
   const current=eventWindow();
   const user=await users.findOne({_id:req.user._id});
   const campaign=user?.save?.campaign||{};
   const stars=Number(campaign.level_completion_stars?.[String(levelId)]||0);
-  const points=Number(campaign.level_points?.[String(levelId)]||0);
+  const points=Number(campaign.level_points?.[String(levelId)]||stars);
   const completedAt=Number(campaign.level_completion_times?.[String(levelId)]||0);
   requireThat(stars>=1&&stars<=3&&Number.isSafeInteger(stars),409,'Clear this case in the current game and save your progress before entering the rally.');
   requireThat(Number.isSafeInteger(points)&&points>0&&points<=1000000000,409,'Save a valid score for this case before entering the rally.');

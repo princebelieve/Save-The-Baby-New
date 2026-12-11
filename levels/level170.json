@@ -88,8 +88,8 @@
       }
     ]
   },
-  "description": "Collect 22 clock tiles and open the settlement line. Use the starting rocket and a second blast on the chain, then match clocks directly beside the seal.",
-  "difficulty": "HARD",
+  "description": "Critical Case: Collect 28 clock tiles and open the settlement line. Use the starting rocket and a second blast on the chain, then match clocks directly beside the seal. TRAY ONLY seal: Clear this marked blocker with a Rocket, Bomb, or Thunder from the tray. Online connection required to use tray boosters.",
+  "difficulty": "CRITICAL_CASE",
   "level_id": 170,
   "metadata": {
     "chapter_end_level": 170,
@@ -108,7 +108,7 @@
     "season": 2,
     "season_title": "The Fortune He Claimed",
     "episode_id": 12,
-    "balance_revision": 1,
+    "balance_revision": 4,
     "balance_base_moves": 30,
     "balance_reinforced_cells": [
       {
@@ -121,7 +121,19 @@
         "y": 5,
         "health": 1
       }
-    ]
+    ],
+    "balance_base_objective_amount": 22,
+    "balance_reinforced_cells_revision_2": [
+      {
+        "x": 6,
+        "y": 5,
+        "old_health": 2,
+        "new_health": 3
+      }
+    ],
+    "recommended_booster": "thunder",
+    "scout_supply": false,
+    "special_blocker_health_policy_revision": 4
   },
   "moves": {
     "total": 25
@@ -131,7 +143,7 @@
     {
       "type": "COLLECT_ITEMS",
       "target": "CLOCK",
-      "amount": 22
+      "amount": 28
     },
     {
       "type": "OPEN_ROUTE",
@@ -142,11 +154,11 @@
   "obstacles": {
     "items": [
       {
-        "type": "chain",
+        "type": "lock",
         "x": 4,
         "y": 3,
-        "health": 2,
-        "requires_special": true
+        "health": 1,
+        "inventory_only": true
       },
       {
         "type": "lock",
@@ -164,10 +176,10 @@
         "type": "tape",
         "x": 6,
         "y": 5,
-        "health": 2
+        "health": 3
       }
     ],
-    "required_clears": 0
+    "required_clears": 3
   },
   "powerups": {
     "available": [
@@ -178,7 +190,7 @@
     "enabled": true
   },
   "rewards": {
-    "coins": 60,
+    "coins": 80,
     "first_try_bonus": 10,
     "perfect_bonus": 20,
     "powerups": [],
