@@ -275,6 +275,13 @@ func _show_social(initial_challenge_code := "") -> void:
 			initial_challenge_code = str(pending.get_value("challenge","code",""))
 	if not initial_challenge_code.is_empty():
 		_last_opened_social_code = initial_challenge_code
+	open_social_hub(initial_challenge_code)
+
+
+func open_social_hub(initial_challenge_code := "") -> void:
+	if preload("res://scripts/debug/DeveloperTools.gd").enabled():
+		_notice("Friends & Events are disabled in Developer Play.")
+		return
 	var hub := preload("res://scripts/online/SocialHub.gd").new()
 	hub.configure(self)
 	hub.initial_challenge_code = initial_challenge_code

@@ -192,7 +192,7 @@ func advance_time(kind: String) -> void:
 	# An active portrait uses a monotonic countdown; close it at a simulated reset.
 	game._close_portrait_puzzle()
 	if is_instance_valid(game._campaign_map):
-		game._campaign_map.configure_daily(game._campaign_progress)
+		game._refresh_feature_opportunity()
 	_refresh("Test time advanced. Windows time is unchanged.")
 
 func refill_supplies() -> void:

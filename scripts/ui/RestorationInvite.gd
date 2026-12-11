@@ -15,18 +15,34 @@ var _practice_pieces := [1, 0]
 var _practice_solved := false
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
 	shade.color = Color(0.06, 0.12, 0.18, 0.88)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	var card := MobileGameUI.card(center, Color("#fff4d9"))
 	card.name = "EarnedChallengeCard"
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.custom_minimum_size.x = minf(660.0, get_viewport_rect().size.x - 36.0)
 	var content := MobileGameUI.column(card, 12)
+	var top := HBoxContainer.new()
+	content.add_child(top)
+	var kicker := MobileGameUI.display_label(top, "EARNED CASE CHALLENGE", 24, MobileGameUI.PURPLE)
+	kicker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var close := MobileGameUI.button(top, "×", dismissed.emit, MobileGameUI.PURPLE)
+	close.name = "CloseRestorationInvite"
+	close.mouse_filter = Control.MOUSE_FILTER_STOP
+	close.process_mode = Node.PROCESS_MODE_ALWAYS
+	close.custom_minimum_size = Vector2(70, 64)
+	close.add_theme_font_size_override("font_size", 42)
 	var ribbon := MobileGameUI.card(content, MobileGameUI.PURPLE)
 	MobileGameUI.display_label(ribbon, "A clue worth restoring!", 48, Color.WHITE)
 	_hero = MobileGameUI.card(content, Color("#e2edf0"))
@@ -47,10 +63,22 @@ func _ready() -> void:
 	MobileGameUI.display_label(content, "%d pieces  •  %d:%02d" % [int(details.get("pieces", 9)), int(details.get("seconds", 120)) / 60, int(details.get("seconds", 120)) % 60], 36, Color("#5f5268"))
 	_primary = MobileGameUI.button(content, "Try one swap" if bool(details.get("teach", true)) else "Start challenge", _start, MobileGameUI.PINK)
 	_primary.name = "StartRestoration"
-	MobileGameUI.button(content, "Continue investigation", dismissed.emit, MobileGameUI.TEAL).name = "DeclineRestoration"
+	_primary.mouse_filter = Control.MOUSE_FILTER_STOP
+	_primary.process_mode = Node.PROCESS_MODE_ALWAYS
 	if not bool(details.get("teach", true)):
-		MobileGameUI.button(content, "How to play", show_practice, MobileGameUI.PURPLE)
+		var practice := MobileGameUI.button(content, "How to play", show_practice, MobileGameUI.PURPLE)
+		practice.mouse_filter = Control.MOUSE_FILTER_STOP
+		practice.process_mode = Node.PROCESS_MODE_ALWAYS
+	_set_decorative_controls_to_ignore(self)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	MobileGameUI.present(card)
+
+
+func _set_decorative_controls_to_ignore(node: Node) -> void:
+	for child in node.get_children():
+		if child is Control and not child is BaseButton:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_set_decorative_controls_to_ignore(child)
 
 func _start() -> void:
 	if bool(details.get("teach", true)) and not _practice_solved:

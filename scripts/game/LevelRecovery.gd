@@ -28,6 +28,12 @@ static func record_result(progress: ConfigFile, level_id: int, won: bool, now: i
 	progress.set_value("recovery","cases",cases)
 	touch(progress,now)
 
+
+static func failure_count(progress: ConfigFile, level_id: int) -> int:
+	var cases: Dictionary = progress.get_value("recovery", "cases", {})
+	var state: Dictionary = cases.get(str(level_id), {})
+	return int(state.get("failures", 0))
+
 static func eligible(progress: ConfigFile, data: Dictionary, now: int) -> bool:
 	var config := settings()
 	var level_id := int(data.get("level_id",0))

@@ -7,6 +7,9 @@ const OPENING_STORY_PATH := "res://stories/opening_story.json"
 const CAMPAIGN_PROGRESS_PATH := "user://campaign_progress.cfg"
 
 var _daily_rewards_layer: CanvasLayer
+var _feature_spotlight: FeatureSpotlight
+var _feature_spotlights_this_visit := 0
+const MAX_FEATURE_SPOTLIGHTS_PER_VISIT := 7
 var _chapter_layer: CanvasLayer
 var _portrait_layer: CanvasLayer
 var _portrait_puzzle: PortraitPuzzle
@@ -169,7 +172,9 @@ func _handle_back_request() -> void:
 		if dialog.visible:
 			dialog.hide()
 			return
-	if is_instance_valid(_chapter_layer):
+	if is_instance_valid(_feature_spotlight):
+		_on_feature_spotlight_dismissed(str(_feature_spotlight.opportunity.get("key", "")))
+	elif is_instance_valid(_chapter_layer):
 		_chapter_layer.queue_free()
 		_chapter_layer = null
 		if not is_instance_valid(_campaign_layer):
@@ -1037,7 +1042,7 @@ func _build_bottom_navigation(parent: Control, bottom_inset: float = 0.0) -> voi
 	bar.add_child(row)
 	var actions := [
 		["Map", "MAP", "res://assets/sprites/ui/icons/nav_map.svg", func(): _navigate_bottom_tab("map")],
-		["Rewards", "REWARDS", "res://assets/sprites/ui/icons/nav_rewards.svg", func(): _navigate_bottom_tab("rewards")],
+		["Rewards", "ACTIVITY", "res://assets/sprites/ui/icons/nav_rewards.svg", func(): _navigate_bottom_tab("rewards")],
 		["Shop", "SHOP", "res://assets/sprites/ui/icons/nav_shop.svg", func(): _navigate_bottom_tab("shop")],
 		["Account", "ACCOUNT", "res://assets/sprites/ui/icons/nav_account.svg", func(): _navigate_bottom_tab("account")]
 	]
@@ -1077,6 +1082,8 @@ func _build_bottom_navigation(parent: Control, bottom_inset: float = 0.0) -> voi
 func _navigate_bottom_tab(destination: String) -> void:
 	if destination != "account" and is_instance_valid(_account_panel):
 		_account_panel.hide_for_navigation()
+	for hub in find_children("*", "SocialHub", false, false):
+		hub.queue_free()
 	if destination != "rewards" and is_instance_valid(_daily_rewards_layer):
 		_close_daily_rewards()
 	if destination != "shop" and is_instance_valid(_coin_shop._layer):
@@ -1783,14 +1790,26 @@ func _show_story_overlay() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_story_layer.add_child(veil)
 	var title := MobileGameUI.label(null, str(_story.get("title", "The Night Ethan Vanished")), 24)
-	title.anchor_left = 0.06
-	title.anchor_right = 0.94
+	title.anchor_left = 0.08
+	title.anchor_right = 0.82
 	title.anchor_top = 0.025
 	title.anchor_bottom = 0.075
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.z_index = 2
 	title.add_theme_color_override("font_color", Color("#f4e4bd"))
 	veil.add_child(title)
+	_story_skip_button = _make_menu_button("×")
+	_story_skip_button.name = "DismissStory"
+	_story_skip_button.anchor_left = 0.86
+	_story_skip_button.anchor_right = 0.96
+	_story_skip_button.anchor_top = 0.018
+	_story_skip_button.anchor_bottom = 0.085
+	_story_skip_button.custom_minimum_size = Vector2(64, 64)
+	_story_skip_button.add_theme_font_size_override("font_size", 44)
+	_story_skip_button.tooltip_text = "Close story and continue"
+	_story_skip_button.z_index = 3
+	_story_skip_button.pressed.connect(_dismiss_current_story)
+	veil.add_child(_story_skip_button)
 	_story_portrait = TextureRect.new()
 	_position_story_portrait(0.085)
 	_story_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1859,9 +1878,6 @@ func _show_story_overlay() -> void:
 	_story_previous_button.pressed.connect(_previous_story_dialogue)
 	_story_previous_button.hide()
 	story_actions.add_child(_story_previous_button)
-	_story_skip_button = _make_story_action_button("SKIP", 112)
-	_story_skip_button.pressed.connect(_skip_opening_story)
-	story_actions.add_child(_story_skip_button)
 	_story_continue_button = _make_story_action_button("CONTINUE", 190)
 	_story_continue_button.pressed.connect(_advance_story)
 	story_actions.add_child(_story_continue_button)
@@ -1990,7 +2006,6 @@ func _present_route_choices(choices: Array) -> void:
 		_story_scroll_top_roll.anchor_bottom = 0.36
 	_story_portrait.texture = ResourceManager.load_portrait("res://assets/sprites/characters/david_portrait_v2.png")
 	_position_story_portrait(0.12)
-	_story_skip_button.hide()
 	_story_previous_button.hide()
 	for choice in choices:
 		var button := Button.new()
@@ -2034,11 +2049,13 @@ func _select_route(choice: Dictionary) -> void:
 		_story_manager.record_choice(route_id)
 
 
-func _skip_opening_story() -> void:
+func _dismiss_current_story() -> void:
 	if _pending_level_id != 0:
 		if _story_manager != null:
 			_story_manager.skip_story()
 		return
+	if _story_manager != null:
+		_story_manager.skip_story()
 	_campaign_progress.set_value("campaign", "route", "alone")
 	_campaign_progress.set_value("campaign", "route_label", _chosen_route_label)
 	_persist_campaign_progress()
@@ -2135,8 +2152,6 @@ func _show_campaign_map(route_id: String) -> void:
 	_campaign_map.level_selected.connect(_on_campaign_level_selected.bind(route_id))
 	_campaign_map.back_requested.connect(_show_launch_screen)
 	_campaign_map.portrait_requested.connect(_open_portrait_puzzle)
-	_campaign_map.configure_daily(_campaign_progress)
-	_campaign_map.daily_rewards_requested.connect(_show_daily_rewards)
 	_campaign_layer.add_child(_campaign_map)
 	_build_bottom_navigation(_campaign_map)
 	_campaign_map.modulate.a = 0.0
@@ -2144,8 +2159,82 @@ func _show_campaign_map(route_id: String) -> void:
 	entrance.tween_property(_campaign_map, "modulate:a", 1.0, 0.3)
 	if not _campaign_coach_shown:
 		_campaign_coach_shown = true
+		_feature_spotlights_this_visit = 0
 		call_deferred("_show_campaign_map_coach")
+	else:
+		_feature_spotlights_this_visit = 0
+		call_deferred("_present_feature_spotlight")
 	call_deferred("_maybe_offer_play_review")
+
+
+func _handle_feature_opportunity(action: String) -> void:
+	match action:
+		"restoration":
+			_open_portrait_puzzle()
+		"goals":
+			_show_daily_rewards("goals")
+		"daily":
+			_show_daily_rewards("daily")
+		"friends":
+			_account_panel.open_social_hub()
+		"lives":
+			_show_life_shop()
+		"play_case":
+			_on_campaign_level_selected(_highest_unlocked_level, _current_route_id)
+
+
+func _current_feature_opportunity() -> Dictionary:
+	var lives := _economy_manager.get_lives() if _economy_manager != null else 5
+	var seconds_to_life := _economy_manager.seconds_until_next_life() if _economy_manager != null else 0
+	var signed_in: bool = is_instance_valid(_account_panel) and _account_panel.account != null and _account_panel.account.signed_in()
+	return FeatureOpportunities.next(_campaign_progress, lives, seconds_to_life, TimeHelper.current_unix_time(), signed_in, _highest_unlocked_level)
+
+
+func _present_feature_spotlight() -> void:
+	if _feature_spotlights_this_visit >= MAX_FEATURE_SPOTLIGHTS_PER_VISIT:
+		return
+	if not is_instance_valid(_campaign_map) or not is_instance_valid(_campaign_layer) or is_instance_valid(_feature_spotlight):
+		return
+	if is_instance_valid(_tutorial_overlay) and _tutorial_overlay.visible:
+		return
+	if is_instance_valid(_daily_rewards_layer) or is_instance_valid(_portrait_layer) or is_instance_valid(_story_layer) or is_instance_valid(_chapter_layer) or is_instance_valid(_briefing_layer) or is_instance_valid(_result_layer):
+		return
+	if is_instance_valid(_account_panel) and is_instance_valid(_account_panel._login_dialog) and _account_panel._login_dialog.visible:
+		return
+	var opportunity := _current_feature_opportunity()
+	if opportunity.is_empty():
+		return
+	_feature_spotlight = FeatureSpotlight.new()
+	_feature_spotlight.configure(opportunity)
+	_feature_spotlight.dismissed.connect(_on_feature_spotlight_dismissed)
+	_feature_spotlight.action_requested.connect(_on_feature_spotlight_action)
+	add_child(_feature_spotlight)
+
+
+func _on_feature_spotlight_dismissed(key: String) -> void:
+	if is_instance_valid(_feature_spotlight):
+		_feature_spotlight.queue_free()
+	_feature_spotlight = null
+	FeatureOpportunities.snooze(_campaign_progress, key, TimeHelper.current_unix_time())
+	_persist_campaign_progress()
+	_feature_spotlights_this_visit += 1
+	call_deferred("_present_feature_spotlight")
+
+
+func _on_feature_spotlight_action(action: String, key: String) -> void:
+	if is_instance_valid(_feature_spotlight):
+		_feature_spotlight.queue_free()
+	_feature_spotlight = null
+	FeatureOpportunities.snooze(_campaign_progress, key, TimeHelper.current_unix_time())
+	_persist_campaign_progress()
+	_feature_spotlights_this_visit += 1
+	_handle_feature_opportunity(action)
+
+
+func _refresh_feature_opportunity() -> void:
+	if is_instance_valid(_campaign_map) and not is_instance_valid(_feature_spotlight):
+		_feature_spotlights_this_visit = 0
+		call_deferred("_present_feature_spotlight")
 
 
 func _maybe_offer_play_review() -> void:
@@ -2160,8 +2249,11 @@ func _maybe_offer_play_review() -> void:
 
 
 func _show_campaign_map_coach() -> void:
-	if not _guidance_enabled("tutorials"): return
+	if not _guidance_enabled("tutorials"):
+		call_deferred("_present_feature_spotlight")
+		return
 	if _campaign_coach_shown and bool(_campaign_progress.get_value("tutorials", "campaign_map_intro", false)):
+		call_deferred("_present_feature_spotlight")
 		return
 	if _campaign_map == null or not is_instance_valid(_campaign_map):
 		return
@@ -2241,6 +2333,12 @@ func _show_new_chapter(data: Dictionary, route: String) -> bool:
 	var metadata: Dictionary = data.get("metadata", {})
 	var chapter := str(int(metadata.get("chapter_id", 0)))
 	if chapter == "0" or bool(_campaign_progress.get_value("chapter_introductions", chapter, false)):
+		return false
+	var story_id := str(data.get("story", {}).get("before_level", ""))
+	var story_path := "res://stories/" + story_id + ".json"
+	if not story_id.is_empty() and not bool(_campaign_progress.get_value("story_seen", story_id, false)) and JsonLoader.file_exists(story_path):
+		_campaign_progress.set_value("chapter_introductions", chapter, true)
+		_persist_campaign_progress()
 		return false
 	if is_instance_valid(_chapter_layer): return true
 	_chapter_layer = CanvasLayer.new()
@@ -2534,6 +2632,19 @@ func _show_level_briefing(route_id: String) -> void:
 					gift.text = "SCOUT SUPPLY COLLECTED"
 					gift.disabled = true)
 			content.add_child(gift)
+	var retry_booster := str(level_data.get("metadata", {}).get("recommended_booster", "rocket"))
+	var prior_failures := Recovery.failure_count(_campaign_progress, level_id)
+	var owned_retry_boosters := int(_booster_inventory.get(retry_booster, 0))
+	if prior_failures > 0 and retry_booster in ["rocket", "bomb", "thunder"] and owned_retry_boosters <= 0:
+		var ad_hint := _make_label("Need another tool for this retry? If a rewarded video is available, it can add one %s before you play." % retry_booster.capitalize(), 22)
+		ad_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(ad_hint)
+		_add_reward_offer(content, "WATCH A VIDEO  |  GET 1 " + retry_booster.to_upper(), "briefing_supply_" + retry_booster, func():
+			if _economy_manager != null:
+				_economy_manager.add_booster(retry_booster, 1)
+				_save_inventory_progress()
+				_show_shop_notice("1 %s added to your tray." % retry_booster.capitalize(), "RETRY SUPPLY")
+		)
 
 	_apply_parchment_text(content)
 	content.move_child(story_details, content.get_child_count() - 1)
@@ -3498,6 +3609,7 @@ func _on_tutorial_acknowledged() -> void:
 		_tutorial_action = ""
 		if _tutorial_overlay != null:
 			_tutorial_overlay.hide_tip()
+		call_deferred("_present_feature_spotlight")
 		return
 	if not _tutorial_active:
 		return
@@ -4331,6 +4443,8 @@ func _next_level_after_win() -> void:
 		_start_campaign_story(_pending_story_id)
 		return
 	if DailyActivities.invitation_pending(_campaign_progress, TimeHelper.current_unix_time()):
+		_dismiss_level_result()
+		get_tree().paused = false
 		_campaign_progress.set_value("daily", "portrait_offer_presented", DailyActivities.slot_at(TimeHelper.current_unix_time()))
 		_persist_campaign_progress()
 		_portrait_continuation = _next_level_after_win
@@ -4811,7 +4925,8 @@ func _open_portrait_puzzle() -> void:
 		return
 	_portrait_layer = CanvasLayer.new()
 	_wire_screen_audio(_portrait_layer)
-	_portrait_layer.layer = 20
+	_portrait_layer.layer = 24
+	_portrait_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_portrait_layer)
 	var config := DailyActivities.settings()
 	var challenge := DailyActivities.puzzle_for_slot(DailyActivities.slot_at(now))
@@ -4914,7 +5029,7 @@ func _record_daily_mission(kind: String, amount: int) -> void:
 	_persist_campaign_progress()
 
 
-func _show_daily_rewards() -> void:
+func _show_daily_rewards(initial_page: String = "home") -> void:
 	SignalBus.play_sfx.emit("case_open")
 	if is_instance_valid(_daily_rewards_layer):
 		return
@@ -4923,7 +5038,7 @@ func _show_daily_rewards() -> void:
 	_daily_rewards_layer.layer = 20
 	var hub := RewardsHub.new()
 	hub.name = "RewardsHub"
-	hub.configure(_campaign_progress, _portrait_gallery)
+	hub.configure(_campaign_progress, _portrait_gallery, initial_page)
 	hub.closed.connect(_close_daily_rewards)
 	hub.map_requested.connect(_return_from_activity_to_map)
 	hub.settings_requested.connect(_show_activity_settings)

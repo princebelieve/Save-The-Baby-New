@@ -21,9 +21,10 @@ var _status: Label
 var _last_day := -1
 
 
-func configure(progress: ConfigFile, gallery: Node) -> void:
+func configure(progress: ConfigFile, gallery: Node, initial_page := "home") -> void:
 	_progress = progress
 	_gallery = gallery
+	_page = initial_page if initial_page in ["home", "daily", "goals", "album"] else "home"
 
 
 func _ready() -> void:

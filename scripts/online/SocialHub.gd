@@ -149,8 +149,18 @@ func _render() -> void:
 		child.queue_free()
 	_status.text = _notice if not _notice.is_empty() else ("Online and ready." if not _social.is_empty() else "Connect to Friends & Events.")
 	if _social.is_empty():
-		MobileGameUI.display_label(_body,"Your progress stays on this device while you are offline. Connect to refresh friends, gifts, challenges and rally scores.",30)
-		MobileGameUI.button(_body,"TRY AGAIN",_refresh,MobileGameUI.PURPLE,"Connecting…")
+		if not account.configured():
+			MobileGameUI.display_label(_body,"Google sign-in is unavailable right now. Your local progress is safe; Friends & Events need an account and an internet connection.",30)
+			MobileGameUI.button(_body,"ACCOUNT & PROGRESS",panel.show_account,MobileGameUI.TEAL)
+		elif not account.signed_in():
+			MobileGameUI.display_label(_body,"Sign in with Google to add friends, exchange lives, challenge a friend on a case and enter the Weekly Rescue Rally. Your local progress remains available as a guest.",30)
+			MobileGameUI.button(_body,"SIGN IN WITH GOOGLE",panel.show_account,MobileGameUI.PINK)
+		elif panel._owner != account.user_id or account.conflict:
+			MobileGameUI.display_label(_body,"Load this Google account's cloud progress before opening Friends & Events. Your current device save will be backed up separately.",30)
+			MobileGameUI.button(_body,"ACCOUNT & CLOUD PROGRESS",panel.show_account,MobileGameUI.TEAL)
+		else:
+			MobileGameUI.display_label(_body,"Your local progress is safe. Connect to refresh friends, life requests, case challenges and rally standings.",30)
+		MobileGameUI.button(_body,"CHECK CONNECTION",_refresh,MobileGameUI.PURPLE,"Connecting?")
 		return
 	_build_friend_code()
 	_build_friends()

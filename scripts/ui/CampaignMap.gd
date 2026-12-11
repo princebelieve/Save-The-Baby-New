@@ -4,25 +4,6 @@ class_name CampaignMap
 signal level_selected(level_id: int)
 signal back_requested
 signal portrait_requested
-signal daily_rewards_requested
-
-var _daily_progress: ConfigFile
-var _daily_label: Label
-var _daily_tick := 0.0
-
-
-func configure_daily(progress: ConfigFile) -> void:
-	_daily_progress = progress
-
-
-func _process(delta: float) -> void:
-	_daily_tick -= delta
-	if _daily_tick > 0.0 or _daily_label == null or _daily_progress == null:
-		return
-	_daily_tick = 1.0
-	var now := TimeHelper.current_unix_time()
-	var stamped := DailyActivities.day_at(now) == int(_daily_progress.get_value("daily", "last_day", -1))
-	_daily_label.text = "%d days on the case | %s" % [int(_daily_progress.get_value("daily", "streak", 0)), "Briefing complete" if stamped else "Daily briefing ready"]
 
 const GRASS_PATH := "res://assets/sprites/backgrounds/grass_terrain_texture.jpeg"
 const SIGNPOST_PATH := "res://assets/sprites/props/wooden_signpost_cutout.png"
@@ -204,28 +185,6 @@ func _build_map() -> void:
 	var back := MobileGameUI.button(header, "<", back_requested.emit, MobileGameUI.PURPLE)
 	back.position = Vector2(12, 18)
 	back.size = Vector2(82, 78)
-
-	var footer_background := ColorRect.new()
-	footer_background.color = Color("#102c2b")
-	footer_background.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	footer_background.offset_top = -194
-	add_child(footer_background)
-	var footer := VBoxContainer.new()
-	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	footer.offset_top = -190
-	footer.offset_bottom = -162
-	footer.offset_left = 16
-	footer.offset_right = -16
-	footer.add_theme_constant_override("separation", 5)
-	add_child(footer)
-	_daily_label = Label.new()
-	_daily_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_daily_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_daily_label.add_theme_font_size_override("font_size", 23)
-	_daily_label.add_theme_color_override("font_color", Color("#f6e8bf"))
-	footer.add_child(_daily_label)
-
-
 
 func _build_chapter_art(map: Control, index: int, chapter: Dictionary, levels: Array[Dictionary]) -> PackedVector2Array:
 	var top := index * _chapter_height
