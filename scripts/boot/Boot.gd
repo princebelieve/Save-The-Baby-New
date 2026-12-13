@@ -117,4 +117,7 @@ func finish_boot() -> void:
 		var privacy := get_node_or_null("/root/AppPrivacy")
 		if privacy != null:
 			privacy.start_session()
+	var app_update := get_node_or_null("/root/PlayInAppUpdate")
+	if app_update != null:
+		app_update.start_session()
 	queue_free()
